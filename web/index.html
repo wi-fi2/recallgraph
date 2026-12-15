@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>recallgraph demo</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='4' cy='4' r='3' fill='%233b6fd8'/><circle cx='12' cy='12' r='3' fill='%233b6fd8'/><line x1='4' y1='4' x2='12' y2='12' stroke='%233b6fd8' stroke-width='1.5'/></svg>" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <h1>recallgraph</h1>
+        <p class="tagline">Temporal graph memory for a chat agent: ask about a made-up user's 16 months of chats.</p>
+      </div>
+      <div id="mode" class="badge"></div>
+    </header>
+    <main>
+      <section class="ask">
+        <div class="presets" id="presets"></div>
+        <form id="form">
+          <input id="question" type="text" placeholder="Ask about the user's history" autocomplete="off" />
+          <div class="arms" id="arms" role="radiogroup" aria-label="Retrieval arm"></div>
+          <button type="submit" id="go">Ask</button>
+          <button type="button" id="compare" class="secondary">Compare all arms</button>
+        </form>
+        <p class="hint" id="hint"></p>
+      </section>
+      <section id="results"></section>
+      <section class="history">
+        <h2>The history <span class="muted" id="stats"></span></h2>
+        <div id="timeline"></div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
