@@ -64,10 +64,15 @@ def cmd_ingest(args):
 
 
 def cmd_extract(args):
-    from .evaluate import run_extraction
+    from .evaluate import extraction_ready, run_extraction
 
-    qids = _slices(args.slices)
-    print(json.dumps(run_extraction(QUESTIONS, qids, _extractor(args), workers=args.workers), indent=1))
+    extractor = _extractor(args)
+    todo = extraction_ready(QUESTIONS, _slices(args.slices), extractor)[1]
+    out = run_extraction(QUESTIONS, todo, extractor, workers=args.workers)
+    print(json.dumps(out, indent=1))
+    left = extraction_ready(QUESTIONS, todo, extractor)[1]
+    print(f"{len(left)} question(s) still without a complete extraction", file=sys.stderr)
+    sys.exit(1 if left else 0)
 
 
 def cmd_embed(args):

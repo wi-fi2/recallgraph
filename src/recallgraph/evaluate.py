@@ -39,8 +39,13 @@ def select(questions_path: str | Path, split: str, n: int | None, seed: int = 0,
 
 
 def run_extraction(questions_path, qids: list[str], extractor: Extractor, workers: int = 3, log=print) -> dict:
-    """Extract facts for every session of the given questions (results land in the caches)."""
-    t0, done, failed = time.time(), 0, []
+    """Extract facts for every session of the given questions (results land in the caches).
+
+    Stops at the first exhausted daily quota (remaining questions are not attempted); a rerun resumes.
+    """
+    from .llm import QuotaExhausted
+
+    t0, done, failed, stopped = time.time(), 0, [], None
 
     def one(q: Question):
         extractor.extract(q.sessions)
@@ -53,10 +58,15 @@ def run_extraction(questions_path, qids: list[str], extractor: Extractor, worker
             try:
                 fut.result()
                 done += 1
+            except QuotaExhausted as e:
+                stopped = str(e)
+                for f in futs:
+                    f.cancel()
             except Exception as e:  # noqa: BLE001 - report and continue
                 failed.append((futs[fut], repr(e)[:200]))
-            log(f"extract {done + len(failed)}/{len(qids)} ok={done} failed={len(failed)} {time.time() - t0:.0f}s usage={extractor.llm.usage}")
-    return {"done": done, "failed": failed, "batch_failures": extractor.failures}
+            if not fut.cancelled():
+                log(f"extract {done + len(failed)}/{len(qids)} ok={done} failed={len(failed)} {time.time() - t0:.0f}s usage={extractor.llm.usage}")
+    return {"done": done, "failed": failed, "stopped": stopped, "batch_failures": extractor.failures}
 
 
 def extraction_ready(questions_path, qids: list[str], extractor: Extractor) -> tuple[list[str], list[str]]:
