@@ -46,8 +46,9 @@ def run_extraction(questions_path, qids: list[str], extractor: Extractor, worker
         extractor.extract(q.sessions)
         return q.qid
 
-    with ThreadPoolExecutor(workers) as pool:
-        futs = {pool.submit(one, q): q.qid for q in iter_questions(questions_path, set(qids))}
+    by_id = {q.qid: q for q in iter_questions(questions_path, set(qids))}
+    with ThreadPoolExecutor(workers) as pool:  # submitted in qids order: a partial run covers a prefix of each slice
+        futs = {pool.submit(one, by_id[q]): q for q in qids if q in by_id}
         for fut in as_completed(futs):
             try:
                 fut.result()
@@ -56,6 +57,12 @@ def run_extraction(questions_path, qids: list[str], extractor: Extractor, worker
                 failed.append((futs[fut], repr(e)[:200]))
             log(f"extract {done + len(failed)}/{len(qids)} ok={done} failed={len(failed)} {time.time() - t0:.0f}s usage={extractor.llm.usage}")
     return {"done": done, "failed": failed, "batch_failures": extractor.failures}
+
+
+def extraction_ready(questions_path, qids: list[str], extractor: Extractor) -> tuple[list[str], list[str]]:
+    """Split qids into those whose every session has a cached extraction and those that do not."""
+    ok = {q.qid for q in iter_questions(questions_path, set(qids)) if all(extractor.is_cached(s) for s in q.sessions)}
+    return [q for q in qids if q in ok], [q for q in qids if q not in ok]
 
 
 def run_embedding(questions_path, qids: list[str], embedder: Embedder, log=print) -> None:
@@ -213,3 +220,41 @@ def summarize_qa(rows: list[dict], baseline_arms=("dense", "hybrid"), target="gr
                 g["paired"][f"{target} - {base}"] = paired_bootstrap([val(r, target) for r in rs], [val(r, base) for r in rs])
         out["groups"][name] = g
     return out
+
+
+TUNING_GRID = {
+    "seed_chunks": [3, 5, 10],
+    "fact_k": [0, 10, 20],
+    "expand_cap": [0, 2, 4],
+    "max_degree": [20, 1000],
+    "fact_weight": [0.25, 0.5, 1.0],
+}
+
+
+def tune(questions_path, gold_path, qids: list[str], embedder: Embedder, extractor: Extractor, budgets=BUDGETS, grid=None, log=print) -> dict:
+    """Grid search over graph-arm caps on dev questions; objective: all-gold recall averaged over budgets."""
+    import itertools
+
+    grid = grid or TUNING_GRID
+    gold = load_gold(gold_path)
+    stores = []
+    for q in iter_questions(questions_path, set(qids)):
+        if gold[q.qid]["turns"]:
+            stores.append((q, build_memory(q.sessions, embedder, extractor), gold[q.qid]["turns"]))
+    keys = list(grid)
+    results = []
+    for combo in itertools.product(*(grid[k] for k in keys)):
+        p = GraphParams(**dict(zip(keys, combo)))
+        scores = []
+        for q, store, g in stores:
+            r = Retriever(store, embedder.embed, p)
+            scores.append(sum(all_gold_recall(r.retrieve("graph", q.question, b, q.question_date).turn_ids, g) for b in budgets) / len(budgets))
+        results.append({"params": p.as_dict(), "objective": sum(scores) / len(scores)})
+        if log:
+            log(f"tune {len(results)} {dict(zip(keys, combo))} -> {results[-1]['objective']:.4f}")
+    results.sort(key=lambda r: -r["objective"])
+    hybrid = []
+    for q, store, g in stores:
+        r = Retriever(store, embedder.embed)
+        hybrid.append(sum(all_gold_recall(r.retrieve("hybrid", q.question, b, q.question_date).turn_ids, g) for b in budgets) / len(budgets))
+    return {"n_questions": len(stores), "budgets": list(budgets), "hybrid_objective": sum(hybrid) / len(hybrid), "best": results[0], "all": results}

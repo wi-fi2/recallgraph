@@ -61,6 +61,27 @@ def rrf(lists: list[list[int]], weights: list[float] | None = None, k: int = RRF
     return sorted(score, key=lambda i: (-score[i], i))
 
 
+def day_end(t: str | None) -> str | None:
+    """The end of t's calendar day. Memory cut-offs are by day: in LongMemEval-S, 43 questions have
+    evidence sessions timestamped a few hours after the question on the same day."""
+    t = norm_time(t)
+    return f"{t[:10]}T23:59" if t else None
+
+
+def pack_chunks(store: Store, ranking: list[int], budget: int, used: int = 0) -> tuple[list[int], int]:
+    """Greedy packing in rank order: skip a chunk that does not fit, keep trying smaller ones."""
+    packed = []
+    for rowid in ranking:
+        n = store.chunk_tokens(rowid)
+        if used + n > budget:
+            continue
+        used += n
+        packed.append(rowid)
+        if budget - used < 8:
+            break
+    return packed, used
+
+
 class Retriever:
     def __init__(self, store: Store, embed, params: GraphParams | None = None):
         self.store = store
@@ -121,6 +142,7 @@ class Retriever:
         if arm not in ARMS:
             raise ValueError(f"unknown arm {arm!r}")
         qvec = self._qvec(query)
+        as_of = day_end(as_of)
         facts: list[int] = []
         if arm == "dense":
             ranking = self.dense(query, qvec)
@@ -128,9 +150,8 @@ class Retriever:
             ranking = self.hybrid(query, qvec)
         else:
             ranking, facts = self.graph_rank(query, as_of, qvec)
-        known = norm_time(as_of)
-        if known:
-            ranking = [r for r in ranking if self.store.chunk(r).date <= known]
+        if as_of:  # turns from after the question's day are not memory yet
+            ranking = [r for r in ranking if self.store.chunk(r).date <= as_of]
         out = Retrieved(arm, budget)
         used = 0
         fact_lines = []
@@ -146,14 +167,7 @@ class Retriever:
                 out.fact_ids.append(f)
                 end = self.store.valid_to(f, as_of)
                 out.current[f] = end is None or (as_of is not None and end > as_of)
-        for rowid in ranking:
-            n = self.store.chunk_tokens(rowid)
-            if used + n > budget:
-                continue
-            used += n
-            out.chunk_ids.append(rowid)
-            if budget - used < 8:
-                break
+        out.chunk_ids, used = pack_chunks(self.store, ranking, budget, used)
         chunks = sorted((self.store.chunk(r) for r in out.chunk_ids), key=lambda c: (c.date, c.session, int(c.turn_id.split(".")[1]), c.part))
         out.turn_ids = list(dict.fromkeys(c.turn_id for c in chunks))
         out.tokens = used

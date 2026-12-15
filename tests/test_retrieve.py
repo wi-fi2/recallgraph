@@ -74,3 +74,14 @@ def test_facts_block_takes_at_most_its_share(memory, embedder):
 def test_unknown_arm_rejected(memory, embedder):
     with pytest.raises(ValueError):
         Retriever(memory, embedder.embed).retrieve("bm25", "x", 100)
+
+
+def test_memory_cutoff_is_by_calendar_day(embedder):
+    # LongMemEval has evidence timestamped later on the question's own day; it must stay visible.
+    sessions, _ = build_sessions(
+        [[{"role": "user", "content": "I adopted a cat named Miso"}], [{"role": "user", "content": "I adopted a dog named Rex"}]],
+        ["2024-01-01T15:00", "2024-01-02T08:00"],
+    )
+    st = build_memory(sessions, embedder)
+    r = Retriever(st, embedder.embed).retrieve("dense", "What pet did I adopt?", 500, "2024-01-01T09:00")
+    assert r.turn_ids == ["S01.1"]

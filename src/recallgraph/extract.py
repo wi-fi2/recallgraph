@@ -20,32 +20,35 @@ from .ingest import Session, count_tokens, weekday
 from .llm import LLM, QuotaExhausted, ReplayMiss, parse_json
 from .store import Fact, Store, norm_time
 
-PROMPT_VERSION = "v3"
+PROMPT_VERSION = "v4"
 USER_TURN_TOKENS = 400
 BATCH_TOKENS = 20000
 
 SYSTEM = """You build a long-term memory of a user from their chat history with an assistant.
-From the USER messages below, extract durable facts about the user's life: themselves, people, pets,
-places, possessions, jobs, education, health, events they did or will do, habits, preferences,
-plans, counts and records. Skip requests, opinions about the task, and anything with no personal
-information. Never extract facts about the assistant.
+From the USER messages below, extract every fact about the user's life, including small specific
+details: who they are, people and pets, places, possessions, jobs, education, health, habits,
+preferences and plans, and events: what they did, bought, made, read, watched, visited or attended,
+with whom, when, how many and for how much. Skip the task they ask the assistant to do and anything
+with no personal information. Never extract facts about the assistant.
 
 Return JSON: {"facts": [{"turn": "S07.3", "subject": "user", "relation": "lives_in", "object": "Pune",
 "valid_from": "2023-05-20", "valid_to": null, "exclusive": true}, ...]}
 
 Rules:
 - subject: "user" for the user; otherwise a short name for the entity as the user names it
-  ("Max" for "my dog Max", "user's car" for an unnamed car).
-- relation: lowercase snake_case. Prefer: lives_in, works_at, job_title, studies_at, degree, owns,
-  has_pet, pet_name, family_member, partner, friend, hobby, likes, dislikes, visited, attended,
-  bought, uses, plans_to, goal, health_condition, diet, personal_best_<event>, count_<thing>,
-  status_<thing>. Name the attribute, not the change: a move is lives_in with a new valid_from.
-- object: the value, verbatim when it is a name, number, time or amount ("27:12", "3 times a week").
+  ("Max" for "my dog Max", "user's car" for an unnamed car, "Costa Rica trip" for a trip).
+- relation: lowercase snake_case naming the attribute or action. Prefer: lives_in, works_at,
+  job_title, studies_at, degree, owns, has_pet, family_member, partner, friend, hobby, likes,
+  dislikes, visited, attended, bought, price, worth, packed, read, watched, made, uses, plans_to,
+  goal, health_condition, diet, personal_best_<event>, count_<thing>, status_<thing>. Name the
+  attribute, not the change: a move is lives_in with a new valid_from.
+- object: the value, verbatim when it is a name, number, time, price or amount ("27:12", "7 shirts",
+  "$350", "triple what the user paid").
 - exclusive: true when the subject has one value of this relation at a time, so a new value replaces
-  the old one (where they live or work, a job title, a personal best, a current count or status).
-  false when values accumulate (visited, likes, owns, attended, bought).
-- valid_from: YYYY-MM-DD when the fact became true. Resolve "last week", "two months ago" and
-  weekdays against the session date. If unknown, use the session date.
+  the old one (where they live or work, a job title, a personal best, a current count, price or
+  status). false when values accumulate (visited, likes, owns, attended, bought).
+- valid_from: YYYY-MM-DD when the fact became true or the event happened. Resolve "last week",
+  "two months ago" and weekdays against the session date. If unknown, use the session date.
 - valid_to: YYYY-MM-DD only if the user says it stopped being true; otherwise null.
 - One fact per item. Keep dates, numbers and names exactly as the user gave them.
 If a batch has no personal facts, return {"facts": []}."""
@@ -106,6 +109,10 @@ class Extractor:
             return None
         p = self.cache_dir / f"{session_key(s, self.llm.model)}.json"
         return json.loads(p.read_text()) if p.exists() else None
+
+    def is_cached(self, s: Session) -> bool:
+        """True if extracting this session needs no LLM call."""
+        return not render_session(s) or self._cached(s) is not None
 
     def _save(self, s: Session, raw: list[dict]) -> None:
         if self.cache_dir:

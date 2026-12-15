@@ -30,6 +30,10 @@ def default_cache_dir() -> Path:
     return Path(os.environ.get("RECALLGRAPH_CACHE", Path.cwd() / "data" / "cache"))
 
 
+def default_model_dir() -> Path:
+    return Path(os.environ.get("RECALLGRAPH_MODELS", Path.cwd() / "data" / "models" / "minilm"))
+
+
 class Embedder:
     name = "base"
     max_tokens = 256
@@ -121,7 +125,7 @@ class OnnxEmbedder(Embedder):
         import onnxruntime as ort
         from tokenizers import Tokenizer
 
-        d = ensure_onnx_model(Path(model_dir) if model_dir else default_cache_dir().parent / "models" / "minilm")
+        d = ensure_onnx_model(Path(model_dir) if model_dir else default_model_dir())
         self.tok = Tokenizer.from_file(str(d / "tokenizer.json"))
         self.tok.enable_truncation(self.max_tokens)
         self.tok.enable_padding()
