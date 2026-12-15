@@ -1,0 +1,55 @@
+{
+ "about": "A made-up user's chat history for the demo. Nine sessions over 16 months; several facts change along the way.",
+ "today": "2025-06-01T09:00",
+ "sessions": [
+  {"date": "2024-01-14T07:30", "turns": [
+   {"role": "user", "content": "I'm putting together a running plan for the year. I live in Bengaluru and the early mornings here are perfect for running. My best 10K so far is 58:40 and I'd love to get under 55 minutes this year."},
+   {"role": "assistant", "content": "Going from 58:40 to under 55:00 is a realistic one-year goal. Build around three runs a week: one easy run of 40-50 minutes at a conversational pace, one interval session such as 6 x 800 m at goal 5K pace with 2 minutes of jogging between, and one long run that grows from 8 km to 14 km. Add a short strength routine twice a week (squats, lunges, calf raises, planks). Test yourself with a 5K time trial every six weeks, and keep most of your running easy so you can recover between the hard days."},
+   {"role": "user", "content": "Should I run on an empty stomach in the morning?"},
+   {"role": "assistant", "content": "For easy runs under an hour, many people do fine without eating. For intervals or long runs, a small snack 30-60 minutes before, such as a banana or a slice of toast with peanut butter, usually helps. Drink water when you wake up, and try any change on an easy day first."}
+  ]},
+  {"date": "2024-02-03T18:10", "turns": [
+   {"role": "user", "content": "I started guitar lessons last Saturday with a teacher called Rohan. I'm learning on an acoustic guitar. Any tips for practising chord changes?"},
+   {"role": "assistant", "content": "Chord changes get faster with short, focused practice. Pick two chords (say G and C) and switch between them for one minute while counting the changes; try to beat your count each day. Lift and place all fingers together rather than one at a time, keep your thumb relaxed behind the neck, and look for an anchor finger that can stay on the same string between chords. Ten to fifteen minutes a day beats one long session a week."}
+  ]},
+  {"date": "2024-03-22T13:45", "turns": [
+   {"role": "user", "content": "I work as a data analyst at Finlytics. My manager wants me to learn dbt before the next quarter. Where should I start?"},
+   {"role": "assistant", "content": "Start with the official dbt Fundamentals course, which is free and takes a few hours. Then set up dbt Core locally against a small warehouse (DuckDB works well for practice), build a staging model, an intermediate model and a mart, and add tests (unique, not_null) and documentation. Once that feels natural, learn incremental models, snapshots and macros. If your team already has a dbt project, reading its models is the fastest way to learn its conventions."}
+  ]},
+  {"date": "2024-06-09T10:05", "turns": [
+   {"role": "user", "content": "Big news: we adopted a beagle puppy and named her Mango! What should we buy first?"},
+   {"role": "assistant", "content": "Congratulations on Mango! For the first week: a crate sized for an adult beagle with a divider, food and water bowls, the puppy food the shelter or breeder used, a collar with an ID tag, a harness and a 2 m leash, chew toys, enzyme cleaner for accidents, and puppy pads. Book a vet visit for vaccinations and deworming. Beagles follow their noses, so a secure harness and recall training matter early."},
+   {"role": "user", "content": "How often should she eat?"},
+   {"role": "assistant", "content": "Puppies under six months usually eat three to four small meals a day; move to two meals a day after about six months. Follow the feeding guide on the food and adjust to keep her lean, since beagles put on weight easily."}
+  ]},
+  {"date": "2024-09-15T09:20", "turns": [
+   {"role": "user", "content": "Ran the Bengaluru 10K this morning in 54:55. Finally under 55! How should I recover this week?"},
+   {"role": "assistant", "content": "Well done on breaking 55 minutes! Take one or two days off or walk only, then run easy for the rest of the week, no intervals. Eat a good meal with protein and carbohydrates today, sleep well, and do gentle mobility work. If anything hurts beyond normal soreness after three or four days, ease off further."}
+  ]},
+  {"date": "2024-11-02T20:40", "turns": [
+   {"role": "user", "content": "I accepted an offer from Northwind Labs as a machine learning engineer! My last day at Finlytics is November 29. Any advice for the first month in a new role?"},
+   {"role": "assistant", "content": "Congratulations! In the first month, focus on learning how the team works rather than proving yourself fast. Ask for the architecture of the main systems, set up your development environment early, and ship a small change in the first two weeks to learn the release process. Keep a running document of questions and answers, meet each teammate one to one, and agree with your manager on what a good first 90 days looks like."}
+  ]},
+  {"date": "2025-01-10T08:15", "turns": [
+   {"role": "user", "content": "We moved to Pune last week for my new job. Mango hates the cold mornings here. Any running routes in Pune you'd suggest?"},
+   {"role": "assistant", "content": "Popular routes in Pune include the loop around Pashan Lake, the trails on Vetal Hill, the stretch along the Mula-Mutha riverfront, and the ARAI hill trail for hill work. Start running a little later while the mornings are cold, and give Mango a short warm-up walk first; a light dog jacket can help on the coldest days."}
+  ]},
+  {"date": "2025-03-30T11:00", "turns": [
+   {"role": "user", "content": "Just ran a 10K trail race in Pune in 53:12. New personal best! Also, I've switched from the acoustic to an electric guitar."},
+   {"role": "assistant", "content": "A personal best on a trail course is impressive, since trails are usually slower than roads. For the electric guitar, start with a small practice amp or an amp simulator with headphones, check the action and intonation, and expect lighter strings to feel easier on your fingers. Bends and palm muting are good first techniques to learn."}
+  ]},
+  {"date": "2025-05-18T19:30", "turns": [
+   {"role": "user", "content": "Can you help me plan a weekend trip to Lonavala with Mango? We'd drive up on Saturday morning."},
+   {"role": "assistant", "content": "Lonavala is about 65 km from Pune, around 1.5 to 2 hours by car. Leave early on Saturday to avoid traffic on the expressway. Look for pet-friendly homestays, which are common there, and pack water, a bowl, a towel, and her leash and harness. Tiger Point and Bhushi Dam are popular, but crowded on weekends; quieter walks near the lakes suit a dog better. Avoid the hottest part of the day and keep her away from steep edges."}
+  ]}
+ ],
+ "questions": [
+  "Where do I live now?",
+  "Where was I living in March 2024?",
+  "What is my current 10K personal best?",
+  "Where do I work?",
+  "How long have I been taking guitar lessons?",
+  "What breed is Mango?",
+  "What is my sister's name?"
+ ]
+}
