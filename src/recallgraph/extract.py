@@ -146,11 +146,13 @@ class Extractor:
                     out[s.label] = []
                 continue
             by_session: dict[str, list[dict]] = {s.label: [] for s in batch}
+            width = len(batch[0].label) - 1
             for f in facts if isinstance(facts, list) else []:
-                if isinstance(f, dict):
-                    label = str(f.get("turn", "")).split(".")[0]
+                m = re.match(r"\s*S?(\d+)\.(\d+)", str(f.get("turn", ""))) if isinstance(f, dict) else None
+                if m:  # accept "S7.3" for "S07.3"
+                    label = f"S{int(m.group(1)):0{width}d}"
                     if label in by_session:
-                        by_session[label].append(f)
+                        by_session[label].append({**f, "turn": f"{label}.{int(m.group(2))}"})
             for s in batch:
                 out[s.label] = by_session[s.label]
                 self._save(s, by_session[s.label])

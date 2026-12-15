@@ -26,7 +26,7 @@ from .store import Store
 DEMO_DIR = Path(os.environ.get("RECALLGRAPH_DEMO_DIR", Path(__file__).resolve().parents[2] / "demo"))
 DEMO_BUDGET = 400
 ANSWER_MODEL = "gemini-3.1-flash-lite"
-EXTRACT_MODEL = "gemini-3-flash-preview"
+EXTRACT_MODEL = "gemini-3.5-flash-lite"
 
 
 def load_history(path: str | Path):

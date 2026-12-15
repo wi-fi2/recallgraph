@@ -80,3 +80,9 @@ def test_facts_from_extraction_link_supersession(sessions):
     assert st.stats()["supersedes"] == 2
     current = {st.fact(i).object_name for i in st.facts_as_of("2025-06-01")}
     assert {"Pune", "53:12", "Mango", "beagle"} == current
+
+
+def test_unpadded_turn_labels_are_accepted(sessions):
+    reply = json.dumps({"facts": [{"turn": "S3.1", "subject": "user", "relation": "lives_in", "object": "Pune", "exclusive": True}]})
+    raw = Extractor(FakeLLM(lambda m: reply)).extract(sessions)
+    assert raw["S03"] == [{"turn": "S03.1", "subject": "user", "relation": "lives_in", "object": "Pune", "exclusive": True}]
