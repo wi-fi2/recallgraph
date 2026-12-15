@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.env
+data/
+web/node_modules/
+web/dist/
+*.sqlite
+*.sqlite-*
+graphify-out/
