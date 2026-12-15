@@ -59,3 +59,17 @@ def test_summarize_qa_counts_undecided_as_wrong():
     g = s["groups"]["knowledge-update + temporal-reasoning"]
     assert g["n"] == 1 and g["accuracy"]["graph"]["mean"] == 0.0 and g["accuracy"]["dense"]["mean"] == 1.0
     assert s["groups"]["abstention"]["accuracy"]["graph"]["mean"] == 1.0
+
+
+def test_report_renders_the_measured_numbers(tmp_path):
+    import json
+
+    from recallgraph import report
+
+    rows = [_row("a", "knowledge-update", 2, 0.0, 1.0), _row("b", "knowledge-update", 1, 1.0, 1.0)]
+    p = tmp_path / "r.json"
+    p.write_text(json.dumps({"meta": {"slices": ["test:2"]}, "summary": summarize_retrieval(rows, budgets=(512,)), "rows": rows}))
+    text = report.retrieval_tables(p)
+    assert "| graph | 100.0% [100.0%, 100.0%] |" in text
+    assert "| graph - dense | +50.0 pp" in text and "(1 won, 0 lost)" in text
+    assert "| knowledge-update | 2 | 50.0% | 50.0% | 100.0% |" in report.category_table(p, "512")

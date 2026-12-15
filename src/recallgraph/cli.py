@@ -237,6 +237,21 @@ def cmd_demo(args):
     print(json.dumps(build(DEMO_DIR, make_embedder(args.embedder), "replay" if args.replay else "live"), indent=1))
 
 
+def cmd_report(args):
+    from . import report
+
+    res = Path(args.dir)
+    parts = []
+    if (res / "retrieval_test.json").exists():
+        rt = res / "retrieval_test.json"
+        parts += ["### Retrieval (test)", report.retrieval_tables(rt), "", report.category_table(rt, args.budget)]
+    if (res / "qa_test.json").exists():
+        parts += ["", "### QA (test)", report.qa_table(res / "qa_test.json")]
+    if (res / "judge_calibration.json").exists():
+        parts += ["", report.calibration_line(res / "judge_calibration.json")]
+    print("\n".join(parts))
+
+
 def cmd_serve(args):
     import uvicorn
 
@@ -316,6 +331,11 @@ def main(argv=None):
     p.add_argument("--replay", action="store_true")
     common(p)
     p.set_defaults(fn=cmd_demo)
+
+    p = sub.add_parser("report", help="print the results tables as markdown")
+    p.add_argument("--dir", default="results")
+    p.add_argument("--budget", default="1024", help="budget for the per-category table")
+    p.set_defaults(fn=cmd_report)
 
     p = sub.add_parser("serve", help="serve the web demo")
     p.add_argument("--host", default="127.0.0.1")

@@ -63,7 +63,7 @@ def rrf(lists: list[list[int]], weights: list[float] | None = None, k: int = RRF
 
 def day_end(t: str | None) -> str | None:
     """The end of t's calendar day. Memory cut-offs are by day: in LongMemEval-S, 43 questions have
-    evidence sessions timestamped a few hours after the question on the same day."""
+    evidence sessions timestamped later on the question's own day."""
     t = norm_time(t)
     return f"{t[:10]}T23:59" if t else None
 
