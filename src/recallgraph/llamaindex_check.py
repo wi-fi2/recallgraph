@@ -2,7 +2,7 @@
 
 The dense arm in retrieve.py uses sqlite-vec. Here the same chunks and the same vectors go into a
 LlamaIndex VectorStoreIndex (its default in-memory vector store), its retriever ranks them, and the
-ranking is packed with the same packer. If the two agree, the baseline is the standard one and the
+ranking is cut to the question's day and packed with the same packer. If the two agree, the baseline is the standard one and the
 graph arm is not being compared with a weakened dense retriever.
 """
 
@@ -13,7 +13,7 @@ from .embed import Embedder
 from .ingest import chunk_sessions
 from .memory import build_memory
 from .metrics import all_gold_recall
-from .retrieve import CANDIDATES, Retriever, pack_chunks
+from .retrieve import CANDIDATES, Retriever, day_end
 
 
 def llamaindex_ranking(chunks, vectors, qvec, k: int = CANDIDATES) -> list[str]:
@@ -45,8 +45,8 @@ def crosscheck(questions_path, gold_path, qids: list[str], embedder: Embedder, b
         if g:
             for b in budgets:
                 packed_ours = ours.retrieve("dense", q.question, b, q.question_date).turn_ids
-                packed, _ = pack_chunks(store, [rowid[c] for c in li_ids], b)
-                packed_li = {store.chunk(r).turn_id for r in packed}
+                li_rank = [rowid[c] for c in li_ids if store.chunk(rowid[c]).date <= day_end(q.question_date)]
+                packed_li = ours.pack("dense", li_rank, [], b).turn_ids
                 row[f"recall_ours_{b}"] = all_gold_recall(packed_ours, g)
                 row[f"recall_llamaindex_{b}"] = all_gold_recall(packed_li, g)
         rows.append(row)

@@ -197,6 +197,10 @@ class Retriever:
             ranking = self.hybrid_userboost(query, qvec, as_of)
         else:
             ranking, facts = self.graph_rank(query, as_of, qvec)
+        return self.pack(arm, ranking, facts, budget, as_of)
+
+    def pack(self, arm: str, ranking: list[int], facts: list[int], budget: int, as_of: str | None = None) -> Retrieved:
+        """Pack a chunk ranking (and, for the graph arm, a fact ranking) into the budget and render it."""
         out = Retrieved(arm, budget)
         used = count_tokens(CHUNKS_HEADER + "\n")
         fact_lines: list[str] = []
