@@ -48,16 +48,19 @@ def extraction_usage(cache_dir, model: str) -> dict:
 
 
 def same_day_evidence(questions_path, gold_path) -> dict:
-    """Questions whose gold evidence sessions include one dated after the question's time but on its
-    calendar day (the reason the memory cut-off is by day)."""
+    """Questions with gold evidence dated after the question's time but on its calendar day (the
+    reason the memory cut-off is by day), counted by evidence turns (what the scorer checks) and by
+    evidence sessions."""
     gold = load_gold(gold_path)
-    by_type: dict[str, int] = {}
+    out = {"by_evidence_turns": {}, "by_evidence_sessions": {}}
     for q in iter_questions(questions_path):
         dates = {s.label: s.date for s in q.sessions}
-        later = [dates[s] for s in gold[q.qid]["sessions"] if dates[s] > q.question_date and dates[s][:10] == q.question_date[:10]]
-        if later:
-            by_type[q.qtype] = by_type.get(q.qtype, 0) + 1
-    return {"questions": sum(by_type.values()), "by_type": dict(sorted(by_type.items()))}
+        late = {label for label, d in dates.items() if d > q.question_date and d[:10] == q.question_date[:10]}
+        turn_sessions = {t.split(".")[0] for t in gold[q.qid]["turns"]}
+        for key, labels in (("by_evidence_turns", turn_sessions), ("by_evidence_sessions", set(gold[q.qid]["sessions"]))):
+            if labels & late:
+                out[key][q.qtype] = out[key].get(q.qtype, 0) + 1
+    return {k: {"questions": sum(v.values()), "by_type": dict(sorted(v.items()))} for k, v in out.items()}
 
 
 def gold_roles(questions_path, gold_path, qids: list[str]) -> dict:
