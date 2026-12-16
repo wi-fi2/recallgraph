@@ -40,14 +40,16 @@ def retrieval_tables(path: str | Path) -> str:
     return "\n".join(out)
 
 
-def category_table(path: str | Path, budget: str, arms=("dense", "hybrid", "graph")) -> str:
+def category_table(path: str | Path, budget: str, arms=("dense", "hybrid", "hybrid+userboost", "graph")) -> str:
     r = json.loads(Path(path).read_text())
     cats = r["summary"]["by_budget"][budget]["by_category"]
-    out = [f"Per category at {budget} tokens (all-gold recall; graph minus hybrid, paired).\n"]
-    out.append("| Category | n | " + " | ".join(arms) + " | graph - hybrid |")
-    out.append("|---|---|" + "---|" * (len(arms) + 1))
+    arms = [a for a in arms if a in next(iter(cats.values()))]
+    diffs = [k for k in ("graph - hybrid", "graph - hybrid+userboost") if k in next(iter(cats.values()))]
+    out = [f"Per category at {budget} tokens (all-gold recall; graph minus a baseline, paired).\n"]
+    out.append("| Category | n | " + " | ".join(arms + diffs) + " |")
+    out.append("|---|---|" + "---|" * (len(arms) + len(diffs)))
     for c, v in cats.items():
-        out.append(f"| {c} | {v['n']} | " + " | ".join(pct(v[a]) for a in arms) + f" | {pp(v['graph - hybrid'])} |")
+        out.append(f"| {c} | {v['n']} | " + " | ".join([pct(v[a]) for a in arms] + [pp(v[k]) for k in diffs]) + " |")
     return "\n".join(out)
 
 
@@ -60,13 +62,14 @@ def qa_table(path: str | Path) -> str:
         f"QA accuracy at {meta['budget']} tokens; answers by `{meta['answer_model']}`, judged by `{meta['judge_model']}`; "
         f"{s['n_questions']} questions, {s['undecided_verdicts']} undecided verdicts (counted wrong).\n"
     ]
-    out.append("| Questions | n | " + " | ".join(arms) + " | graph - dense | graph - hybrid |")
-    out.append("|---|---|" + "---|" * (len(arms) + 2))
+    keys = [k for k in next(iter(groups.values()))["paired"]]
+    out.append("| Questions | n | " + " | ".join(arms + keys) + " |")
+    out.append("|---|---|" + "---|" * (len(arms) + len(keys)))
     for name, g in groups.items():
         if not g["n"]:
             continue
         cells = [f"{pct(g['accuracy'][a]['mean'])} [{pct(g['accuracy'][a]['lo'])}, {pct(g['accuracy'][a]['hi'])}]" for a in arms]
-        diffs = [pp(g["paired"][k]) for k in ("graph - dense", "graph - hybrid") if k in g["paired"]]
+        diffs = [f"{pp(g['paired'][k])} ({g['paired'][k]['wins']} won, {g['paired'][k]['losses']} lost)" for k in keys]
         out.append(f"| {name} | {g['n']} | " + " | ".join(cells + diffs) + " |")
     return "\n".join(out)
 
@@ -75,7 +78,8 @@ def calibration_line(path: str | Path) -> str:
     r = json.loads(Path(path).read_text())
     s = r["summary"]
     return (
-        f"Judge `{r['meta']['judge_model']}` on {s['n']} cases with labels known by construction: agreement {pct(s['agreement'])}, "
-        f"Cohen's kappa {s['kappa']:.2f}, true-positive rate {pct(s['true_positive_rate'])}, true-negative rate "
-        f"{pct(s['true_negative_rate'])}, {s['undecided']} undecided."
+        f"Judge sanity check (not a reliability estimate): `{r['meta']['judge_model']}` on {s['n']} constructed cases whose labels "
+        f"are known by construction (gold restated, another question's answer, \"I don't know\" on abstention questions) "
+        f"agreed on {round(s['agreement'] * s['n'])} of {s['n']}. These cases are far easier than real answers; "
+        "`results/judge_audit_sheet.csv` holds real answers for grading by hand."
     )

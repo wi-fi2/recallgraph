@@ -234,6 +234,7 @@ def cmd_audit(args):
         extraction_usage,
         family,
         gold_roles,
+        judge_audit_sheet,
         same_day_evidence,
         sensitivity,
         sha256_json,
@@ -280,6 +281,8 @@ def cmd_audit(args):
             "dev:30": store_patterns(QUESTIONS, dev, embedder, extractor),
         },
     }
+    if qa.exists():
+        out["judge_audit_sheet"] = judge_audit_sheet(qa, res / "judge_audit_sheet.csv")
     write_json(args.out, out)
     print(json.dumps({k: v for k, v in out.items() if k != "sensitivity_without_crossing_families"}, indent=1))
 

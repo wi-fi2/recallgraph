@@ -140,3 +140,41 @@ def store_patterns(questions_path, qids: list[str], embedder, extractor) -> dict
         c["facts_from_multi_chunk_turns"] += db.execute(multi_chunk).fetchone()[0]
         c["sessions_after_question_day"] += sum(s.date > as_of for s in q.sessions)
     return c
+
+
+SHEET_FIELDS = ["case", "qid", "category", "arm", "selected_because", "question", "gold_answer", "answer", "judge_verdict", "human_label"]
+
+
+def judge_audit_sheet(qa_path, out_csv, total: int = 30, seed: int = 0, arms=("graph", "hybrid")) -> dict:
+    """A sheet for grading the judge by hand: every question where the judge scored graph and hybrid
+    differently (both answers), plus a seeded random sample of the other answers, up to `total`.
+    `human_label` is left blank for a person to fill in (yes / no)."""
+    import csv
+    import random
+
+    rows = json.loads(Path(qa_path).read_text())["rows"]
+    disagree = [r for r in rows if all(a in r["arms"] for a in arms) and r["arms"][arms[0]]["correct"] != r["arms"][arms[1]]["correct"]]
+    cases = [(r, a, f"{arms[0]} and {arms[1]} judged differently") for r in disagree for a in arms]
+    rest = [(r, a, "random sample") for r in rows if r not in disagree for a in r["arms"]]
+    random.Random(seed).shuffle(rest)
+    cases += rest[: max(0, total - len(cases))]
+    with open(out_csv, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=SHEET_FIELDS)
+        w.writeheader()
+        for i, (r, a, why) in enumerate(cases, start=1):
+            v = r["arms"][a]["correct"]
+            w.writerow(
+                {
+                    "case": i,
+                    "qid": r["qid"],
+                    "category": r["category"],
+                    "arm": a,
+                    "selected_because": why,
+                    "question": r["question"],
+                    "gold_answer": r["gold"],
+                    "answer": r["arms"][a]["answer"],
+                    "judge_verdict": "undecided" if v is None else ("yes" if v else "no"),
+                    "human_label": "",
+                }
+            )
+    return {"cases": len(cases), "disagreeing_questions": len(disagree)}
