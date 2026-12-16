@@ -23,7 +23,14 @@ rule. It is compared with dense RAG and hybrid BM25 + dense RAG **at the same co
 budget** on LongMemEval, and ships with a small web demo that shows, for each answer, the cited turns
 and the retrieved subgraph.
 
-RESULTS_SUMMARY
+**Results on LongMemEval-S (150 held-out test questions, one run).** The graph arm finds all of a
+question's gold evidence more often than both baselines at every budget. At 1024 tokens all-gold
+recall is 76.6% against 64.5% for hybrid and 44.7% for dense: **+12.1 pp over hybrid [95% CI +5.7,
++18.4]** and **+31.9 pp over dense [+23.4, +40.4]** (141 scored questions). The gain is largest on
+temporal-reasoning questions (+23.4 pp over hybrid). **It does not carry over to answers:** on the
+68 knowledge-update and temporal-reasoning test questions, QA accuracy at 2048 tokens is 70.6% for
+graph against 72.1% for hybrid (−1.5 pp [−7.4, +4.4]) and 61.8% for dense (+8.8 pp [−2.9, +20.6]).
+The 3 abstention variants among those types were answered correctly by every arm.
 
 ```mermaid
 flowchart LR
@@ -64,7 +71,88 @@ docker build -t recallgraph . && docker run -p 7860:7860 recallgraph
 
 ## Results
 
-RESULTS_TABLES
+### Headline 1: evidence recall at a fixed budget (test)
+All-gold-evidence recall, 141 scored questions (['test:150']); 95% bootstrap intervals.
+
+| Arm | 512 tokens | 1024 tokens | 2048 tokens |
+|---|---|---|---|
+| dense | 29.1% [22.0%, 36.9%] | 44.7% [36.9%, 52.5%] | 62.4% [54.6%, 70.2%] |
+| hybrid | 51.1% [42.6%, 58.9%] | 64.5% [56.7%, 72.3%] | 77.3% [70.2%, 84.4%] |
+| graph | 58.9% [51.1%, 67.4%] | 76.6% [69.5%, 83.7%] | 83.7% [77.3%, 89.4%] |
+| graph:no-facts-block | 62.4% [54.6%, 70.2%] | 75.2% [68.1%, 82.3%] | 83.7% [77.3%, 89.4%] |
+| graph:no-expansion | 53.9% [45.4%, 62.4%] | 70.9% [63.1%, 78.0%] | 77.3% [70.2%, 84.4%] |
+
+| Paired difference | 512 tokens | 1024 tokens | 2048 tokens |
+|---|---|---|---|
+| graph - dense | +29.8 pp [+22.0, +37.6] (43 won, 1 lost) | +31.9 pp [+23.4, +40.4] (48 won, 3 lost) | +21.3 pp [+14.2, +28.4] (31 won, 1 lost) |
+| graph:no-facts-block - dense | +33.3 pp [+25.5, +41.2] (48 won, 1 lost) | +30.5 pp [+22.0, +39.0] (46 won, 3 lost) | +21.3 pp [+14.2, +28.4] (31 won, 1 lost) |
+| graph:no-expansion - dense | +24.8 pp [+17.7, +32.6] (36 won, 1 lost) | +26.2 pp [+18.4, +34.0] (40 won, 3 lost) | +14.9 pp [+8.5, +21.3] (23 won, 2 lost) |
+| graph - hybrid | +7.8 pp [+0.7, +14.9] (19 won, 8 lost) | +12.1 pp [+5.7, +18.4] (20 won, 3 lost) | +6.4 pp [+2.8, +10.6] (9 won, 0 lost) |
+| graph:no-facts-block - hybrid | +11.3 pp [+4.3, +18.4] (23 won, 7 lost) | +10.6 pp [+4.3, +17.0] (19 won, 4 lost) | +6.4 pp [+2.8, +10.6] (9 won, 0 lost) |
+| graph:no-expansion - hybrid | +2.8 pp [-3.5, +9.2] (12 won, 8 lost) | +6.4 pp [+2.1, +11.3] (10 won, 1 lost) | +0.0 pp [-2.1, +2.1] (1 won, 1 lost) |
+
+Per category at 1024 tokens (all-gold recall; graph minus hybrid, paired).
+
+| Category | n | dense | hybrid | graph | graph - hybrid |
+|---|---|---|---|---|---|
+| abstention | 2 | 50.0% | 100.0% | 100.0% | +0.0 pp [+0.0, +0.0] |
+| knowledge-update | 21 | 38.1% | 76.2% | 81.0% | +4.8 pp [-9.5, +19.0] |
+| multi-session | 33 | 24.2% | 54.5% | 66.7% | +12.1 pp [-3.0, +27.3] |
+| single-session-assistant | 18 | 100.0% | 94.4% | 94.4% | +0.0 pp [+0.0, +0.0] |
+| single-session-preference | 5 | 60.0% | 60.0% | 60.0% | +0.0 pp [+0.0, +0.0] |
+| single-session-user | 15 | 73.3% | 86.7% | 93.3% | +6.7 pp [+0.0, +20.0] |
+| temporal-reasoning | 47 | 29.8% | 46.8% | 70.2% | +23.4 pp [+12.8, +36.2] |
+
+### Headline 2: QA accuracy on knowledge-update and temporal-reasoning questions (test)
+QA accuracy at 2048 tokens; answers by `gemini:gemini-3.1-flash-lite`, judged by `gemini:gemini-3.5-flash-lite`; 71 questions, 0 undecided verdicts (counted wrong).
+
+| Questions | n | dense | hybrid | graph | graph - dense | graph - hybrid |
+|---|---|---|---|---|---|---|
+| knowledge-update + temporal-reasoning | 68 | 61.8% [50.0%, 73.5%] | 72.1% [60.3%, 82.4%] | 70.6% [58.8%, 80.9%] | +8.8 pp [-2.9, +20.6] | -1.5 pp [-7.4, +4.4] |
+| knowledge-update | 21 | 85.7% [71.4%, 100.0%] | 95.2% [85.7%, 100.0%] | 90.5% [76.2%, 100.0%] | +4.8 pp [-9.5, +19.0] | -4.8 pp [-14.3, +0.0] |
+| temporal-reasoning | 47 | 51.1% [36.2%, 66.0%] | 61.7% [46.8%, 74.5%] | 61.7% [46.8%, 74.5%] | +10.6 pp [-4.3, +25.5] | +0.0 pp [-8.5, +8.5] |
+| abstention | 3 | 100.0% [100.0%, 100.0%] | 100.0% [100.0%, 100.0%] | 100.0% [100.0%, 100.0%] | +0.0 pp [+0.0, +0.0] | +0.0 pp [+0.0, +0.0] |
+
+Judge check: `gemini:gemini-3.5-flash-lite` on 50 cases with labels known by construction: agreement 100.0%, Cohen's kappa 1.00, true-positive rate 100.0%, true-negative rate 100.0%, 0 undecided.
+
+The headline numbers are the `graph - dense` and `graph - hybrid` rows: graph uses the caps tuned on
+dev, with the 15% facts block. The two ablations reuse those caps. `graph:no-facts-block` gives the
+whole budget to turns. `graph:no-expansion` keeps only the hybrid seeds' own facts and their
+supersession links, with no one-hop expansion. Two things stand out:
+
+- The one-hop expansion gives at least half of the gain over hybrid at every budget. Without it,
+  the margin is +2.8, +6.4 and +0.0 pp instead of +7.8, +12.1 and +6.4 pp (512, 1024 and 2048
+  tokens).
+- The facts block costs recall at 512 tokens: without it the arm scores 62.4% against 58.9%. At 2048
+  tokens it costs nothing. It was non-empty for 93 of the 150 test questions; over all 150 it averaged 1.2,
+  2.5 and 3.5 fact lines at the three budgets.
+
+The tuned caps use no direct fact search (`fact_k = 0`), and they do not skip hub entities
+(`max_degree = 1000`). Almost every fact has `user` as its subject, so the expansion through `user`
+in practice adds the four user facts closest to the question. That works like a small fact search
+seeded from the hybrid hits, more than a walk along specific relations. Each fact's other entity adds
+up to four more facts.
+
+**Dev (30 questions, 29 scored; the caps were tuned on these, so these numbers are optimistic):**
+graph minus hybrid was +27.6 pp [+13.8, +44.8] at 512 tokens, +10.3 pp [+0.0, +20.7] at 1024 and
++3.4 pp [+0.0, +10.3] at 2048. The test set shows the gain at 1024 tokens holding up, while the large
+dev gain at 512 tokens shrinks to +7.8 pp.
+
+**Retrieval gains did not become QA gains.** At 2048 tokens graph answered 70.6% of the 68
+knowledge-update and temporal-reasoning questions correctly, and hybrid 72.1%. Over all categories,
+graph's recall lead at that budget is 6.4 pp; it does not show up in the answers. Joining the two
+result files: graph had every gold turn in context for 56 of the 68 questions and hybrid for 50. Yet
+graph answered 10 of its 56 wrong, and hybrid answered 7 right without complete evidence. With a
+flash-lite answer model, having the evidence was not the limiting step on these questions.
+
+**Baseline check.** The dense baseline is implemented directly on sqlite-vec. Given the same
+vectors, a stock LlamaIndex `VectorStoreIndex` retriever returned the same top-20 chunk set on all
+180 dev and test questions, in the same order on 176. Packed at each budget, it gave the same
+all-gold recall on all 170 scored questions (`results/llamaindex_crosscheck.json`).
+
+**Cost.** Fact extraction for the 180 histories took 180 requests to `gemini-3.5-flash-lite`:
+2,778,431 prompt tokens and 440,708 completion tokens, on the free tier. Retrieval scoring uses no
+LLM and runs on CPU.
 
 Method details, including every model id, are in [docs/method.md](docs/method.md); raw per-question
 results are in [results/](results/). Reproduce with `scripts/run_eval.sh`.
@@ -97,13 +185,36 @@ st.valid_to(b)  # -> "2025-01-03T00:00"
 
 **The graph arm.** Hybrid retrieval gives seed chunks. Facts come from those seed turns and from
 BM25 + dense search over fact text; the top seed facts are expanded by one hop over shared entities
-(capped per entity, skipping hub entities such as the user); every superseded fact pulls its newest
-successor in ahead of it. The facts' source turns are fused with the hybrid ranking, and a facts
+(capped per entity, ranked by similarity to the question, optionally skipping hub entities); every
+superseded fact pulls its newest successor in ahead of it. The facts' source turns are fused with the hybrid ranking, and a facts
 block with validity intervals takes a fixed 15% of the budget. Caps were tuned on dev questions only.
 
 ## Limits
 
-RESULTS_LIMITS
+- **Better retrieval did not mean better answers here.** The headline recall gains did not show up
+  in QA accuracy against hybrid. Recall at a budget measures what the agent could see, not what it
+  gets right.
+- **Small slices, one run.** 150 test and 30 dev questions out of 500, picked by a seeded hash, with
+  each configuration run once. Intervals come from bootstrapping over questions. They do not cover
+  run-to-run variation in the LLM extraction, and per-category slices are small.
+- **Free-tier models.** Extraction, answering and judging use Gemini flash-lite models on the free
+  tier, with minimal reasoning. A stronger extractor would probably give the graph arm more to work
+  with; this was not tested.
+- **The extractor sees user turns only.** This keeps the cost down. Facts that only the assistant
+  stated (for example a recommendation the user asks about later) reach the graph arm only through
+  its hybrid seeds.
+- **Entity resolution is string normalisation.** It has no embedding or LLM merge step, so "my
+  Honda" and "the car" stay two entities.
+- **The judge's agreement is an upper bound.** The calibration cases have labels known by
+  construction, which makes them easier than real answers. No person graded the real answers.
+- **Day-granular memory cut-off.** Turns from later on the question's own calendar day count as
+  known; see [method](docs/method.md#data) for why.
+- **LlamaIndex is used only as a cross-check of the dense baseline** (see above). It is not part of
+  the system.
+- **Not built (by design):** a graph database server, fact consolidation or forgetting, multi-user
+  auth, custom embedding training, multi-agent orchestration.
+- **Tuned on 29 scored dev questions.** The grid has 162 settings, so the dev numbers are optimistic.
+  The test numbers are the ones to quote.
 
 ## Related work
 

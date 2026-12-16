@@ -2,6 +2,7 @@
 # Reproduce results/ from scratch. Needs a free-tier GEMINI_API_KEY in the environment, or
 # ENV_FILE=path/to/.env to have recallgraph read it (the key is never written anywhere).
 # Every LLM response is cached under data/cache, so a rerun after a quota stop resumes.
+# If IPv6 connections stall on your network, export RECALLGRAPH_IPV4=1.
 set -euo pipefail
 ENV=()
 [[ -n "${ENV_FILE:-}" ]] && ENV=(--env-file "$ENV_FILE")
@@ -14,7 +15,7 @@ mkdir -p data/raw results
 [[ -f data/lme/questions.jsonl ]] || recallgraph ingest data/raw/longmemeval_s_cleaned.json
 
 recallgraph embed "${SLICES[@]}" --embedder "$EMBEDDER"
-recallgraph "${ENV[@]}" extract "${SLICES[@]}"
+recallgraph ${ENV[@]+"${ENV[@]}"} extract "${SLICES[@]}"
 
 # Graph-arm caps are tuned on dev only, then frozen for test.
 recallgraph tune dev:30 --embedder "$EMBEDDER" --out results/tuning_dev.json
@@ -22,9 +23,9 @@ recallgraph eval retrieval test:150 --embedder "$EMBEDDER" --params results/tuni
 recallgraph eval retrieval dev:30 --embedder "$EMBEDDER" --params results/tuning_dev.json --out results/retrieval_dev.json
 
 # Judge agreement on labels known by construction (dev questions), then QA on the test slice.
-recallgraph "${ENV[@]}" calibrate dev --out results/judge_calibration.json
-recallgraph "${ENV[@]}" eval qa test:150 --types knowledge-update,temporal-reasoning --embedder "$EMBEDDER" \
+recallgraph ${ENV[@]+"${ENV[@]}"} calibrate dev --pairs 23 --out results/judge_calibration.json
+recallgraph ${ENV[@]+"${ENV[@]}"} eval qa test:150 --types knowledge-update,temporal-reasoning --embedder "$EMBEDDER" \
   --params results/tuning_dev.json --out results/qa_test.json
 
 # Optional: the dense arm against a stock LlamaIndex retriever (pip install -e ".[llamaindex]").
-recallgraph crosscheck test:150 --embedder "$EMBEDDER" --out results/llamaindex_crosscheck.json
+recallgraph crosscheck test:150 dev:30 --embedder "$EMBEDDER" --out results/llamaindex_crosscheck.json

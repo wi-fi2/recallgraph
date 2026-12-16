@@ -62,8 +62,13 @@ chunks are shown in date order.
   turn, "superseded" mark) takes up to 15% of the budget. This share was fixed before any results
   were seen and counts against the budget like any chunk, but facts are not evidence turns, so it
   can only lower the graph arm's recall. The ablation `graph:no-facts-block` shows the cost.
-- Caps were tuned on dev only (grid in `evaluate.TUNING_GRID`, objective: all-gold recall averaged
-  over the three budgets) and frozen for test.
+- Caps were tuned on dev only (grid in `evaluate.TUNING_GRID`, 162 settings; objective: all-gold
+  recall averaged over the three budgets) and frozen for test. Chosen (`results/tuning_dev.json`):
+  `seed_chunks=10, fact_k=0, seed_facts=10, expand_cap=4, max_degree=1000, fact_weight=0.5,
+  fact_frac=0.15`. The dev objective was 0.897, against 0.759 for hybrid. Ties are broken by grid
+  order. `fact_k=0` turns off direct fact search, and `max_degree=1000` turns off hub skipping.
+- Ablations on test reuse those caps with one change each: `graph:no-facts-block` (`fact_frac=0`)
+  and `graph:no-expansion` (`expand_cap=0`).
 
 ## Headline 1: retrieval recall at a budget (no LLM in the scoring)
 
@@ -80,7 +85,8 @@ answers each knowledge-update and temporal-reasoning question in the test slice 
 2048-token budget. A different model judges each answer yes/no against the gold answer, with
 LongMemEval's criteria (rewritten in our words; see `judge.py`). Undecided verdicts count as wrong.
 
-The judge's agreement is measured on 50 cases from dev questions whose labels are known by
+The judge's agreement is measured on 50 cases (23 answerable questions × 2, plus 2 abstention
+questions × 2; `calibrate dev --pairs 23`) from dev knowledge-update and temporal-reasoning questions whose labels are known by
 construction and can be checked by a person at a glance: the gold answer restated (correct), another
 question's gold answer (wrong), "I don't know" on an abstention question (correct) and a made-up
 answer on one (wrong). These are easier than real answers, so the agreement is an upper bound on
@@ -94,3 +100,24 @@ the judge's reliability on real outputs, not an estimate of it.
 | Answering | `gemini-3.1-flash-lite` | same |
 | Judge | `gemini-3.5-flash-lite` | same |
 | Embeddings | `all-MiniLM-L6-v2` | local, onnxruntime |
+
+Model ids are the ones the Google AI Studio OpenAI-compatible endpoint accepted on 2026-12-16. Every
+request and response is cached under `data/cache/llm` by a hash of its content; `results/*.json`
+record the model ids, the git commit and the tuned caps in their `meta` block.
+
+## As run (2026-12-16)
+
+- Slices: `dev:30` (29 scored for retrieval) and `test:150` (141 scored for retrieval; the other 9
+  have no evidence turns). QA: the 71 knowledge-update and temporal-reasoning questions in
+  `test:150` (68 answerable, 3 abstention).
+- Budgets: 512, 1024 and 2048 tokens for retrieval, and 2048 tokens for QA.
+- Extraction: 180 requests (one per history) with prompt `v4`, using 2,778,431 prompt tokens and
+  440,708 completion tokens. No request failed.
+- Machine: Apple M1, 16 GB, shared with other jobs. Embeddings were computed on CPU with 4 threads.
+- If IPv6 connections stall on your network, set `RECALLGRAPH_IPV4=1`. Here each new connection
+  otherwise took about 160 s.
+- Earlier attempts that did not produce reported numbers:
+  - An extraction pilot with prompt `v3` on dev questions only. Gold detail facts were often missing,
+    so the graph arm lost to hybrid at 512 tokens. That led to prompt `v4` and a wider grid.
+  - Extraction with `gemini-3-flash`, stopped by its 20-requests-per-day free-tier limit.
+  - Extraction with a local Ollama model, too slow on the shared machine.
