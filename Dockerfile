@@ -18,8 +18,7 @@ COPY pyproject.toml README.md LICENSE ./
 COPY src ./src
 RUN pip install --no-cache-dir -e .
 # Warm the tokenizer and the embedding model (used in live mode for new questions) at build time.
-RUN python -c "import tiktoken; tiktoken.get_encoding('cl100k_base')" && \
-    python -c "from pathlib import Path; from recallgraph.embed import ensure_onnx_model; ensure_onnx_model(Path('/app/data/models/minilm'))"
+RUN recallgraph warmup --live
 COPY demo ./demo
 COPY --from=web /web/dist ./web/dist
 RUN chown -R user:user /app

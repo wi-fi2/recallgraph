@@ -7,19 +7,37 @@ packed context can show when something was said. Session ids shown to models are
 
 from __future__ import annotations
 
+import os
 import re
 from dataclasses import dataclass, field
 from datetime import datetime
 from functools import lru_cache
+from pathlib import Path
 
 MAX_CHUNK_TOKENS = 200
+
+
+class TokenizerUnavailable(RuntimeError):
+    """The cl100k_base file is not cached and could not be downloaded."""
+
+
+def tiktoken_cache_dir() -> Path:
+    """Where tiktoken keeps cl100k_base: $TIKTOKEN_CACHE_DIR, else ~/.cache/recallgraph/tiktoken
+    (tiktoken's own default is a temp folder that the OS may clear)."""
+    return Path(os.environ.get("TIKTOKEN_CACHE_DIR") or Path.home() / ".cache" / "recallgraph" / "tiktoken")
 
 
 @lru_cache(maxsize=1)
 def _encoding():
     import tiktoken
 
-    return tiktoken.get_encoding("cl100k_base")
+    os.environ["TIKTOKEN_CACHE_DIR"] = str(tiktoken_cache_dir())
+    try:
+        return tiktoken.get_encoding("cl100k_base")
+    except Exception as e:  # noqa: BLE001 - offline with a cold cache shows up as many error types
+        raise TokenizerUnavailable(
+            f"tiktoken could not load cl100k_base from {tiktoken_cache_dir()} ({type(e).__name__}); run `recallgraph warmup` once with network access"
+        ) from e
 
 
 def count_tokens(text: str) -> int:

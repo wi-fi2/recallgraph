@@ -340,6 +340,18 @@ def cmd_report(args):
     print("\n".join(parts))
 
 
+def cmd_warmup(args):
+    from .ingest import count_tokens, tiktoken_cache_dir
+
+    count_tokens("warm")  # downloads cl100k_base into the cache on first use
+    print(f"tokenizer cached in {tiktoken_cache_dir()}")
+    if args.live:
+        from .embed import default_model_dir, ensure_onnx_model
+
+        ensure_onnx_model(default_model_dir())
+        print(f"embedding model cached in {default_model_dir()}")
+
+
 def cmd_serve(args):
     import uvicorn
 
@@ -438,6 +450,10 @@ def main(argv=None):
     p.add_argument("--dir", default="results")
     p.add_argument("--budget", default="1024", help="budget for the per-category table")
     p.set_defaults(fn=cmd_report)
+
+    p = sub.add_parser("warmup", help="download the tokenizer once, so replay runs with no network (--live: the embedding model too)")
+    p.add_argument("--live", action="store_true")
+    p.set_defaults(fn=cmd_warmup)
 
     p = sub.add_parser("serve", help="serve the web demo")
     p.add_argument("--host", default="127.0.0.1")
