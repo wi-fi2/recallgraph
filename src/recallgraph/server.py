@@ -1,8 +1,13 @@
 """FastAPI app: ask the demo memory a question and see the answer, the cited turns and the subgraph.
 
 Mode "replay" (the default when GEMINI_API_KEY is unset) answers the preset questions from recorded
-responses, with no key and no network. Mode "live" answers any question with the live model; it
-loads the embedding model for questions outside the preset list.
+responses, with no API key and no model calls. It reads the tiktoken `cl100k_base` file from a local
+cache; `recallgraph warmup` fills that cache once, after which replay needs no network at all.
+Mode "live" answers any question with the live model; it loads the embedding model for questions
+outside the preset list.
+
+Requests are served from a thread pool, and the demo's Store and SqliteSaver share one sqlite3
+connection each (`check_same_thread=False`), so every use of them holds one lock.
 """
 
 from __future__ import annotations
@@ -10,6 +15,7 @@ from __future__ import annotations
 import os
 import shutil
 import tempfile
+import threading
 import uuid
 from pathlib import Path
 
@@ -20,6 +26,7 @@ from pydantic import BaseModel, Field
 
 from . import demo as demo_mod
 from .agent import build_agent, sqlite_checkpointer
+from .ingest import TokenizerUnavailable
 from .llm import LLM, LLMError, ReplayMiss
 from .retrieve import ARMS, GraphParams, Retriever
 
@@ -76,21 +83,26 @@ def create_app(demo_dir: str | Path | None = None, mode: str | None = None, embe
     llm = LLM(demo_mod.ANSWER_MODEL, cache_dir=cache if mode == "live" else None, mode=mode, extra_dirs=[demo_dir / "replay"])
     agent = build_agent(retriever, llm, checkpointer=sqlite_checkpointer(str(work / "checkpoints.sqlite")))
     today = history["today"]
+    presets = demo_mod.presets(history)
+    lock = threading.Lock()  # guards the shared sqlite3 connections (store and checkpointer)
 
     app = FastAPI(title="recallgraph demo")
 
     @app.get("/api/demo")
     def info():
-        sessions = [{"label": c.session, "turn_id": c.turn_id, "date": c.date[:10], "role": c.role, "text": c.text} for c in store.all_chunks()]
+        with lock:
+            turns = [{"label": c.session, "turn_id": c.turn_id, "date": c.date[:10], "role": c.role, "text": c.text} for c in store.all_chunks()]
+            stats = store.stats()
         return {
             "mode": mode,
             "today": today,
             "questions": history["questions"],
+            "presets": presets,
             "arms": list(ARMS),
             "budget": demo_mod.DEMO_BUDGET,
             "model": llm.label,
-            "stats": store.stats(),
-            "turns": sessions,
+            "stats": stats,
+            "turns": turns,
         }
 
     @app.post("/api/ask")
@@ -100,45 +112,51 @@ def create_app(demo_dir: str | Path | None = None, mode: str | None = None, embe
         if mode == "replay" and req.question not in queries:
             raise HTTPException(409, "Replay mode answers the recorded questions only. Set GEMINI_API_KEY to ask your own.")
         thread = req.thread_id or uuid.uuid4().hex
-        try:
-            s = agent.invoke(
-                {"question": req.question, "today": today, "arm": req.arm, "budget": req.budget},
-                {"configurable": {"thread_id": thread}},
-            )
-        except ReplayMiss as e:
-            raise HTTPException(409, "No recorded answer for this question, arm and budget (replay mode uses the demo budget).") from e
-        except LLMError as e:
-            raise HTTPException(502, str(e)) from e
-        cited = set(s.get("citations", []))
-        turns = []
-        for rowid in s.get("chunk_ids", []):
-            c = store.chunk(rowid)
-            turns.append({"turn_id": c.turn_id, "date": c.date[:10], "role": c.role, "text": c.text, "cited": c.turn_id in cited})
-        turns.sort(key=lambda t: (t["date"], int(t["turn_id"].split(".")[0][1:]), int(t["turn_id"].split(".")[1])))
-        fact_ids = list(s.get("fact_ids", []))
-        if not fact_ids:  # chunk-only arms: show what the graph holds about the retrieved turns
-            for t in dict.fromkeys(t["turn_id"] for t in turns):
-                fact_ids += store.facts_of_turn(t)
+        with lock:
+            try:
+                s = agent.invoke(
+                    {"question": req.question, "today": today, "arm": req.arm, "budget": req.budget},
+                    {"configurable": {"thread_id": thread}},
+                )
+            except ReplayMiss as e:
+                raise HTTPException(409, "No recorded answer for this question, arm and budget (replay mode uses each preset's budget).") from e
+            except LLMError as e:
+                raise HTTPException(502, str(e)) from e
+            except TokenizerUnavailable as e:
+                raise HTTPException(503, str(e)) from e
+            cited = set(s.get("citations", []))
+            turns = []
+            for rowid in s.get("chunk_ids", []):
+                c = store.chunk(rowid)
+                turns.append({"turn_id": c.turn_id, "date": c.date[:10], "role": c.role, "text": c.text, "cited": c.turn_id in cited})
+            turns.sort(key=lambda t: (t["date"], int(t["turn_id"].split(".")[0][1:]), int(t["turn_id"].split(".")[1])))
+            fact_ids = list(s.get("fact_ids", []))
+            if not fact_ids:  # chunk-only arms: show what the graph holds about the retrieved turns
+                for t in dict.fromkeys(t["turn_id"] for t in turns):
+                    fact_ids += store.facts_of_turn(t)
+            graph = subgraph(store, fact_ids, today)
         return {
             "thread_id": thread,
             "question": req.question,
             "arm": req.arm,
+            "budget": req.budget,
             "answer": s["answer"],
             "abstained": s["abstained"],
             "citations": s["citations"],
             "invalid_citations": s["invalid_citations"],
             "turns": turns,
-            "graph": subgraph(store, fact_ids, today),
+            "graph": graph,
             "facts_in_context": bool(s.get("fact_ids")),
         }
 
     @app.get("/api/thread/{thread_id}")
     def thread(thread_id: str):
         out = []
-        for snap in agent.get_state_history({"configurable": {"thread_id": thread_id}}):
-            v = snap.values
-            if v.get("answer") and not snap.next:
-                out.append({"question": v["question"], "arm": v.get("arm"), "answer": v["answer"]})
+        with lock:
+            for snap in agent.get_state_history({"configurable": {"thread_id": thread_id}}):
+                v = snap.values
+                if v.get("answer") and not snap.next:
+                    out.append({"question": v["question"], "arm": v.get("arm"), "answer": v["answer"]})
         return list(reversed(out))
 
     if WEB_DIST.exists():

@@ -10,10 +10,17 @@ interface Turn {
   label?: string;
 }
 
+interface Preset {
+  question: string;
+  budget: number;
+  tight: boolean;
+}
+
 interface Info {
   mode: "replay" | "live";
   today: string;
   questions: string[];
+  presets: Preset[];
   arms: string[];
   budget: number;
   model: string;
@@ -43,6 +50,7 @@ const ARM_HELP: Record<string, string> = {
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 let info: Info;
 let arm = "graph";
+let budget = 0; // the budget of the question being asked
 let thread: string | undefined;
 
 function h<K extends keyof HTMLElementTagNameMap>(tag: K, cls = "", text = ""): HTMLElementTagNameMap[K] {
@@ -137,12 +145,12 @@ async function ask(compare: boolean): Promise<void> {
     const arms = compare ? info.arms : [arm];
     const answers: Answer[] = [];
     for (const a of arms) {
-      const res = await api<Answer>("/api/ask", { question: q, arm: a, budget: info.budget, thread_id: thread });
+      const res = await api<Answer>("/api/ask", { question: q, arm: a, budget, thread_id: thread });
       thread = res.thread_id;
       answers.push(res);
     }
     results.replaceChildren();
-    const title = h("h2", "", q);
+    const title = h("h2", "", `${q} · ${budget}-token budget`);
     results.append(title);
     const grid = h("div", compare ? "grid compare" : "grid");
     for (const a of answers) grid.append(answerCard(a, compare && a.arm !== "graph"));
@@ -159,26 +167,31 @@ async function ask(compare: boolean): Promise<void> {
 
 async function main(): Promise<void> {
   info = await api<Info>("/api/demo");
+  budget = info.budget;
   const mode = $("mode");
   mode.textContent = info.mode === "replay" ? "replay · recorded answers, no API key" : `live · ${info.model}`;
   mode.classList.add(info.mode);
   $("stats").textContent = `· ${info.stats.chunks} turns, ${info.stats.facts} facts, ${info.stats.supersedes} supersessions · today is ${info.today.slice(0, 10)}`;
   $("hint").textContent =
     info.mode === "replay"
-      ? `Replay mode: pick a question. Each arm gets the same ${info.budget}-token context budget.`
+      ? `Replay mode: pick a question. Each arm gets the same context budget: ${info.budget} tokens, or less for the "tight" presets, picked to show the arms disagreeing.`
       : `Live mode: ask anything. Each arm gets the same ${info.budget}-token context budget.`;
   const input = $<HTMLInputElement>("question");
   if (info.mode === "replay") input.readOnly = true;
   const presets = $("presets");
-  for (const q of info.questions) {
-    const b = h("button", "preset", q);
+  for (const p of info.presets) {
+    const b = h("button", p.tight ? "preset tight" : "preset", p.tight ? `${p.question} (${p.budget} tokens)` : p.question);
     b.type = "button";
     b.onclick = () => {
-      input.value = q;
-      void ask(false);
+      input.value = p.question;
+      budget = p.budget;
+      void ask(p.tight);
     };
     presets.append(b);
   }
+  input.addEventListener("input", () => {
+    budget = info.budget;
+  });
   renderArms();
   renderTimeline();
   $("form").addEventListener("submit", (e) => {

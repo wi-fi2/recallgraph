@@ -121,6 +121,9 @@ button:disabled {
   background: var(--accent-soft);
   border-color: transparent;
 }
+.preset.tight {
+  background: var(--cite-soft);
+}
 form {
   display: flex;
   flex-wrap: wrap;

@@ -51,5 +51,10 @@
   "How long have I been taking guitar lessons?",
   "What breed is Mango?",
   "What is my sister's name?"
+ ],
+ "tight_budget": 160,
+ "tight_questions": [
+  "Where do I live now?",
+  "Where do I work?"
  ]
 }

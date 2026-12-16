@@ -67,6 +67,8 @@ def demo_dir(tmp_path, embedder):
         "today": "2025-06-01T09:00",
         "sessions": [{"date": dt, "turns": t} for dt, t in zip(DATES, RAW_SESSIONS)],
         "questions": ["Where do I live?", "What is my sister's name?"],
+        "tight_budget": 120,
+        "tight_questions": ["Where do I live?"],
     }
     (d / "history.json").write_text(json.dumps(history))
 
@@ -115,6 +117,44 @@ def test_api_replays_recorded_answers_without_a_key(demo_dir, monkeypatch, embed
     assert sorted(p.name for p in demo_dir.iterdir()) == before  # serving does not modify the demo files
 
 
+def test_tight_presets_replay_at_their_own_budget(demo_dir, monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    client = TestClient(create_app(demo_dir, mode="replay"))
+    presets = client.get("/api/demo").json()["presets"]
+    assert {"question": "Where do I live?", "budget": 120, "tight": True} in presets
+    for p in presets:
+        r = client.post("/api/ask", json={"question": p["question"], "arm": "graph", "budget": p["budget"]})
+        assert r.status_code == 200 and r.json()["budget"] == p["budget"]
+
+
+def test_concurrent_requests_share_the_connections_safely(demo_dir, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    client = TestClient(create_app(demo_dir, mode="replay"))
+
+    def one(i):
+        arm = ("dense", "hybrid", "graph")[i % 3]
+        r = client.post("/api/ask", json={"question": "Where do I live?", "arm": arm})
+        return r.status_code, client.get(f"/api/thread/{r.json()['thread_id']}").status_code, client.get("/api/demo").status_code
+
+    with ThreadPoolExecutor(8) as pool:
+        assert set(pool.map(one, range(24))) == {(200, 200, 200)}
+
+
+def test_missing_tokenizer_is_a_clear_503(demo_dir, monkeypatch):
+    from recallgraph import ingest
+
+    def offline():
+        raise ingest.TokenizerUnavailable("run `recallgraph warmup` once with network access")
+
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    client = TestClient(create_app(demo_dir, mode="replay"))
+    monkeypatch.setattr(ingest, "_encoding", offline)
+    r = client.post("/api/ask", json={"question": "Where do I live?", "arm": "graph"})
+    assert r.status_code == 503 and "warmup" in r.json()["detail"]
+
+
 @pytest.mark.skipif(not (REPO_DEMO / "memory.db").exists(), reason="demo not built")
 def test_committed_demo_replays_every_recorded_question(tmp_path, monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
@@ -122,7 +162,11 @@ def test_committed_demo_replays_every_recorded_question(tmp_path, monkeypatch):
     shutil.copytree(REPO_DEMO, d)
     client = TestClient(create_app(d, mode="replay"))
     info = client.get("/api/demo").json()
-    for q in info["questions"]:
+    for p in info["presets"]:
+        answers = set()
         for arm in info["arms"]:
-            r = client.post("/api/ask", json={"question": q, "arm": arm})
-            assert r.status_code == 200, (q, arm, r.text)
+            r = client.post("/api/ask", json={"question": p["question"], "arm": arm, "budget": p["budget"]})
+            assert r.status_code == 200, (p, arm, r.text)
+            answers.add(r.json()["answer"])
+        if p["tight"]:  # the tight presets are there to show the arms disagreeing
+            assert len(answers) > 1, p

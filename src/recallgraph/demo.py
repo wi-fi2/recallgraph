@@ -25,6 +25,16 @@ from .store import Store
 
 DEMO_DIR = Path(os.environ.get("RECALLGRAPH_DEMO_DIR", Path(__file__).resolve().parents[2] / "demo"))
 DEMO_BUDGET = 400
+
+
+def presets(h: dict) -> list[dict]:
+    """Every recorded (question, budget) pair: the preset questions at the demo budget, then the
+    "tight" ones at a small budget, where the arms' contexts differ the most."""
+    out = [{"question": q, "budget": DEMO_BUDGET, "tight": False} for q in h["questions"]]
+    out += [{"question": q, "budget": h["tight_budget"], "tight": True} for q in h.get("tight_questions", [])]
+    return out
+
+
 ANSWER_MODEL = "gemini-3.1-flash-lite"
 EXTRACT_MODEL = "gemini-3.5-flash-lite"
 
@@ -36,7 +46,7 @@ def load_history(path: str | Path):
 
 
 def build(demo_dir: str | Path, embedder: Embedder, mode: str = "live", make_llm=LLM) -> dict:
-    """Build the demo memory and record answers for every preset question, arm and the demo budget."""
+    """Build the demo memory and record answers for every preset (question and budget) and arm."""
     d = Path(demo_dir)
     h, sessions = load_history(d / "history.json")
     replay = d / "replay"
@@ -45,15 +55,15 @@ def build(demo_dir: str | Path, embedder: Embedder, mode: str = "live", make_llm
     if db.exists():
         db.unlink()
     store = build_memory(sessions, embedder, Extractor(extract_llm), path=str(db))
-    queries = {q: embedder.embed([q])[0].round(7).tolist() for q in h["questions"]}
+    queries = {p["question"]: embedder.embed([p["question"]])[0].round(7).tolist() for p in presets(h)}
     (d / "queries.json").write_text(json.dumps(queries))
     answer_llm = make_llm(ANSWER_MODEL, cache_dir=replay, mode=mode)
     agent = build_agent(Retriever(store, PresetEmbed(queries, embedder.embed), GraphParams()), answer_llm)
     answers = {}
-    for q in h["questions"]:
+    for p in presets(h):
         for arm in ARMS:
-            s = agent.invoke({"question": q, "today": h["today"], "arm": arm, "budget": DEMO_BUDGET})
-            answers[f"{arm}: {q}"] = s["answer"]
+            s = agent.invoke({"question": p["question"], "today": h["today"], "arm": arm, "budget": p["budget"]})
+            answers[f"{arm} @ {p['budget']}: {p['question']}"] = s["answer"]
     return {"store": store.stats(), "answers": answers}
 
 
