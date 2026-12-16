@@ -1,0 +1,1300 @@
+{
+ "about": "Recorded demo answers, replayed by recallgraph.server in replay mode.",
+ "today": "2025-06-01T09:00",
+ "model": "gemini:gemini-3.1-flash-lite",
+ "arms": [
+  "dense",
+  "hybrid",
+  "graph"
+ ],
+ "stats": {
+  "chunks": 22,
+  "entities": 20,
+  "facts": 19,
+  "supersedes": 6
+ },
+ "presets": [
+  {
+   "question": "Where do I live now?",
+   "budget": 400,
+   "tight": false
+  },
+  {
+   "question": "Where was I living in March 2024?",
+   "budget": 400,
+   "tight": false
+  },
+  {
+   "question": "What is my current 10K personal best?",
+   "budget": 400,
+   "tight": false
+  },
+  {
+   "question": "Where do I work?",
+   "budget": 400,
+   "tight": false
+  },
+  {
+   "question": "How long have I been taking guitar lessons?",
+   "budget": 400,
+   "tight": false
+  },
+  {
+   "question": "What breed is Mango?",
+   "budget": 400,
+   "tight": false
+  },
+  {
+   "question": "What is my sister's name?",
+   "budget": 400,
+   "tight": false
+  },
+  {
+   "question": "Where do I live now?",
+   "budget": 160,
+   "tight": true
+  },
+  {
+   "question": "Where do I work?",
+   "budget": 160,
+   "tight": true
+  }
+ ],
+ "answers": [
+  {
+   "question": "Where do I live now?",
+   "arm": "dense",
+   "budget": 400,
+   "tight": false,
+   "answer": "You live in Pune [S07.1].",
+   "abstained": false,
+   "citations": [
+    "S07.1"
+   ],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S01.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S01.3",
+     "cited": false
+    },
+    {
+     "turn_id": "S05.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S07.1",
+     "cited": true
+    },
+    {
+     "turn_id": "S08.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S09.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S09.2",
+     "cited": false
+    }
+   ],
+   "fact_ids": [
+    1,
+    2,
+    3,
+    11,
+    12,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "facts_in_context": false
+  },
+  {
+   "question": "Where do I live now?",
+   "arm": "hybrid",
+   "budget": 400,
+   "tight": false,
+   "answer": "You live in Pune [S07.1].",
+   "abstained": false,
+   "citations": [
+    "S07.1"
+   ],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S01.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S01.3",
+     "cited": false
+    },
+    {
+     "turn_id": "S05.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S07.1",
+     "cited": true
+    },
+    {
+     "turn_id": "S08.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S09.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S09.2",
+     "cited": false
+    }
+   ],
+   "fact_ids": [
+    1,
+    2,
+    3,
+    11,
+    12,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "facts_in_context": false
+  },
+  {
+   "question": "Where do I live now?",
+   "arm": "graph",
+   "budget": 400,
+   "tight": false,
+   "answer": "You live in Pune [S07.1].",
+   "abstained": false,
+   "citations": [
+    "S07.1"
+   ],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S01.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S01.3",
+     "cited": false
+    },
+    {
+     "turn_id": "S04.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S05.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S06.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S07.1",
+     "cited": true
+    },
+    {
+     "turn_id": "S08.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S09.1",
+     "cited": false
+    }
+   ],
+   "fact_ids": [
+    15
+   ],
+   "facts_in_context": true
+  },
+  {
+   "question": "Where was I living in March 2024?",
+   "arm": "dense",
+   "budget": 400,
+   "tight": false,
+   "answer": "You were living in Bengaluru [S01.1].",
+   "abstained": false,
+   "citations": [
+    "S01.1"
+   ],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S01.1",
+     "cited": true
+    },
+    {
+     "turn_id": "S01.3",
+     "cited": false
+    },
+    {
+     "turn_id": "S05.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S06.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S06.2",
+     "cited": false
+    },
+    {
+     "turn_id": "S08.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S09.1",
+     "cited": false
+    }
+   ],
+   "fact_ids": [
+    1,
+    2,
+    3,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19
+   ],
+   "facts_in_context": false
+  },
+  {
+   "question": "Where was I living in March 2024?",
+   "arm": "hybrid",
+   "budget": 400,
+   "tight": false,
+   "answer": "You were living in Bengaluru [S01.1].",
+   "abstained": false,
+   "citations": [
+    "S01.1"
+   ],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S01.1",
+     "cited": true
+    },
+    {
+     "turn_id": "S01.3",
+     "cited": false
+    },
+    {
+     "turn_id": "S05.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S06.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S06.2",
+     "cited": false
+    },
+    {
+     "turn_id": "S08.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S09.1",
+     "cited": false
+    }
+   ],
+   "fact_ids": [
+    1,
+    2,
+    3,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19
+   ],
+   "facts_in_context": false
+  },
+  {
+   "question": "Where was I living in March 2024?",
+   "arm": "graph",
+   "budget": 400,
+   "tight": false,
+   "answer": "You were living in Bengaluru in March 2024 [S01.1].",
+   "abstained": false,
+   "citations": [
+    "S01.1"
+   ],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S01.1",
+     "cited": true
+    },
+    {
+     "turn_id": "S02.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S05.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S06.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S07.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S08.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S09.1",
+     "cited": false
+    }
+   ],
+   "fact_ids": [
+    15
+   ],
+   "facts_in_context": true
+  },
+  {
+   "question": "What is my current 10K personal best?",
+   "arm": "dense",
+   "budget": 400,
+   "tight": false,
+   "answer": "Your current 10K personal best is 53:12, which you achieved at a trail race in Pune [S08.1].",
+   "abstained": false,
+   "citations": [
+    "S08.1"
+   ],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S01.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S01.2",
+     "cited": false
+    },
+    {
+     "turn_id": "S01.3",
+     "cited": false
+    },
+    {
+     "turn_id": "S05.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S06.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S08.1",
+     "cited": true
+    }
+   ],
+   "fact_ids": [
+    1,
+    2,
+    3,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18
+   ],
+   "facts_in_context": false
+  },
+  {
+   "question": "What is my current 10K personal best?",
+   "arm": "hybrid",
+   "budget": 400,
+   "tight": false,
+   "answer": "Your current 10K personal best is 53:12 [S08.1].",
+   "abstained": false,
+   "citations": [
+    "S08.1"
+   ],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S01.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S03.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S05.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S06.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S07.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S08.1",
+     "cited": true
+    },
+    {
+     "turn_id": "S08.2",
+     "cited": false
+    }
+   ],
+   "fact_ids": [
+    1,
+    2,
+    3,
+    7,
+    8,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ],
+   "facts_in_context": false
+  },
+  {
+   "question": "What is my current 10K personal best?",
+   "arm": "graph",
+   "budget": 400,
+   "tight": false,
+   "answer": "Your current 10K personal best is 53:12 [S08.1].",
+   "abstained": false,
+   "citations": [
+    "S08.1"
+   ],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S01.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S03.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S04.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S05.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S06.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S07.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S08.1",
+     "cited": true
+    }
+   ],
+   "fact_ids": [
+    17
+   ],
+   "facts_in_context": true
+  },
+  {
+   "question": "Where do I work?",
+   "arm": "dense",
+   "budget": 400,
+   "tight": false,
+   "answer": "You work as a machine learning engineer at Northwind Labs [S06.1].",
+   "abstained": false,
+   "citations": [
+    "S06.1"
+   ],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S03.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S03.2",
+     "cited": false
+    },
+    {
+     "turn_id": "S05.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S06.1",
+     "cited": true
+    },
+    {
+     "turn_id": "S07.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S08.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S09.1",
+     "cited": false
+    }
+   ],
+   "fact_ids": [
+    7,
+    8,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "facts_in_context": false
+  },
+  {
+   "question": "Where do I work?",
+   "arm": "hybrid",
+   "budget": 400,
+   "tight": false,
+   "answer": "You work as a data analyst at Finlytics [S03.1].",
+   "abstained": false,
+   "citations": [
+    "S03.1"
+   ],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S03.1",
+     "cited": true
+    },
+    {
+     "turn_id": "S03.2",
+     "cited": false
+    },
+    {
+     "turn_id": "S06.2",
+     "cited": false
+    },
+    {
+     "turn_id": "S07.2",
+     "cited": false
+    },
+    {
+     "turn_id": "S09.1",
+     "cited": false
+    }
+   ],
+   "fact_ids": [
+    7,
+    8,
+    19
+   ],
+   "facts_in_context": false
+  },
+  {
+   "question": "Where do I work?",
+   "arm": "graph",
+   "budget": 400,
+   "tight": false,
+   "answer": "You work at Northwind Labs [S06.1].",
+   "abstained": false,
+   "citations": [
+    "S06.1"
+   ],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S01.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S03.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S05.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S06.1",
+     "cited": true
+    },
+    {
+     "turn_id": "S07.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S08.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S09.1",
+     "cited": false
+    }
+   ],
+   "fact_ids": [
+    13
+   ],
+   "facts_in_context": true
+  },
+  {
+   "question": "How long have I been taking guitar lessons?",
+   "arm": "dense",
+   "budget": 400,
+   "tight": false,
+   "answer": "You have been taking guitar lessons since January 27, 2024 [S02.1]. As of today, June 1, 2025, you have been taking lessons for approximately 16 months.",
+   "abstained": false,
+   "citations": [
+    "S02.1"
+   ],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S02.1",
+     "cited": true
+    },
+    {
+     "turn_id": "S02.2",
+     "cited": false
+    },
+    {
+     "turn_id": "S03.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S06.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S08.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S08.2",
+     "cited": false
+    }
+   ],
+   "fact_ids": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    13,
+    14,
+    16,
+    17,
+    18
+   ],
+   "facts_in_context": false
+  },
+  {
+   "question": "How long have I been taking guitar lessons?",
+   "arm": "hybrid",
+   "budget": 400,
+   "tight": false,
+   "answer": "You have been taking guitar lessons since January 27, 2024 [S02.1].",
+   "abstained": false,
+   "citations": [
+    "S02.1"
+   ],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S02.1",
+     "cited": true
+    },
+    {
+     "turn_id": "S02.2",
+     "cited": false
+    },
+    {
+     "turn_id": "S04.3",
+     "cited": false
+    },
+    {
+     "turn_id": "S05.2",
+     "cited": false
+    },
+    {
+     "turn_id": "S08.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S08.2",
+     "cited": false
+    }
+   ],
+   "fact_ids": [
+    4,
+    5,
+    6,
+    16,
+    17,
+    18
+   ],
+   "facts_in_context": false
+  },
+  {
+   "question": "How long have I been taking guitar lessons?",
+   "arm": "graph",
+   "budget": 400,
+   "tight": false,
+   "answer": "You have been taking guitar lessons since January 27, 2024 [S02.1].",
+   "abstained": false,
+   "citations": [
+    "S02.1"
+   ],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S01.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S02.1",
+     "cited": true
+    },
+    {
+     "turn_id": "S03.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S05.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S06.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S08.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S09.1",
+     "cited": false
+    }
+   ],
+   "fact_ids": [
+    4
+   ],
+   "facts_in_context": true
+  },
+  {
+   "question": "What breed is Mango?",
+   "arm": "dense",
+   "budget": 400,
+   "tight": false,
+   "answer": "Mango is a beagle [S04.1].",
+   "abstained": false,
+   "citations": [
+    "S04.1"
+   ],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S04.1",
+     "cited": true
+    },
+    {
+     "turn_id": "S04.2",
+     "cited": false
+    },
+    {
+     "turn_id": "S04.3",
+     "cited": false
+    },
+    {
+     "turn_id": "S05.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S07.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S07.2",
+     "cited": false
+    },
+    {
+     "turn_id": "S09.1",
+     "cited": false
+    }
+   ],
+   "fact_ids": [
+    9,
+    10,
+    11,
+    12,
+    15,
+    19
+   ],
+   "facts_in_context": false
+  },
+  {
+   "question": "What breed is Mango?",
+   "arm": "hybrid",
+   "budget": 400,
+   "tight": false,
+   "answer": "Mango is a beagle [S04.1].",
+   "abstained": false,
+   "citations": [
+    "S04.1"
+   ],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S04.1",
+     "cited": true
+    },
+    {
+     "turn_id": "S04.2",
+     "cited": false
+    },
+    {
+     "turn_id": "S04.3",
+     "cited": false
+    },
+    {
+     "turn_id": "S05.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S07.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S07.2",
+     "cited": false
+    },
+    {
+     "turn_id": "S09.1",
+     "cited": false
+    }
+   ],
+   "fact_ids": [
+    9,
+    10,
+    11,
+    12,
+    15,
+    19
+   ],
+   "facts_in_context": false
+  },
+  {
+   "question": "What breed is Mango?",
+   "arm": "graph",
+   "budget": 400,
+   "tight": false,
+   "answer": "Mango is a beagle [S04.1].",
+   "abstained": false,
+   "citations": [
+    "S04.1"
+   ],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S01.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S02.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S04.1",
+     "cited": true
+    },
+    {
+     "turn_id": "S04.3",
+     "cited": false
+    },
+    {
+     "turn_id": "S05.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S07.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S08.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S09.1",
+     "cited": false
+    }
+   ],
+   "fact_ids": [
+    9
+   ],
+   "facts_in_context": true
+  },
+  {
+   "question": "What is my sister's name?",
+   "arm": "dense",
+   "budget": 400,
+   "tight": false,
+   "answer": "I don't know.",
+   "abstained": true,
+   "citations": [],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S02.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S02.2",
+     "cited": false
+    },
+    {
+     "turn_id": "S04.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S04.3",
+     "cited": false
+    },
+    {
+     "turn_id": "S09.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S09.2",
+     "cited": false
+    }
+   ],
+   "fact_ids": [
+    4,
+    5,
+    6,
+    9,
+    10,
+    19
+   ],
+   "facts_in_context": false
+  },
+  {
+   "question": "What is my sister's name?",
+   "arm": "hybrid",
+   "budget": 400,
+   "tight": false,
+   "answer": "I don't know.",
+   "abstained": true,
+   "citations": [],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S02.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S02.2",
+     "cited": false
+    },
+    {
+     "turn_id": "S04.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S04.3",
+     "cited": false
+    },
+    {
+     "turn_id": "S09.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S09.2",
+     "cited": false
+    }
+   ],
+   "fact_ids": [
+    4,
+    5,
+    6,
+    9,
+    10,
+    19
+   ],
+   "facts_in_context": false
+  },
+  {
+   "question": "What is my sister's name?",
+   "arm": "graph",
+   "budget": 400,
+   "tight": false,
+   "answer": "I don't know.",
+   "abstained": true,
+   "citations": [],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S02.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S03.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S04.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S05.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S06.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S07.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S08.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S09.1",
+     "cited": false
+    }
+   ],
+   "fact_ids": [
+    9
+   ],
+   "facts_in_context": true
+  },
+  {
+   "question": "Where do I live now?",
+   "arm": "dense",
+   "budget": 160,
+   "tight": true,
+   "answer": "I don't know.",
+   "abstained": true,
+   "citations": [],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S01.3",
+     "cited": false
+    },
+    {
+     "turn_id": "S09.2",
+     "cited": false
+    }
+   ],
+   "fact_ids": [],
+   "facts_in_context": false
+  },
+  {
+   "question": "Where do I live now?",
+   "arm": "hybrid",
+   "budget": 160,
+   "tight": true,
+   "answer": "You live in Bengaluru [S01.1].",
+   "abstained": false,
+   "citations": [
+    "S01.1"
+   ],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S01.1",
+     "cited": true
+    },
+    {
+     "turn_id": "S05.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S09.1",
+     "cited": false
+    }
+   ],
+   "fact_ids": [
+    1,
+    2,
+    3,
+    11,
+    12,
+    19
+   ],
+   "facts_in_context": false
+  },
+  {
+   "question": "Where do I live now?",
+   "arm": "graph",
+   "budget": 160,
+   "tight": true,
+   "answer": "You live in Pune [S07.1].",
+   "abstained": false,
+   "citations": [
+    "S07.1"
+   ],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S01.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S07.1",
+     "cited": true
+    },
+    {
+     "turn_id": "S09.1",
+     "cited": false
+    }
+   ],
+   "fact_ids": [
+    1,
+    2,
+    3,
+    15,
+    19
+   ],
+   "facts_in_context": false
+  },
+  {
+   "question": "Where do I work?",
+   "arm": "dense",
+   "budget": 160,
+   "tight": true,
+   "answer": "You work as a machine learning engineer at Northwind Labs [S06.1].",
+   "abstained": false,
+   "citations": [
+    "S06.1"
+   ],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S03.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S06.1",
+     "cited": true
+    },
+    {
+     "turn_id": "S07.1",
+     "cited": false
+    }
+   ],
+   "fact_ids": [
+    7,
+    8,
+    13,
+    14,
+    15
+   ],
+   "facts_in_context": false
+  },
+  {
+   "question": "Where do I work?",
+   "arm": "hybrid",
+   "budget": 160,
+   "tight": true,
+   "answer": "You work as a data analyst at Finlytics [S03.1].",
+   "abstained": false,
+   "citations": [
+    "S03.1"
+   ],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S03.1",
+     "cited": true
+    },
+    {
+     "turn_id": "S07.2",
+     "cited": false
+    }
+   ],
+   "fact_ids": [
+    7,
+    8
+   ],
+   "facts_in_context": false
+  },
+  {
+   "question": "Where do I work?",
+   "arm": "graph",
+   "budget": 160,
+   "tight": true,
+   "answer": "You work as a machine learning engineer at Northwind Labs [S06.1].",
+   "abstained": false,
+   "citations": [
+    "S06.1"
+   ],
+   "invalid_citations": [],
+   "turns": [
+    {
+     "turn_id": "S03.1",
+     "cited": false
+    },
+    {
+     "turn_id": "S06.1",
+     "cited": true
+    },
+    {
+     "turn_id": "S09.1",
+     "cited": false
+    }
+   ],
+   "fact_ids": [
+    7,
+    8,
+    13,
+    14,
+    19
+   ],
+   "facts_in_context": false
+  }
+ ]
+}
