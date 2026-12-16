@@ -112,7 +112,11 @@ def cmd_eval(args):
     qids, missing = extraction_ready(QUESTIONS, planned, extractor)
     if missing:
         print(f"{len(missing)} of {len(planned)} questions have no cached extraction and are left out", file=sys.stderr)
+    from .audit import sha256_json, split_hash
+    from .retrieve import BUDGET_COUNTING
+
     meta = {
+        "split_sha256": split_hash(QUESTIONS),
         "planned": len(planned),
         "missing_extraction": missing,
         "commit": git_commit(),
@@ -120,6 +124,7 @@ def cmd_eval(args):
         "embedder": "sentence-transformers/all-MiniLM-L6-v2",
         "extract_model": f"gemini:{args.extract_model}",
         "token_counter": "tiktoken cl100k_base",
+        "budget_counting": BUDGET_COUNTING,
     }
     if args.what == "retrieval":
         from .retrieve import GraphParams
@@ -134,7 +139,7 @@ def cmd_eval(args):
         boost = json.loads(Path(args.user_boost).read_text())["user_boost"] if args.user_boost else None
         rows = eval_retrieval(QUESTIONS, GOLD, qids, embedder, extractor, BUDGETS, p, extra_graph=extra, user_boost=boost)
         out = {
-            "meta": {**meta, "params": p.as_dict(), "user_boost": boost, "budgets": list(BUDGETS)},
+            "meta": {**meta, "params": p.as_dict(), "params_sha256": sha256_json(p.as_dict()), "user_boost": boost, "budgets": list(BUDGETS)},
             "summary": summarize_retrieval(rows),
             "rows": rows,
         }
@@ -142,17 +147,23 @@ def cmd_eval(args):
         _print_retrieval(out["summary"])
     elif args.what == "qa":
         from .llm import LLM
+        from .retrieve import ARMS
 
         types = set(args.types.split(",")) if args.types else None
         qids = [q for q in qids if types is None or _qtype(q) in types]
         answer_llm = LLM(args.answer_model, "gemini", cache_dir=CACHE / "llm", rpm=args.rpm)
         judge_llm = LLM(args.judge_model, "gemini", cache_dir=CACHE / "llm", rpm=args.rpm)
         p = _params(args)
-        rows, stopped = eval_qa(QUESTIONS, qids, embedder, extractor, answer_llm, judge_llm, args.budget, p)
+        arms = tuple(args.arms.split(",")) if args.arms else ARMS
+        boost = json.loads(Path(args.user_boost).read_text())["user_boost"] if args.user_boost else None
+        if "hybrid+userboost" in arms and boost is None:
+            sys.exit("the hybrid+userboost arm needs --user-boost")
+        rows, stopped = eval_qa(QUESTIONS, qids, embedder, extractor, answer_llm, judge_llm, args.budget, p, arms, boost)
         out = {
             "meta": {
                 **meta,
                 "params": p.as_dict(),
+                "user_boost": boost,
                 "budget": args.budget,
                 "answer_model": answer_llm.label,
                 "judge_model": judge_llm.label,
@@ -215,6 +226,62 @@ def cmd_tune_boost(args):
     out = tune_user_boost(QUESTIONS, GOLD, _slices(args.slices), make_embedder(args.embedder))
     write_json(args.out, {"meta": {"commit": git_commit(), "slices": args.slices}, **out})
     print(json.dumps({"user_boost": out["user_boost"], "all": out["all"]}, indent=1))
+
+
+def cmd_audit(args):
+    from .audit import (
+        crossing_families,
+        extraction_usage,
+        family,
+        gold_roles,
+        same_day_evidence,
+        sensitivity,
+        sha256_json,
+        split_hash,
+        store_patterns,
+    )
+    from .embed import make_embedder
+    from .evaluate import TUNING_GRID, USER_BOOST_GRID, git_commit, write_json
+
+    res = Path(args.dir)
+    test, dev = _slices(["test:150"]), _slices(["dev:30"])
+    crossing = crossing_families(QUESTIONS)
+    calib = res / "judge_calibration.json"
+    calib_qids = {c["qid"] for c in json.loads(calib.read_text())["cases"]} if calib.exists() else set()
+    qa = res / "qa_test.json"
+    qa_qids = [r["qid"] for r in json.loads(qa.read_text())["rows"]] if qa.exists() else []
+    exposed = lambda qids, others: sorted(q for q in qids if any(family(q) == family(o) and q != o for o in others))  # noqa: E731
+    test_crossing = sorted(q for q in test if family(q) in crossing)
+    params = json.loads((res / "tuning_dev.json").read_text())["params"]
+    extractor = _extractor(args, "replay")
+    embedder = make_embedder(args.embedder)
+    out = {
+        "meta": {"commit": git_commit()},
+        "split": {
+            "split_sha256": split_hash(QUESTIONS),
+            "families_with_abs_variant": len({family(q) for q in _slices(["dev", "test"]) if q.endswith("_abs")}),
+            "families_crossing_dev_test": crossing,
+            "test150_members_of_crossing_families": test_crossing,
+            "test150_sharing_a_family_with_dev30": exposed(test, dev),
+            "qa_test_sharing_a_family_with_judge_calibration": exposed(qa_qids, calib_qids),
+        },
+        "tuning_config": {
+            "tuning_grid_sha256": sha256_json(TUNING_GRID),
+            "user_boost_grid_sha256": sha256_json(USER_BOOST_GRID),
+            "frozen_params": params,
+            "frozen_params_sha256": sha256_json(params),
+        },
+        "extraction_usage": extraction_usage(CACHE / "llm", args.extract_model),
+        "same_day_evidence": same_day_evidence(QUESTIONS, GOLD),
+        "gold_roles": {"test:150": gold_roles(QUESTIONS, GOLD, test), "dev:30": gold_roles(QUESTIONS, GOLD, dev)},
+        "sensitivity_without_crossing_families": sensitivity(res / "retrieval_test.json", qa, set(test_crossing)),
+        "store_patterns": {
+            "test:150": store_patterns(QUESTIONS, test, embedder, extractor),
+            "dev:30": store_patterns(QUESTIONS, dev, embedder, extractor),
+        },
+    }
+    write_json(args.out, out)
+    print(json.dumps({k: v for k, v in out.items() if k != "sensitivity_without_crossing_families"}, indent=1))
 
 
 def cmd_crosscheck(args):
@@ -321,6 +388,7 @@ def main(argv=None):
     p.add_argument("--ablations", action="store_true")
     p.add_argument("--user-boost", help="JSON file with the hybrid+userboost factor (from tune-boost on dev); adds that control arm")
     p.add_argument("--types", help="comma-separated question types (qa)")
+    p.add_argument("--arms", help="comma-separated arms (qa; default dense,hybrid,graph)")
     p.add_argument("--budget", type=int, default=2048)
     p.add_argument("--answer-model", default=ANSWER_MODEL)
     p.add_argument("--judge-model", default=JUDGE_MODEL)
@@ -338,6 +406,12 @@ def main(argv=None):
     p.add_argument("--out", required=True)
     common(p)
     p.set_defaults(fn=cmd_tune_boost)
+
+    p = sub.add_parser("audit", help="compute the data, split and run facts the README quotes (results/audit.json)")
+    p.add_argument("--dir", default="results")
+    p.add_argument("--out", default="results/audit.json")
+    common(p)
+    p.set_defaults(fn=cmd_audit)
 
     p = sub.add_parser("crosscheck", help="compare the dense arm with a stock LlamaIndex retriever (needs the llamaindex extra)")
     p.add_argument("slices", nargs="+")

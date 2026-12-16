@@ -175,6 +175,7 @@ def eval_qa(
     budget: int = 2048,
     params: GraphParams | None = None,
     arms=ARMS,
+    user_boost: float | None = None,
     log=print,
 ) -> tuple[list[dict], str | None]:
     """Answer each question with each arm through the LangGraph agent, then judge it.
@@ -189,7 +190,7 @@ def eval_qa(
     rows = []
     for k, q in enumerate(iter_questions(questions_path, set(qids)), start=1):
         store = build_memory(q.sessions, embedder, extractor)
-        agent = build_agent(Retriever(store, embedder.embed, params or GraphParams()), answer_llm)
+        agent = build_agent(Retriever(store, embedder.embed, params or GraphParams(), user_boost=user_boost or 1.0), answer_llm)
         row = {"qid": q.qid, "category": q.category, "qtype": q.qtype, "question": q.question, "gold": q.answer, "arms": {}}
         try:
             for arm in arms:
@@ -212,7 +213,7 @@ def eval_qa(
     return rows, None
 
 
-def summarize_qa(rows: list[dict], baseline_arms=("dense", "hybrid"), target="graph") -> dict:
+def summarize_qa(rows: list[dict], baseline_arms=("dense", "hybrid", "hybrid+userboost"), target="graph") -> dict:
     arms = list(rows[0]["arms"]) if rows else []
     val = lambda r, a: 1.0 if r["arms"][a]["correct"] else 0.0  # an undecided verdict counts as wrong
     groups = {

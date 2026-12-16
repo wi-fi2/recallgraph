@@ -29,6 +29,7 @@ ARMS = ("dense", "hybrid", "graph")  # the demo's arms
 CONTROL_ARMS = ("hybrid+userboost",)  # evaluation-only controls
 RRF_K = 60
 CANDIDATES = 200
+BUDGET_COUNTING = "whole rendered context: headings, separators, facts block and excerpts (tiktoken cl100k_base)"
 FACTS_HEADER = "Facts:"
 CHUNKS_HEADER = "Conversation excerpts (oldest first):"
 
