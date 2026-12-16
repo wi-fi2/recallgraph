@@ -1,11 +1,12 @@
 {
  "meta": {
-  "commit": "eb5f2bd",
+  "commit": "d2f81ab",
   "slices": [
    "dev:30"
   ],
   "extract_model": "gemini:gemini-3.5-flash-lite",
-  "missing_extraction": []
+  "missing_extraction": [],
+  "note": "commit id after the author-name rewrite of the history (same tree); this tuning ran before the post-test correctness fixes and was not redone"
  },
  "params": {
   "seed_chunks": 10,

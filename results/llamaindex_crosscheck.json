@@ -308,8 +308,8 @@
    "recall_llamaindex_512": 0.0,
    "recall_ours_1024": 0.0,
    "recall_llamaindex_1024": 0.0,
-   "recall_ours_2048": 1.0,
-   "recall_llamaindex_2048": 1.0
+   "recall_ours_2048": 0.0,
+   "recall_llamaindex_2048": 0.0
   },
   {
    "qid": "80ec1f4f",
@@ -437,8 +437,8 @@
    "same_order_top": true,
    "recall_ours_512": 0.0,
    "recall_llamaindex_512": 0.0,
-   "recall_ours_1024": 1.0,
-   "recall_llamaindex_1024": 1.0,
+   "recall_ours_1024": 0.0,
+   "recall_llamaindex_1024": 0.0,
    "recall_ours_2048": 1.0,
    "recall_llamaindex_2048": 1.0
   },
@@ -576,8 +576,8 @@
    "recall_llamaindex_512": 0.0,
    "recall_ours_1024": 0.0,
    "recall_llamaindex_1024": 0.0,
-   "recall_ours_2048": 0.0,
-   "recall_llamaindex_2048": 0.0
+   "recall_ours_2048": 1.0,
+   "recall_llamaindex_2048": 1.0
   },
   {
    "qid": "681a1674",
@@ -620,8 +620,8 @@
    "recall_llamaindex_512": 0.0,
    "recall_ours_1024": 0.0,
    "recall_llamaindex_1024": 0.0,
-   "recall_ours_2048": 0.0,
-   "recall_llamaindex_2048": 0.0
+   "recall_ours_2048": 1.0,
+   "recall_llamaindex_2048": 1.0
   },
   {
    "qid": "0100672e",
@@ -682,8 +682,8 @@
    "qid": "0ea62687",
    "top_overlap": 1.0,
    "same_order_top": true,
-   "recall_ours_512": 1.0,
-   "recall_llamaindex_512": 1.0,
+   "recall_ours_512": 0.0,
+   "recall_llamaindex_512": 0.0,
    "recall_ours_1024": 1.0,
    "recall_llamaindex_1024": 1.0,
    "recall_ours_2048": 1.0,
@@ -708,8 +708,8 @@
    "recall_llamaindex_512": 0.0,
    "recall_ours_1024": 0.0,
    "recall_llamaindex_1024": 0.0,
-   "recall_ours_2048": 1.0,
-   "recall_llamaindex_2048": 1.0
+   "recall_ours_2048": 0.0,
+   "recall_llamaindex_2048": 0.0
   },
   {
    "qid": "099778bb",
@@ -1297,8 +1297,8 @@
    "qid": "gpt4_93f6379c",
    "top_overlap": 1.0,
    "same_order_top": false,
-   "recall_ours_512": 0.0,
-   "recall_llamaindex_512": 0.0,
+   "recall_ours_512": 1.0,
+   "recall_llamaindex_512": 1.0,
    "recall_ours_1024": 1.0,
    "recall_llamaindex_1024": 1.0,
    "recall_ours_2048": 1.0,
@@ -1321,8 +1321,8 @@
    "same_order_top": true,
    "recall_ours_512": 0.0,
    "recall_llamaindex_512": 0.0,
-   "recall_ours_1024": 1.0,
-   "recall_llamaindex_1024": 1.0,
+   "recall_ours_1024": 0.0,
+   "recall_llamaindex_1024": 0.0,
    "recall_ours_2048": 1.0,
    "recall_llamaindex_2048": 1.0
   },
@@ -1418,8 +1418,8 @@
    "qid": "6aeb4375",
    "top_overlap": 1.0,
    "same_order_top": true,
-   "recall_ours_512": 1.0,
-   "recall_llamaindex_512": 1.0,
+   "recall_ours_512": 0.0,
+   "recall_llamaindex_512": 0.0,
    "recall_ours_1024": 1.0,
    "recall_llamaindex_1024": 1.0,
    "recall_ours_2048": 1.0,
@@ -1442,8 +1442,8 @@
    "same_order_top": true,
    "recall_ours_512": 0.0,
    "recall_llamaindex_512": 0.0,
-   "recall_ours_1024": 0.0,
-   "recall_llamaindex_1024": 0.0,
+   "recall_ours_1024": 1.0,
+   "recall_llamaindex_1024": 1.0,
    "recall_ours_2048": 1.0,
    "recall_llamaindex_2048": 1.0
   },
@@ -1620,8 +1620,8 @@
    "recall_llamaindex_512": 0.0,
    "recall_ours_1024": 0.0,
    "recall_llamaindex_1024": 0.0,
-   "recall_ours_2048": 1.0,
-   "recall_llamaindex_2048": 1.0
+   "recall_ours_2048": 0.0,
+   "recall_llamaindex_2048": 0.0
   },
   {
    "qid": "cf22b7bf",
@@ -1675,8 +1675,8 @@
    "recall_llamaindex_512": 0.0,
    "recall_ours_1024": 0.0,
    "recall_llamaindex_1024": 0.0,
-   "recall_ours_2048": 0.0,
-   "recall_llamaindex_2048": 0.0
+   "recall_ours_2048": 1.0,
+   "recall_llamaindex_2048": 1.0
   },
   {
    "qid": "5c40ec5b",
@@ -1932,7 +1932,7 @@
   }
  ],
  "meta": {
-  "commit": "f2a2ef2",
+  "commit": "5e36dfc",
   "slices": [
    "test:150",
    "dev:30"

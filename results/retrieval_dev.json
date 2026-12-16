@@ -1,14 +1,16 @@
 {
  "meta": {
+  "split_sha256": "a24d807a5f525b20d87d1e57d28ee594b6c5f6b1b749033ee4025de52c31a777",
   "planned": 30,
   "missing_extraction": [],
-  "commit": "0720dff",
+  "commit": "5e36dfc",
   "slices": [
    "dev:30"
   ],
   "embedder": "sentence-transformers/all-MiniLM-L6-v2",
   "extract_model": "gemini:gemini-3.5-flash-lite",
   "token_counter": "tiktoken cl100k_base",
+  "budget_counting": "whole rendered context: headings, separators, facts block and excerpts (tiktoken cl100k_base)",
   "params": {
    "seed_chunks": 10,
    "fact_k": 0,
@@ -18,6 +20,8 @@
    "fact_weight": 0.5,
    "fact_frac": 0.15
   },
+  "params_sha256": "3793f6f1ab2f1312c5df8a8c4d1a82c98518491f68edefadc3fb4d5c26232947",
+  "user_boost": 2.0,
   "budgets": [
    512,
    1024,
@@ -34,19 +38,25 @@
       "mean": 0.41379310344827586,
       "lo": 0.2413793103448276,
       "hi": 0.5862068965517241,
-      "mean_tokens": 506.44827586206895
+      "mean_tokens": 499.6896551724138
      },
      "hybrid": {
-      "mean": 0.5517241379310345,
-      "lo": 0.3793103448275862,
-      "hi": 0.7241379310344828,
-      "mean_tokens": 505.2068965517241
+      "mean": 0.5862068965517241,
+      "lo": 0.41379310344827586,
+      "hi": 0.7586206896551724,
+      "mean_tokens": 502.48275862068965
+     },
+     "hybrid+userboost": {
+      "mean": 0.8275862068965517,
+      "lo": 0.6896551724137931,
+      "hi": 0.9655172413793104,
+      "mean_tokens": 498.51724137931035
      },
      "graph": {
       "mean": 0.8275862068965517,
       "lo": 0.6896551724137931,
       "hi": 0.9655172413793104,
-      "mean_tokens": 507.58620689655174
+      "mean_tokens": 498.51724137931035
      }
     },
     "paired": {
@@ -60,13 +70,22 @@
       "losses": 1
      },
      "graph - hybrid": {
-      "diff": 0.27586206896551724,
-      "lo": 0.13793103448275862,
-      "hi": 0.4482758620689655,
-      "p_le_0": 0.0001,
+      "diff": 0.2413793103448276,
+      "lo": 0.10344827586206896,
+      "hi": 0.41379310344827586,
+      "p_le_0": 0.0003,
       "n": 29,
-      "wins": 8,
+      "wins": 7,
       "losses": 0
+     },
+     "graph - hybrid+userboost": {
+      "diff": 0.0,
+      "lo": -0.1724137931034483,
+      "hi": 0.1724137931034483,
+      "p_le_0": 0.5892,
+      "n": 29,
+      "wins": 3,
+      "losses": 3
      }
     },
     "by_category": {
@@ -74,6 +93,7 @@
       "n": 1,
       "dense": 0.0,
       "hybrid": 0.0,
+      "hybrid+userboost": 1.0,
       "graph": 1.0,
       "graph - dense": {
        "diff": 1.0,
@@ -92,12 +112,22 @@
        "n": 1,
        "wins": 1,
        "losses": 0
+      },
+      "graph - hybrid+userboost": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 1,
+       "wins": 0,
+       "losses": 0
       }
      },
      "knowledge-update": {
       "n": 5,
       "dense": 0.2,
       "hybrid": 0.4,
+      "hybrid+userboost": 1.0,
       "graph": 0.6,
       "graph - dense": {
        "diff": 0.4,
@@ -116,12 +146,22 @@
        "n": 5,
        "wins": 1,
        "losses": 0
+      },
+      "graph - hybrid+userboost": {
+       "diff": -0.4,
+       "lo": -0.8,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 5,
+       "wins": 0,
+       "losses": 2
       }
      },
      "multi-session": {
       "n": 5,
       "dense": 0.0,
-      "hybrid": 0.2,
+      "hybrid": 0.4,
+      "hybrid+userboost": 0.8,
       "graph": 0.8,
       "graph - dense": {
        "diff": 0.8,
@@ -133,12 +173,21 @@
        "losses": 0
       },
       "graph - hybrid": {
-       "diff": 0.6,
-       "lo": 0.2,
-       "hi": 1.0,
-       "p_le_0": 0.0106,
+       "diff": 0.4,
+       "lo": 0.0,
+       "hi": 0.8,
+       "p_le_0": 0.0771,
        "n": 5,
-       "wins": 3,
+       "wins": 2,
+       "losses": 0
+      },
+      "graph - hybrid+userboost": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 5,
+       "wins": 0,
        "losses": 0
       }
      },
@@ -146,6 +195,7 @@
       "n": 2,
       "dense": 1.0,
       "hybrid": 1.0,
+      "hybrid+userboost": 0.0,
       "graph": 1.0,
       "graph - dense": {
        "diff": 0.0,
@@ -164,12 +214,22 @@
        "n": 2,
        "wins": 0,
        "losses": 0
+      },
+      "graph - hybrid+userboost": {
+       "diff": 1.0,
+       "lo": 1.0,
+       "hi": 1.0,
+       "p_le_0": 0.0,
+       "n": 2,
+       "wins": 2,
+       "losses": 0
       }
      },
      "single-session-preference": {
       "n": 3,
       "dense": 1.0,
       "hybrid": 0.3333333333333333,
+      "hybrid+userboost": 0.3333333333333333,
       "graph": 0.6666666666666666,
       "graph - dense": {
        "diff": -0.3333333333333333,
@@ -188,12 +248,22 @@
        "n": 3,
        "wins": 1,
        "losses": 0
+      },
+      "graph - hybrid+userboost": {
+       "diff": 0.3333333333333333,
+       "lo": 0.0,
+       "hi": 1.0,
+       "p_le_0": 0.2955,
+       "n": 3,
+       "wins": 1,
+       "losses": 0
       }
      },
      "single-session-user": {
       "n": 8,
       "dense": 0.75,
       "hybrid": 1.0,
+      "hybrid+userboost": 1.0,
       "graph": 1.0,
       "graph - dense": {
        "diff": 0.25,
@@ -212,12 +282,22 @@
        "n": 8,
        "wins": 0,
        "losses": 0
+      },
+      "graph - hybrid+userboost": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 8,
+       "wins": 0,
+       "losses": 0
       }
      },
      "temporal-reasoning": {
       "n": 5,
       "dense": 0.0,
       "hybrid": 0.4,
+      "hybrid+userboost": 1.0,
       "graph": 0.8,
       "graph - dense": {
        "diff": 0.8,
@@ -236,6 +316,15 @@
        "n": 5,
        "wins": 2,
        "losses": 0
+      },
+      "graph - hybrid+userboost": {
+       "diff": -0.2,
+       "lo": -0.6,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 5,
+       "wins": 0,
+       "losses": 1
       }
      }
     }
@@ -243,57 +332,73 @@
    "1024": {
     "recall_all": {
      "dense": {
-      "mean": 0.5172413793103449,
-      "lo": 0.3448275862068966,
-      "hi": 0.6896551724137931,
-      "mean_tokens": 1017.0689655172414
+      "mean": 0.4827586206896552,
+      "lo": 0.3103448275862069,
+      "hi": 0.6551724137931034,
+      "mean_tokens": 1009.7241379310345
      },
      "hybrid": {
-      "mean": 0.8275862068965517,
-      "lo": 0.6896551724137931,
-      "hi": 0.9655172413793104,
-      "mean_tokens": 1016.448275862069
+      "mean": 0.7931034482758621,
+      "lo": 0.6206896551724138,
+      "hi": 0.9310344827586207,
+      "mean_tokens": 1010.551724137931
+     },
+     "hybrid+userboost": {
+      "mean": 0.9310344827586207,
+      "lo": 0.8275862068965517,
+      "hi": 1.0,
+      "mean_tokens": 1002.5862068965517
      },
      "graph": {
       "mean": 0.9310344827586207,
       "lo": 0.8275862068965517,
       "hi": 1.0,
-      "mean_tokens": 1016.2068965517242
+      "mean_tokens": 1008.9310344827586
      }
     },
     "paired": {
      "graph - dense": {
-      "diff": 0.41379310344827586,
-      "lo": 0.20689655172413793,
-      "hi": 0.6206896551724138,
+      "diff": 0.4482758620689655,
+      "lo": 0.2413793103448276,
+      "hi": 0.6551724137931034,
       "p_le_0": 0.0,
       "n": 29,
-      "wins": 13,
+      "wins": 14,
       "losses": 1
      },
      "graph - hybrid": {
-      "diff": 0.10344827586206896,
-      "lo": 0.0,
-      "hi": 0.20689655172413793,
-      "p_le_0": 0.0417,
+      "diff": 0.13793103448275862,
+      "lo": 0.034482758620689655,
+      "hi": 0.27586206896551724,
+      "p_le_0": 0.0151,
       "n": 29,
-      "wins": 3,
+      "wins": 4,
       "losses": 0
+     },
+     "graph - hybrid+userboost": {
+      "diff": 0.0,
+      "lo": -0.13793103448275862,
+      "hi": 0.13793103448275862,
+      "p_le_0": 0.6015,
+      "n": 29,
+      "wins": 2,
+      "losses": 2
      }
     },
     "by_category": {
      "abstention": {
       "n": 1,
-      "dense": 1.0,
+      "dense": 0.0,
       "hybrid": 0.0,
+      "hybrid+userboost": 1.0,
       "graph": 1.0,
       "graph - dense": {
-       "diff": 0.0,
-       "lo": 0.0,
-       "hi": 0.0,
-       "p_le_0": 1.0,
+       "diff": 1.0,
+       "lo": 1.0,
+       "hi": 1.0,
+       "p_le_0": 0.0,
        "n": 1,
-       "wins": 0,
+       "wins": 1,
        "losses": 0
       },
       "graph - hybrid": {
@@ -304,12 +409,22 @@
        "n": 1,
        "wins": 1,
        "losses": 0
+      },
+      "graph - hybrid+userboost": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 1,
+       "wins": 0,
+       "losses": 0
       }
      },
      "knowledge-update": {
       "n": 5,
       "dense": 0.2,
       "hybrid": 1.0,
+      "hybrid+userboost": 1.0,
       "graph": 1.0,
       "graph - dense": {
        "diff": 0.8,
@@ -328,12 +443,22 @@
        "n": 5,
        "wins": 0,
        "losses": 0
+      },
+      "graph - hybrid+userboost": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 5,
+       "wins": 0,
+       "losses": 0
       }
      },
      "multi-session": {
       "n": 5,
       "dense": 0.2,
-      "hybrid": 0.6,
+      "hybrid": 0.4,
+      "hybrid+userboost": 1.0,
       "graph": 0.8,
       "graph - dense": {
        "diff": 0.6,
@@ -345,19 +470,29 @@
        "losses": 0
       },
       "graph - hybrid": {
-       "diff": 0.2,
+       "diff": 0.4,
        "lo": 0.0,
-       "hi": 0.6,
-       "p_le_0": 0.323,
+       "hi": 0.8,
+       "p_le_0": 0.0756,
        "n": 5,
-       "wins": 1,
+       "wins": 2,
        "losses": 0
+      },
+      "graph - hybrid+userboost": {
+       "diff": -0.2,
+       "lo": -0.6,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 5,
+       "wins": 0,
+       "losses": 1
       }
      },
      "single-session-assistant": {
       "n": 2,
       "dense": 1.0,
       "hybrid": 1.0,
+      "hybrid+userboost": 0.5,
       "graph": 1.0,
       "graph - dense": {
        "diff": 0.0,
@@ -376,12 +511,22 @@
        "n": 2,
        "wins": 0,
        "losses": 0
+      },
+      "graph - hybrid+userboost": {
+       "diff": 0.5,
+       "lo": 0.0,
+       "hi": 1.0,
+       "p_le_0": 0.2449,
+       "n": 2,
+       "wins": 1,
+       "losses": 0
       }
      },
      "single-session-preference": {
       "n": 3,
       "dense": 1.0,
       "hybrid": 0.3333333333333333,
+      "hybrid+userboost": 0.6666666666666666,
       "graph": 0.6666666666666666,
       "graph - dense": {
        "diff": -0.3333333333333333,
@@ -400,12 +545,22 @@
        "n": 3,
        "wins": 1,
        "losses": 0
+      },
+      "graph - hybrid+userboost": {
+       "diff": 0.0,
+       "lo": -1.0,
+       "hi": 1.0,
+       "p_le_0": 0.6335,
+       "n": 3,
+       "wins": 1,
+       "losses": 1
       }
      },
      "single-session-user": {
       "n": 8,
       "dense": 0.75,
       "hybrid": 1.0,
+      "hybrid+userboost": 1.0,
       "graph": 1.0,
       "graph - dense": {
        "diff": 0.25,
@@ -424,12 +579,22 @@
        "n": 8,
        "wins": 0,
        "losses": 0
+      },
+      "graph - hybrid+userboost": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 8,
+       "wins": 0,
+       "losses": 0
       }
      },
      "temporal-reasoning": {
       "n": 5,
       "dense": 0.2,
       "hybrid": 1.0,
+      "hybrid+userboost": 1.0,
       "graph": 1.0,
       "graph - dense": {
        "diff": 0.8,
@@ -448,6 +613,15 @@
        "n": 5,
        "wins": 0,
        "losses": 0
+      },
+      "graph - hybrid+userboost": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 5,
+       "wins": 0,
+       "losses": 0
       }
      }
     }
@@ -455,32 +629,38 @@
    "2048": {
     "recall_all": {
      "dense": {
-      "mean": 0.8620689655172413,
-      "lo": 0.7241379310344828,
-      "hi": 0.9655172413793104,
-      "mean_tokens": 2042.0689655172414
+      "mean": 0.896551724137931,
+      "lo": 0.7586206896551724,
+      "hi": 1.0,
+      "mean_tokens": 2025.3103448275863
      },
      "hybrid": {
       "mean": 0.896551724137931,
       "lo": 0.7586206896551724,
       "hi": 1.0,
-      "mean_tokens": 2040.0
+      "mean_tokens": 2026.7931034482758
+     },
+     "hybrid+userboost": {
+      "mean": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "mean_tokens": 2019.7241379310344
      },
      "graph": {
       "mean": 0.9310344827586207,
       "lo": 0.8275862068965517,
       "hi": 1.0,
-      "mean_tokens": 2041.2758620689656
+      "mean_tokens": 2024.3103448275863
      }
     },
     "paired": {
      "graph - dense": {
-      "diff": 0.06896551724137931,
+      "diff": 0.034482758620689655,
       "lo": -0.06896551724137931,
-      "hi": 0.20689655172413793,
-      "p_le_0": 0.2244,
+      "hi": 0.13793103448275862,
+      "p_le_0": 0.3935,
       "n": 29,
-      "wins": 3,
+      "wins": 2,
       "losses": 1
      },
      "graph - hybrid": {
@@ -491,6 +671,15 @@
       "n": 29,
       "wins": 1,
       "losses": 0
+     },
+     "graph - hybrid+userboost": {
+      "diff": -0.06896551724137931,
+      "lo": -0.1724137931034483,
+      "hi": 0.0,
+      "p_le_0": 1.0,
+      "n": 29,
+      "wins": 0,
+      "losses": 2
      }
     },
     "by_category": {
@@ -498,6 +687,7 @@
       "n": 1,
       "dense": 1.0,
       "hybrid": 1.0,
+      "hybrid+userboost": 1.0,
       "graph": 1.0,
       "graph - dense": {
        "diff": 0.0,
@@ -516,12 +706,22 @@
        "n": 1,
        "wins": 0,
        "losses": 0
+      },
+      "graph - hybrid+userboost": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 1,
+       "wins": 0,
+       "losses": 0
       }
      },
      "knowledge-update": {
       "n": 5,
       "dense": 0.8,
       "hybrid": 1.0,
+      "hybrid+userboost": 1.0,
       "graph": 1.0,
       "graph - dense": {
        "diff": 0.2,
@@ -540,20 +740,30 @@
        "n": 5,
        "wins": 0,
        "losses": 0
+      },
+      "graph - hybrid+userboost": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 5,
+       "wins": 0,
+       "losses": 0
       }
      },
      "multi-session": {
       "n": 5,
-      "dense": 0.4,
+      "dense": 0.6,
       "hybrid": 0.8,
+      "hybrid+userboost": 1.0,
       "graph": 0.8,
       "graph - dense": {
-       "diff": 0.4,
+       "diff": 0.2,
        "lo": 0.0,
-       "hi": 0.8,
-       "p_le_0": 0.0778,
+       "hi": 0.6,
+       "p_le_0": 0.323,
        "n": 5,
-       "wins": 2,
+       "wins": 1,
        "losses": 0
       },
       "graph - hybrid": {
@@ -564,12 +774,22 @@
        "n": 5,
        "wins": 0,
        "losses": 0
+      },
+      "graph - hybrid+userboost": {
+       "diff": -0.2,
+       "lo": -0.6,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 5,
+       "wins": 0,
+       "losses": 1
       }
      },
      "single-session-assistant": {
       "n": 2,
       "dense": 1.0,
       "hybrid": 1.0,
+      "hybrid+userboost": 1.0,
       "graph": 1.0,
       "graph - dense": {
        "diff": 0.0,
@@ -588,12 +808,22 @@
        "n": 2,
        "wins": 0,
        "losses": 0
+      },
+      "graph - hybrid+userboost": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 2,
+       "wins": 0,
+       "losses": 0
       }
      },
      "single-session-preference": {
       "n": 3,
       "dense": 1.0,
       "hybrid": 0.3333333333333333,
+      "hybrid+userboost": 1.0,
       "graph": 0.6666666666666666,
       "graph - dense": {
        "diff": -0.3333333333333333,
@@ -612,12 +842,22 @@
        "n": 3,
        "wins": 1,
        "losses": 0
+      },
+      "graph - hybrid+userboost": {
+       "diff": -0.3333333333333333,
+       "lo": -1.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 3,
+       "wins": 0,
+       "losses": 1
       }
      },
      "single-session-user": {
       "n": 8,
       "dense": 1.0,
       "hybrid": 1.0,
+      "hybrid+userboost": 1.0,
       "graph": 1.0,
       "graph - dense": {
        "diff": 0.0,
@@ -629,6 +869,15 @@
        "losses": 0
       },
       "graph - hybrid": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 8,
+       "wins": 0,
+       "losses": 0
+      },
+      "graph - hybrid+userboost": {
        "diff": 0.0,
        "lo": 0.0,
        "hi": 0.0,
@@ -642,6 +891,7 @@
       "n": 5,
       "dense": 1.0,
       "hybrid": 1.0,
+      "hybrid+userboost": 1.0,
       "graph": 1.0,
       "graph - dense": {
        "diff": 0.0,
@@ -653,6 +903,15 @@
        "losses": 0
       },
       "graph - hybrid": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 5,
+       "wins": 0,
+       "losses": 0
+      },
+      "graph - hybrid+userboost": {
        "diff": 0.0,
        "lo": 0.0,
        "hi": 0.0,
@@ -683,21 +942,21 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 489,
+      "tokens": 496,
       "chunks": 4,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1006,
+      "tokens": 1013,
       "chunks": 7,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2045,
+      "tokens": 2016,
       "chunks": 15,
       "facts": 0
      }
@@ -706,22 +965,45 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 502,
-      "chunks": 4,
+      "tokens": 497,
+      "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1014,
+      "tokens": 1011,
       "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2027,
+      "tokens": 2034,
       "chunks": 12,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 496,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1001,
+      "chunks": 11,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2027,
+      "chunks": 20,
       "facts": 0
      }
     },
@@ -729,22 +1011,22 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 497,
-      "chunks": 4,
+      "tokens": 495,
+      "chunks": 5,
       "facts": 2
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1004,
-      "chunks": 7,
+      "tokens": 1006,
+      "chunks": 8,
       "facts": 4
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2038,
-      "chunks": 14,
+      "tokens": 2019,
+      "chunks": 13,
       "facts": 5
      }
     }
@@ -766,22 +1048,22 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 502,
-      "chunks": 6,
+      "tokens": 493,
+      "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1023,
+      "tokens": 1014,
       "chunks": 7,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2040,
-      "chunks": 17,
+      "tokens": 2032,
+      "chunks": 16,
       "facts": 0
      }
     },
@@ -789,22 +1071,45 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 512,
-      "chunks": 6,
+      "tokens": 493,
+      "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1009,
+      "tokens": 1018,
       "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2043,
-      "chunks": 15,
+      "tokens": 2035,
+      "chunks": 14,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 493,
+      "chunks": 9,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1004,
+      "chunks": 11,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2030,
+      "chunks": 20,
       "facts": 0
      }
     },
@@ -812,22 +1117,22 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 498,
+      "tokens": 501,
       "chunks": 5,
       "facts": 2
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1014,
+      "tokens": 1009,
       "chunks": 8,
       "facts": 2
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2048,
-      "chunks": 14,
+      "tokens": 2028,
+      "chunks": 13,
       "facts": 2
      }
     }
@@ -849,22 +1154,22 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 510,
-      "chunks": 7,
+      "tokens": 489,
+      "chunks": 6,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1024,
+      "tokens": 1011,
       "chunks": 12,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2046,
-      "chunks": 18,
+      "tokens": 2030,
+      "chunks": 17,
       "facts": 0
      }
     },
@@ -872,22 +1177,45 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 497,
+      "tokens": 504,
       "chunks": 3,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1023,
-      "chunks": 9,
+      "tokens": 1006,
+      "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2046,
-      "chunks": 16,
+      "tokens": 2029,
+      "chunks": 15,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 504,
+      "chunks": 3,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1001,
+      "chunks": 11,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2024,
+      "chunks": 19,
       "facts": 0
      }
     },
@@ -895,22 +1223,22 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 506,
+      "tokens": 502,
       "chunks": 5,
       "facts": 2
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1018,
-      "chunks": 7,
+      "tokens": 1014,
+      "chunks": 8,
       "facts": 4
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2047,
-      "chunks": 14,
+      "tokens": 2020,
+      "chunks": 13,
       "facts": 5
      }
     }
@@ -932,22 +1260,22 @@
      "512": {
       "all": 0.0,
       "frac": 0.0,
-      "tokens": 506,
-      "chunks": 4,
+      "tokens": 496,
+      "chunks": 3,
       "facts": 0
      },
      "1024": {
       "all": 0.0,
       "frac": 0.0,
-      "tokens": 1018,
-      "chunks": 8,
+      "tokens": 1000,
+      "chunks": 7,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2047,
-      "chunks": 16,
+      "tokens": 2021,
+      "chunks": 15,
       "facts": 0
      }
     },
@@ -955,22 +1283,45 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 496,
+      "tokens": 503,
       "chunks": 6,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1014,
+      "tokens": 996,
+      "chunks": 11,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2027,
+      "chunks": 19,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 498,
+      "chunks": 9,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1005,
       "chunks": 12,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2042,
-      "chunks": 19,
+      "tokens": 2027,
+      "chunks": 21,
       "facts": 0
      }
     },
@@ -978,22 +1329,22 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 507,
+      "tokens": 503,
       "chunks": 5,
       "facts": 2
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1017,
+      "tokens": 1008,
       "chunks": 9,
       "facts": 4
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2037,
-      "chunks": 18,
+      "tokens": 2013,
+      "chunks": 17,
       "facts": 6
      }
     }
@@ -1015,21 +1366,21 @@
      "512": {
       "all": 0.0,
       "frac": 0.0,
-      "tokens": 510,
+      "tokens": 502,
       "chunks": 4,
       "facts": 0
      },
      "1024": {
       "all": 0.0,
       "frac": 0.0,
-      "tokens": 1006,
+      "tokens": 1014,
       "chunks": 7,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2045,
+      "tokens": 2032,
       "chunks": 15,
       "facts": 0
      }
@@ -1038,22 +1389,45 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 509,
+      "tokens": 506,
       "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1015,
-      "chunks": 8,
+      "tokens": 1012,
+      "chunks": 9,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2039,
-      "chunks": 16,
+      "tokens": 2026,
+      "chunks": 15,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 502,
+      "chunks": 6,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1012,
+      "chunks": 9,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2019,
+      "chunks": 21,
       "facts": 0
      }
     },
@@ -1061,22 +1435,22 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 512,
-      "chunks": 5,
+      "tokens": 493,
+      "chunks": 4,
       "facts": 2
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1021,
-      "chunks": 7,
+      "tokens": 1004,
+      "chunks": 6,
       "facts": 4
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2045,
-      "chunks": 14,
+      "tokens": 2029,
+      "chunks": 15,
       "facts": 5
      }
     }
@@ -1098,22 +1472,22 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 499,
+      "tokens": 507,
       "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1020,
+      "tokens": 1012,
       "chunks": 12,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2030,
-      "chunks": 19,
+      "tokens": 2013,
+      "chunks": 18,
       "facts": 0
      }
     },
@@ -1121,22 +1495,45 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 512,
-      "chunks": 9,
+      "tokens": 498,
+      "chunks": 8,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1006,
-      "chunks": 12,
+      "tokens": 1011,
+      "chunks": 13,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2031,
-      "chunks": 17,
+      "tokens": 2020,
+      "chunks": 18,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 494,
+      "chunks": 7,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 999,
+      "chunks": 16,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2021,
+      "chunks": 25,
       "facts": 0
      }
     },
@@ -1144,22 +1541,22 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 505,
-      "chunks": 8,
+      "tokens": 490,
+      "chunks": 7,
       "facts": 2
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1017,
+      "tokens": 1007,
       "chunks": 12,
       "facts": 4
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2044,
-      "chunks": 18,
+      "tokens": 2028,
+      "chunks": 17,
       "facts": 5
      }
     }
@@ -1181,22 +1578,22 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 507,
+      "tokens": 499,
       "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1009,
+      "tokens": 1016,
       "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2045,
-      "chunks": 14,
+      "tokens": 2016,
+      "chunks": 13,
       "facts": 0
      }
     },
@@ -1204,22 +1601,45 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 501,
-      "chunks": 5,
+      "tokens": 488,
+      "chunks": 4,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1021,
-      "chunks": 6,
+      "tokens": 1016,
+      "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2041,
+      "tokens": 2028,
+      "chunks": 14,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 491,
+      "chunks": 8,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1001,
       "chunks": 15,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2025,
+      "chunks": 22,
       "facts": 0
      }
     },
@@ -1227,7 +1647,7 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 511,
+      "tokens": 498,
       "chunks": 4,
       "facts": 2
      },
@@ -1236,12 +1656,12 @@
       "frac": 1.0,
       "tokens": 1017,
       "chunks": 6,
-      "facts": 5
+      "facts": 4
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2040,
+      "tokens": 2020,
       "chunks": 14,
       "facts": 5
      }
@@ -1264,22 +1684,22 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 512,
-      "chunks": 5,
+      "tokens": 500,
+      "chunks": 4,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1021,
-      "chunks": 9,
+      "tokens": 1010,
+      "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2048,
-      "chunks": 17,
+      "tokens": 2029,
+      "chunks": 16,
       "facts": 0
      }
     },
@@ -1287,22 +1707,45 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 511,
+      "tokens": 507,
       "chunks": 6,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1020,
-      "chunks": 9,
+      "tokens": 1007,
+      "chunks": 11,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2040,
-      "chunks": 16,
+      "tokens": 2016,
+      "chunks": 15,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 502,
+      "chunks": 8,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1001,
+      "chunks": 15,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2002,
+      "chunks": 31,
       "facts": 0
      }
     },
@@ -1310,21 +1753,21 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 508,
+      "tokens": 506,
       "chunks": 5,
       "facts": 2
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1018,
+      "tokens": 1011,
       "chunks": 9,
       "facts": 4
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2046,
+      "tokens": 2032,
       "chunks": 15,
       "facts": 5
      }
@@ -1347,45 +1790,68 @@
      "512": {
       "all": 0.0,
       "frac": 0.0,
-      "tokens": 508,
+      "tokens": 498,
       "chunks": 4,
       "facts": 0
      },
      "1024": {
       "all": 0.0,
       "frac": 0.0,
-      "tokens": 1019,
+      "tokens": 1015,
       "chunks": 5,
       "facts": 0
      },
      "2048": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 2047,
+      "tokens": 2031,
       "chunks": 12,
       "facts": 0
      }
     },
     "hybrid": {
      "512": {
-      "all": 0.0,
-      "frac": 0.5,
-      "tokens": 507,
-      "chunks": 3,
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 504,
+      "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 1011,
+      "tokens": 1018,
       "chunks": 6,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2044,
+      "tokens": 2033,
       "chunks": 13,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 500,
+      "chunks": 7,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 998,
+      "chunks": 15,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2025,
+      "chunks": 24,
       "facts": 0
      }
     },
@@ -1393,21 +1859,21 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 512,
+      "tokens": 493,
       "chunks": 4,
       "facts": 2
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1007,
+      "tokens": 1010,
       "chunks": 6,
       "facts": 4
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2046,
+      "tokens": 2032,
       "chunks": 12,
       "facts": 5
      }
@@ -1430,21 +1896,21 @@
      "512": {
       "all": 0.0,
       "frac": 0.0,
-      "tokens": 500,
+      "tokens": 507,
       "chunks": 4,
       "facts": 0
      },
      "1024": {
-      "all": 1.0,
-      "frac": 1.0,
-      "tokens": 1024,
-      "chunks": 10,
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 1007,
+      "chunks": 11,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2042,
+      "tokens": 2030,
       "chunks": 17,
       "facts": 0
      }
@@ -1453,22 +1919,45 @@
      "512": {
       "all": 0.0,
       "frac": 0.0,
-      "tokens": 503,
-      "chunks": 3,
+      "tokens": 507,
+      "chunks": 4,
       "facts": 0
      },
      "1024": {
       "all": 0.0,
       "frac": 0.0,
-      "tokens": 1014,
+      "tokens": 1010,
       "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2044,
-      "chunks": 15,
+      "tokens": 2020,
+      "chunks": 14,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 499,
+      "chunks": 6,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1012,
+      "chunks": 12,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2020,
+      "chunks": 23,
       "facts": 0
      }
     },
@@ -1476,22 +1965,22 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 510,
+      "tokens": 503,
       "chunks": 5,
       "facts": 2
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1021,
-      "chunks": 7,
+      "tokens": 1014,
+      "chunks": 6,
       "facts": 4
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2044,
-      "chunks": 15,
+      "tokens": 2016,
+      "chunks": 14,
       "facts": 5
      }
     }
@@ -1513,21 +2002,21 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 509,
-      "chunks": 6,
+      "tokens": 496,
+      "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1024,
+      "tokens": 1008,
       "chunks": 11,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2037,
+      "tokens": 2021,
       "chunks": 16,
       "facts": 0
      }
@@ -1536,22 +2025,45 @@
      "512": {
       "all": 0.0,
       "frac": 0.0,
-      "tokens": 497,
+      "tokens": 505,
       "chunks": 7,
       "facts": 0
      },
      "1024": {
       "all": 0.0,
       "frac": 0.0,
-      "tokens": 1024,
-      "chunks": 10,
+      "tokens": 1013,
+      "chunks": 9,
       "facts": 0
      },
      "2048": {
       "all": 0.0,
       "frac": 0.0,
-      "tokens": 2044,
+      "tokens": 2031,
+      "chunks": 14,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 504,
+      "chunks": 8,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1006,
       "chunks": 15,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2003,
+      "chunks": 26,
       "facts": 0
      }
     },
@@ -1559,22 +2071,22 @@
      "512": {
       "all": 0.0,
       "frac": 0.0,
-      "tokens": 510,
-      "chunks": 4,
+      "tokens": 504,
+      "chunks": 7,
       "facts": 2
      },
      "1024": {
       "all": 0.0,
       "frac": 0.0,
-      "tokens": 1013,
+      "tokens": 998,
       "chunks": 8,
-      "facts": 5
+      "facts": 4
      },
      "2048": {
       "all": 0.0,
       "frac": 0.0,
-      "tokens": 2047,
-      "chunks": 13,
+      "tokens": 2029,
+      "chunks": 12,
       "facts": 7
      }
     }
@@ -1596,22 +2108,22 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 500,
+      "tokens": 508,
       "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1020,
-      "chunks": 10,
+      "tokens": 998,
+      "chunks": 9,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2035,
-      "chunks": 13,
+      "tokens": 2030,
+      "chunks": 14,
       "facts": 0
      }
     },
@@ -1619,22 +2131,45 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 510,
+      "tokens": 506,
       "chunks": 4,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1007,
+      "tokens": 1014,
       "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2045,
+      "tokens": 2022,
+      "chunks": 13,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 493,
+      "chunks": 9,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1000,
       "chunks": 14,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2007,
+      "chunks": 21,
       "facts": 0
      }
     },
@@ -1642,21 +2177,21 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 510,
+      "tokens": 504,
       "chunks": 6,
       "facts": 2
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1004,
+      "tokens": 1016,
       "chunks": 6,
       "facts": 2
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2029,
+      "tokens": 2032,
       "chunks": 15,
       "facts": 2
      }
@@ -1679,21 +2214,21 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 512,
-      "chunks": 4,
+      "tokens": 488,
+      "chunks": 3,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1004,
+      "tokens": 1011,
       "chunks": 6,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2040,
+      "tokens": 2032,
       "chunks": 13,
       "facts": 0
      }
@@ -1702,22 +2237,45 @@
      "512": {
       "all": 0.0,
       "frac": 0.0,
-      "tokens": 510,
+      "tokens": 507,
       "chunks": 3,
       "facts": 0
      },
      "1024": {
       "all": 0.0,
       "frac": 0.0,
-      "tokens": 1015,
+      "tokens": 1013,
       "chunks": 6,
       "facts": 0
      },
      "2048": {
       "all": 0.0,
       "frac": 0.0,
-      "tokens": 2048,
-      "chunks": 16,
+      "tokens": 2025,
+      "chunks": 15,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 489,
+      "chunks": 7,
+      "facts": 0
+     },
+     "1024": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 994,
+      "chunks": 14,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2008,
+      "chunks": 26,
       "facts": 0
      }
     },
@@ -1725,21 +2283,21 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 511,
-      "chunks": 5,
+      "tokens": 492,
+      "chunks": 4,
       "facts": 2
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1003,
-      "chunks": 6,
-      "facts": 5
+      "tokens": 1011,
+      "chunks": 7,
+      "facts": 4
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2039,
+      "tokens": 2012,
       "chunks": 16,
       "facts": 5
      }
@@ -1762,22 +2320,22 @@
      "512": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 512,
-      "chunks": 5,
+      "tokens": 501,
+      "chunks": 4,
       "facts": 0
      },
      "1024": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 1022,
-      "chunks": 8,
+      "tokens": 1011,
+      "chunks": 7,
       "facts": 0
      },
      "2048": {
-      "all": 0.0,
-      "frac": 0.5,
-      "tokens": 2036,
-      "chunks": 15,
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2022,
+      "chunks": 16,
       "facts": 0
      }
     },
@@ -1785,22 +2343,45 @@
      "512": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 511,
-      "chunks": 5,
+      "tokens": 500,
+      "chunks": 4,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1020,
+      "tokens": 1001,
       "chunks": 9,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2035,
-      "chunks": 15,
+      "tokens": 2026,
+      "chunks": 16,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 500,
+      "chunks": 8,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 996,
+      "chunks": 13,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2025,
+      "chunks": 21,
       "facts": 0
      }
     },
@@ -1808,22 +2389,22 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 511,
+      "tokens": 505,
       "chunks": 5,
       "facts": 2
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1019,
-      "chunks": 8,
+      "tokens": 1005,
+      "chunks": 7,
       "facts": 4
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2045,
-      "chunks": 16,
+      "tokens": 2032,
+      "chunks": 15,
       "facts": 5
      }
     }
@@ -1845,22 +2426,22 @@
      "512": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 493,
+      "tokens": 500,
       "chunks": 7,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1005,
+      "tokens": 1012,
       "chunks": 10,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2044,
-      "chunks": 17,
+      "tokens": 2027,
+      "chunks": 16,
       "facts": 0
      }
     },
@@ -1868,22 +2449,45 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 499,
+      "tokens": 501,
       "chunks": 7,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1003,
+      "tokens": 1010,
       "chunks": 9,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2046,
-      "chunks": 17,
+      "tokens": 2029,
+      "chunks": 16,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 498,
+      "chunks": 7,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1005,
+      "chunks": 12,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2016,
+      "chunks": 18,
       "facts": 0
      }
     },
@@ -1891,22 +2495,22 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 505,
+      "tokens": 497,
       "chunks": 5,
       "facts": 2
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1020,
-      "chunks": 11,
+      "tokens": 1009,
+      "chunks": 10,
       "facts": 4
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2048,
-      "chunks": 17,
+      "tokens": 2021,
+      "chunks": 16,
       "facts": 8
      }
     }
@@ -1928,22 +2532,22 @@
      "512": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 511,
-      "chunks": 5,
+      "tokens": 505,
+      "chunks": 6,
       "facts": 0
      },
      "1024": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 1021,
-      "chunks": 9,
+      "tokens": 1011,
+      "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 2035,
-      "chunks": 16,
+      "tokens": 2026,
+      "chunks": 17,
       "facts": 0
      }
     },
@@ -1951,22 +2555,45 @@
      "512": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 511,
-      "chunks": 5,
+      "tokens": 507,
+      "chunks": 6,
       "facts": 0
      },
      "1024": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 1020,
-      "chunks": 9,
+      "tokens": 1002,
+      "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 2037,
+      "tokens": 2021,
+      "chunks": 15,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 504,
+      "chunks": 10,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 998,
       "chunks": 16,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2026,
+      "chunks": 24,
       "facts": 0
      }
     },
@@ -1974,22 +2601,22 @@
      "512": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 511,
-      "chunks": 5,
+      "tokens": 507,
+      "chunks": 6,
       "facts": 0
      },
      "1024": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 1020,
-      "chunks": 9,
+      "tokens": 1002,
+      "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 2037,
-      "chunks": 16,
+      "tokens": 2021,
+      "chunks": 15,
       "facts": 0
      }
     }
@@ -2011,21 +2638,21 @@
      "512": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 504,
+      "tokens": 493,
       "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 1016,
+      "tokens": 1009,
       "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2044,
+      "tokens": 2023,
       "chunks": 15,
       "facts": 0
      }
@@ -2034,22 +2661,45 @@
      "512": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 504,
+      "tokens": 493,
       "chunks": 5,
       "facts": 0
      },
      "1024": {
-      "all": 1.0,
-      "frac": 1.0,
-      "tokens": 1017,
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 1014,
       "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2032,
+      "tokens": 2033,
       "chunks": 15,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 492,
+      "chunks": 7,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1013,
+      "chunks": 11,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2023,
+      "chunks": 18,
       "facts": 0
      }
     },
@@ -2057,22 +2707,22 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 505,
-      "chunks": 6,
+      "tokens": 492,
+      "chunks": 5,
       "facts": 2
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1006,
+      "tokens": 1002,
       "chunks": 8,
       "facts": 4
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2046,
-      "chunks": 13,
+      "tokens": 2021,
+      "chunks": 14,
       "facts": 5
      }
     }
@@ -2094,21 +2744,21 @@
      "512": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 508,
+      "tokens": 499,
       "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 1021,
-      "chunks": 9,
+      "tokens": 1011,
+      "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2048,
+      "tokens": 2026,
       "chunks": 16,
       "facts": 0
      }
@@ -2117,22 +2767,45 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 503,
+      "tokens": 507,
       "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1024,
+      "tokens": 1006,
       "chunks": 9,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2041,
+      "tokens": 2022,
       "chunks": 17,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 496,
+      "chunks": 7,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 998,
+      "chunks": 15,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2025,
+      "chunks": 19,
       "facts": 0
      }
     },
@@ -2140,21 +2813,21 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 500,
+      "tokens": 490,
       "chunks": 4,
       "facts": 2
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1022,
-      "chunks": 8,
+      "tokens": 1005,
+      "chunks": 7,
       "facts": 4
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2038,
+      "tokens": 2028,
       "chunks": 14,
       "facts": 5
      }
@@ -2177,22 +2850,22 @@
      "512": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 508,
-      "chunks": 5,
+      "tokens": 499,
+      "chunks": 4,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1022,
+      "tokens": 1012,
       "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2046,
-      "chunks": 15,
+      "tokens": 2030,
+      "chunks": 16,
       "facts": 0
      }
     },
@@ -2200,15 +2873,15 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 509,
-      "chunks": 6,
+      "tokens": 500,
+      "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1023,
-      "chunks": 10,
+      "tokens": 1001,
+      "chunks": 9,
       "facts": 0
      },
      "2048": {
@@ -2219,19 +2892,42 @@
       "facts": 0
      }
     },
-    "graph": {
+    "hybrid+userboost": {
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 509,
-      "chunks": 6,
+      "tokens": 504,
+      "chunks": 9,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1023,
-      "chunks": 10,
+      "tokens": 1010,
+      "chunks": 13,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2024,
+      "chunks": 18,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 500,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1001,
+      "chunks": 9,
       "facts": 0
      },
      "2048": {
@@ -2260,22 +2956,22 @@
      "512": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 512,
-      "chunks": 6,
+      "tokens": 498,
+      "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 1005,
+      "tokens": 1012,
       "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2048,
-      "chunks": 16,
+      "tokens": 2012,
+      "chunks": 15,
       "facts": 0
      }
     },
@@ -2283,22 +2979,45 @@
      "512": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 508,
+      "tokens": 491,
       "chunks": 4,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1021,
+      "tokens": 1007,
       "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2044,
+      "tokens": 2022,
       "chunks": 15,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 488,
+      "chunks": 6,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 993,
+      "chunks": 14,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2011,
+      "chunks": 20,
       "facts": 0
      }
     },
@@ -2306,22 +3025,22 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 510,
-      "chunks": 5,
+      "tokens": 491,
+      "chunks": 6,
       "facts": 2
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1022,
-      "chunks": 9,
+      "tokens": 1015,
+      "chunks": 8,
       "facts": 4
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2032,
-      "chunks": 15,
+      "tokens": 2022,
+      "chunks": 14,
       "facts": 5
      }
     }
@@ -2343,21 +3062,21 @@
      "512": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 502,
+      "tokens": 510,
       "chunks": 3,
       "facts": 0
      },
      "1024": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 1023,
-      "chunks": 8,
+      "tokens": 1008,
+      "chunks": 7,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2031,
+      "tokens": 2029,
       "chunks": 15,
       "facts": 0
      }
@@ -2366,22 +3085,45 @@
      "512": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 502,
+      "tokens": 510,
       "chunks": 3,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1022,
+      "tokens": 1018,
       "chunks": 7,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2043,
+      "tokens": 2034,
       "chunks": 14,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 487,
+      "chunks": 7,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1002,
+      "chunks": 14,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2022,
+      "chunks": 19,
       "facts": 0
      }
     },
@@ -2389,22 +3131,22 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 512,
-      "chunks": 6,
+      "tokens": 499,
+      "chunks": 5,
       "facts": 2
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1006,
+      "tokens": 1012,
       "chunks": 8,
       "facts": 4
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2046,
-      "chunks": 13,
+      "tokens": 2025,
+      "chunks": 14,
       "facts": 6
      }
     }
@@ -2426,21 +3168,21 @@
      "512": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 510,
-      "chunks": 6,
+      "tokens": 501,
+      "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 1010,
+      "tokens": 1012,
       "chunks": 10,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2047,
+      "tokens": 2030,
       "chunks": 17,
       "facts": 0
      }
@@ -2449,22 +3191,45 @@
      "512": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 511,
-      "chunks": 6,
+      "tokens": 502,
+      "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1012,
+      "tokens": 1016,
       "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2036,
+      "tokens": 2027,
       "chunks": 14,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 505,
+      "chunks": 6,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 997,
+      "chunks": 11,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2010,
+      "chunks": 23,
       "facts": 0
      }
     },
@@ -2472,21 +3237,21 @@
      "512": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 511,
-      "chunks": 6,
+      "tokens": 502,
+      "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1012,
+      "tokens": 1016,
       "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2036,
+      "tokens": 2027,
       "chunks": 14,
       "facts": 0
      }
@@ -2509,21 +3274,21 @@
      "512": {
       "all": 0.0,
       "frac": 0.0,
-      "tokens": 505,
+      "tokens": 495,
       "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 1009,
-      "chunks": 9,
+      "tokens": 998,
+      "chunks": 10,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2048,
+      "tokens": 2029,
       "chunks": 17,
       "facts": 0
      }
@@ -2532,7 +3297,7 @@
      "512": {
       "all": 0.0,
       "frac": 0.0,
-      "tokens": 501,
+      "tokens": 508,
       "chunks": 4,
       "facts": 0
      },
@@ -2546,8 +3311,31 @@
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2044,
-      "chunks": 18,
+      "tokens": 2023,
+      "chunks": 17,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 505,
+      "chunks": 7,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 996,
+      "chunks": 13,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2023,
+      "chunks": 25,
       "facts": 0
      }
     },
@@ -2555,21 +3343,21 @@
      "512": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 507,
-      "chunks": 5,
+      "tokens": 499,
+      "chunks": 4,
       "facts": 2
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1023,
+      "tokens": 1009,
       "chunks": 9,
-      "facts": 5
+      "facts": 4
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2042,
+      "tokens": 2027,
       "chunks": 16,
       "facts": 5
      }
@@ -2592,22 +3380,22 @@
      "512": {
       "all": 0.0,
       "frac": 0.0,
-      "tokens": 512,
-      "chunks": 3,
+      "tokens": 503,
+      "chunks": 4,
       "facts": 0
      },
      "1024": {
       "all": 0.0,
       "frac": 0.0,
-      "tokens": 1024,
-      "chunks": 7,
+      "tokens": 999,
+      "chunks": 6,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2047,
-      "chunks": 18,
+      "tokens": 2021,
+      "chunks": 17,
       "facts": 0
      }
     },
@@ -2622,15 +3410,38 @@
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1006,
+      "tokens": 1013,
       "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2036,
-      "chunks": 16,
+      "tokens": 2024,
+      "chunks": 17,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 504,
+      "chunks": 8,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1001,
+      "chunks": 14,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2020,
+      "chunks": 19,
       "facts": 0
      }
     },
@@ -2638,21 +3449,21 @@
      "512": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 507,
-      "chunks": 5,
+      "tokens": 497,
+      "chunks": 4,
       "facts": 2
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1021,
-      "chunks": 8,
+      "tokens": 1013,
+      "chunks": 7,
       "facts": 4
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2040,
+      "tokens": 2031,
       "chunks": 13,
       "facts": 5
      }
@@ -2675,22 +3486,22 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 509,
-      "chunks": 6,
+      "tokens": 488,
+      "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1020,
-      "chunks": 9,
+      "tokens": 1015,
+      "chunks": 11,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2046,
-      "chunks": 19,
+      "tokens": 2022,
+      "chunks": 18,
       "facts": 0
      }
     },
@@ -2698,22 +3509,45 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 511,
+      "tokens": 507,
       "chunks": 6,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1020,
-      "chunks": 9,
+      "tokens": 1007,
+      "chunks": 10,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2039,
-      "chunks": 17,
+      "tokens": 2029,
+      "chunks": 16,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 498,
+      "chunks": 8,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1009,
+      "chunks": 16,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2019,
+      "chunks": 22,
       "facts": 0
      }
     },
@@ -2721,21 +3555,21 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 501,
+      "tokens": 503,
       "chunks": 4,
       "facts": 2
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1020,
+      "tokens": 1011,
       "chunks": 8,
       "facts": 4
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2046,
+      "tokens": 2023,
       "chunks": 16,
       "facts": 7
      }
@@ -2758,22 +3592,22 @@
      "512": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 503,
-      "chunks": 5,
+      "tokens": 505,
+      "chunks": 6,
       "facts": 0
      },
      "1024": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 1021,
-      "chunks": 9,
+      "tokens": 1012,
+      "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 2033,
-      "chunks": 13,
+      "tokens": 2034,
+      "chunks": 14,
       "facts": 0
      }
     },
@@ -2781,22 +3615,45 @@
      "512": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 498,
+      "tokens": 505,
       "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1021,
-      "chunks": 9,
+      "tokens": 1012,
+      "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2038,
+      "tokens": 2024,
       "chunks": 16,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 504,
+      "chunks": 8,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1003,
+      "chunks": 12,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2026,
+      "chunks": 20,
       "facts": 0
      }
     },
@@ -2804,22 +3661,22 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 510,
-      "chunks": 5,
+      "tokens": 496,
+      "chunks": 4,
       "facts": 2
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1013,
+      "tokens": 1002,
       "chunks": 8,
       "facts": 4
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2043,
-      "chunks": 14,
+      "tokens": 2020,
+      "chunks": 13,
       "facts": 5
      }
     }
@@ -2841,21 +3698,21 @@
      "512": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 512,
+      "tokens": 505,
       "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 0.0,
       "frac": 0.5,
-      "tokens": 1020,
+      "tokens": 1015,
       "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2034,
+      "tokens": 2029,
       "chunks": 16,
       "facts": 0
      }
@@ -2864,22 +3721,45 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 505,
+      "tokens": 502,
       "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1020,
+      "tokens": 1016,
       "chunks": 9,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2039,
+      "tokens": 2035,
       "chunks": 14,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 504,
+      "chunks": 8,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1013,
+      "chunks": 11,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2024,
+      "chunks": 21,
       "facts": 0
      }
     },
@@ -2887,21 +3767,21 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 508,
+      "tokens": 500,
       "chunks": 6,
       "facts": 2
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1024,
-      "chunks": 9,
+      "tokens": 1012,
+      "chunks": 8,
       "facts": 4
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2039,
+      "tokens": 2021,
       "chunks": 12,
       "facts": 5
      }
@@ -2924,22 +3804,22 @@
      "512": {
       "all": null,
       "frac": null,
-      "tokens": 489,
+      "tokens": 496,
       "chunks": 3,
       "facts": 0
      },
      "1024": {
       "all": null,
       "frac": null,
-      "tokens": 1009,
+      "tokens": 1016,
       "chunks": 6,
       "facts": 0
      },
      "2048": {
       "all": null,
       "frac": null,
-      "tokens": 2047,
-      "chunks": 17,
+      "tokens": 2027,
+      "chunks": 16,
       "facts": 0
      }
     },
@@ -2947,22 +3827,45 @@
      "512": {
       "all": null,
       "frac": null,
-      "tokens": 505,
-      "chunks": 4,
+      "tokens": 499,
+      "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": null,
       "frac": null,
-      "tokens": 1018,
+      "tokens": 1008,
       "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": null,
       "frac": null,
-      "tokens": 2034,
+      "tokens": 2024,
       "chunks": 17,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": null,
+      "frac": null,
+      "tokens": 481,
+      "chunks": 7,
+      "facts": 0
+     },
+     "1024": {
+      "all": null,
+      "frac": null,
+      "tokens": 1002,
+      "chunks": 15,
+      "facts": 0
+     },
+     "2048": {
+      "all": null,
+      "frac": null,
+      "tokens": 2007,
+      "chunks": 24,
       "facts": 0
      }
     },
@@ -2970,21 +3873,21 @@
      "512": {
       "all": null,
       "frac": null,
-      "tokens": 500,
+      "tokens": 495,
       "chunks": 5,
       "facts": 2
      },
      "1024": {
       "all": null,
       "frac": null,
-      "tokens": 1024,
+      "tokens": 1005,
       "chunks": 7,
-      "facts": 5
+      "facts": 4
      },
      "2048": {
       "all": null,
       "frac": null,
-      "tokens": 2032,
+      "tokens": 2030,
       "chunks": 16,
       "facts": 7
      }
@@ -3007,22 +3910,22 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 511,
+      "tokens": 504,
       "chunks": 7,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1019,
+      "tokens": 1007,
       "chunks": 11,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2042,
-      "chunks": 20,
+      "tokens": 2013,
+      "chunks": 19,
       "facts": 0
      }
     },
@@ -3030,22 +3933,45 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 494,
+      "tokens": 502,
       "chunks": 7,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1021,
+      "tokens": 1014,
       "chunks": 10,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2038,
+      "tokens": 2025,
       "chunks": 16,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 505,
+      "chunks": 9,
+      "facts": 0
+     },
+     "1024": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 1011,
+      "chunks": 14,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2021,
+      "chunks": 24,
       "facts": 0
      }
     },
@@ -3053,21 +3979,21 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 505,
-      "chunks": 7,
+      "tokens": 489,
+      "chunks": 6,
       "facts": 2
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1022,
-      "chunks": 12,
+      "tokens": 1007,
+      "chunks": 11,
       "facts": 4
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2031,
+      "tokens": 2019,
       "chunks": 17,
       "facts": 5
      }
@@ -3090,22 +4016,22 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 511,
+      "tokens": 506,
       "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1019,
-      "chunks": 11,
+      "tokens": 1009,
+      "chunks": 10,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2044,
-      "chunks": 20,
+      "tokens": 2028,
+      "chunks": 19,
       "facts": 0
      }
     },
@@ -3113,22 +4039,45 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 511,
+      "tokens": 506,
       "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1023,
+      "tokens": 1013,
       "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2044,
+      "tokens": 2023,
+      "chunks": 18,
+      "facts": 0
+     }
+    },
+    "hybrid+userboost": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 498,
+      "chunks": 10,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 996,
       "chunks": 17,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2019,
+      "chunks": 24,
       "facts": 0
      }
     },
@@ -3136,22 +4085,22 @@
      "512": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 511,
+      "tokens": 506,
       "chunks": 5,
       "facts": 0
      },
      "1024": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 1023,
+      "tokens": 1013,
       "chunks": 8,
       "facts": 0
      },
      "2048": {
       "all": 1.0,
       "frac": 1.0,
-      "tokens": 2044,
-      "chunks": 17,
+      "tokens": 2023,
+      "chunks": 18,
       "facts": 0
      }
     }

@@ -1,0 +1,825 @@
+{
+ "about": "Retrieval results after each correctness fix, applied in this order, on the frozen caps from results/tuning_dev.json. The fixes were made after the first test run; nothing was re-tuned. Each step is a full rerun of 'recallgraph eval retrieval' at that commit. Commit ids are after the author-name rewrite of the history.",
+ "budget_overrun_before_fix": {
+  "about": "Step 0 code on test:150: count_tokens(rendered context) compared with the budget, per arm and budget.",
+  "by_arm": {
+   "dense": {
+    "512": {
+     "questions_over_budget": 77,
+     "of": 150,
+     "max_tokens_over": 8,
+     "mean_uncounted_tokens": 7.3
+    },
+    "1024": {
+     "questions_over_budget": 84,
+     "of": 150,
+     "max_tokens_over": 8,
+     "mean_uncounted_tokens": 7.5
+    },
+    "2048": {
+     "questions_over_budget": 105,
+     "of": 150,
+     "max_tokens_over": 10,
+     "mean_uncounted_tokens": 7.9
+    }
+   },
+   "hybrid": {
+    "512": {
+     "questions_over_budget": 77,
+     "of": 150,
+     "max_tokens_over": 8,
+     "mean_uncounted_tokens": 7.2
+    },
+    "1024": {
+     "questions_over_budget": 92,
+     "of": 150,
+     "max_tokens_over": 9,
+     "mean_uncounted_tokens": 7.4
+    },
+    "2048": {
+     "questions_over_budget": 88,
+     "of": 150,
+     "max_tokens_over": 11,
+     "mean_uncounted_tokens": 7.7
+    }
+   },
+   "graph": {
+    "512": {
+     "questions_over_budget": 107,
+     "of": 150,
+     "max_tokens_over": 13,
+     "mean_uncounted_tokens": 10.3
+    },
+    "1024": {
+     "questions_over_budget": 113,
+     "of": 150,
+     "max_tokens_over": 15,
+     "mean_uncounted_tokens": 11.7
+    },
+    "2048": {
+     "questions_over_budget": 117,
+     "of": 150,
+     "max_tokens_over": 19,
+     "mean_uncounted_tokens": 13.0
+    }
+   }
+  }
+ },
+ "steps": [
+  {
+   "step": "0 as first reported",
+   "commit": "e6de72a",
+   "change": "original code (chunk and fact lines counted; headings and separators not)",
+   "test": {
+    "n_scored": 141,
+    "recall_all": {
+     "512": {
+      "dense": 0.2908,
+      "hybrid": 0.5106,
+      "graph": 0.5887,
+      "graph:no-facts-block": 0.6241,
+      "graph:no-expansion": 0.539
+     },
+     "1024": {
+      "dense": 0.4468,
+      "hybrid": 0.6454,
+      "graph": 0.766,
+      "graph:no-facts-block": 0.7518,
+      "graph:no-expansion": 0.7092
+     },
+     "2048": {
+      "dense": 0.6241,
+      "hybrid": 0.773,
+      "graph": 0.8369,
+      "graph:no-facts-block": 0.8369,
+      "graph:no-expansion": 0.773
+     }
+    },
+    "paired": {
+     "512": {
+      "graph - dense": {
+       "diff": 0.2979,
+       "lo": 0.2199,
+       "hi": 0.3759,
+       "wins": 43,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.078,
+       "lo": 0.0071,
+       "hi": 0.1489,
+       "wins": 19,
+       "losses": 8
+      }
+     },
+     "1024": {
+      "graph - dense": {
+       "diff": 0.3191,
+       "lo": 0.234,
+       "hi": 0.4043,
+       "wins": 48,
+       "losses": 3
+      },
+      "graph - hybrid": {
+       "diff": 0.1206,
+       "lo": 0.0567,
+       "hi": 0.1844,
+       "wins": 20,
+       "losses": 3
+      }
+     },
+     "2048": {
+      "graph - dense": {
+       "diff": 0.2128,
+       "lo": 0.1418,
+       "hi": 0.2837,
+       "wins": 31,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.0638,
+       "lo": 0.0284,
+       "hi": 0.1064,
+       "wins": 9,
+       "losses": 0
+      }
+     }
+    }
+   },
+   "dev": {
+    "n_scored": 29,
+    "recall_all": {
+     "512": {
+      "dense": 0.4138,
+      "hybrid": 0.5517,
+      "graph": 0.8276
+     },
+     "1024": {
+      "dense": 0.5172,
+      "hybrid": 0.8276,
+      "graph": 0.931
+     },
+     "2048": {
+      "dense": 0.8621,
+      "hybrid": 0.8966,
+      "graph": 0.931
+     }
+    },
+    "paired": {
+     "512": {
+      "graph - dense": {
+       "diff": 0.4138,
+       "lo": 0.2069,
+       "hi": 0.6207,
+       "wins": 13,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.2759,
+       "lo": 0.1379,
+       "hi": 0.4483,
+       "wins": 8,
+       "losses": 0
+      }
+     },
+     "1024": {
+      "graph - dense": {
+       "diff": 0.4138,
+       "lo": 0.2069,
+       "hi": 0.6207,
+       "wins": 13,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.1034,
+       "lo": 0.0,
+       "hi": 0.2069,
+       "wins": 3,
+       "losses": 0
+      }
+     },
+     "2048": {
+      "graph - dense": {
+       "diff": 0.069,
+       "lo": -0.069,
+       "hi": 0.2069,
+       "wins": 3,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.0345,
+       "lo": 0.0,
+       "hi": 0.1034,
+       "wins": 1,
+       "losses": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "step": "1 full-context budget",
+   "commit": "02c856b",
+   "change": "the budget counts the whole rendered context: headings, separators, facts block",
+   "test": {
+    "n_scored": 141,
+    "recall_all": {
+     "512": {
+      "dense": 0.2837,
+      "hybrid": 0.4681,
+      "graph": 0.5816,
+      "graph:no-facts-block": 0.6028,
+      "graph:no-expansion": 0.5461
+     },
+     "1024": {
+      "dense": 0.4468,
+      "hybrid": 0.6383,
+      "graph": 0.7518,
+      "graph:no-facts-block": 0.7447,
+      "graph:no-expansion": 0.6809
+     },
+     "2048": {
+      "dense": 0.617,
+      "hybrid": 0.7801,
+      "graph": 0.8298,
+      "graph:no-facts-block": 0.8369,
+      "graph:no-expansion": 0.7801
+     }
+    },
+    "paired": {
+     "512": {
+      "graph - dense": {
+       "diff": 0.2979,
+       "lo": 0.2199,
+       "hi": 0.3759,
+       "wins": 43,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.1135,
+       "lo": 0.0426,
+       "hi": 0.1844,
+       "wins": 23,
+       "losses": 7
+      }
+     },
+     "1024": {
+      "graph - dense": {
+       "diff": 0.305,
+       "lo": 0.2199,
+       "hi": 0.3901,
+       "wins": 46,
+       "losses": 3
+      },
+      "graph - hybrid": {
+       "diff": 0.1135,
+       "lo": 0.0567,
+       "hi": 0.1773,
+       "wins": 18,
+       "losses": 2
+      }
+     },
+     "2048": {
+      "graph - dense": {
+       "diff": 0.2128,
+       "lo": 0.1418,
+       "hi": 0.2837,
+       "wins": 31,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.0496,
+       "lo": 0.0213,
+       "hi": 0.0851,
+       "wins": 7,
+       "losses": 0
+      }
+     }
+    }
+   },
+   "dev": {
+    "n_scored": 29,
+    "recall_all": {
+     "512": {
+      "dense": 0.4138,
+      "hybrid": 0.5862,
+      "graph": 0.8276
+     },
+     "1024": {
+      "dense": 0.4828,
+      "hybrid": 0.7931,
+      "graph": 0.931
+     },
+     "2048": {
+      "dense": 0.8966,
+      "hybrid": 0.8966,
+      "graph": 0.931
+     }
+    },
+    "paired": {
+     "512": {
+      "graph - dense": {
+       "diff": 0.4138,
+       "lo": 0.2069,
+       "hi": 0.6207,
+       "wins": 13,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.2414,
+       "lo": 0.1034,
+       "hi": 0.4138,
+       "wins": 7,
+       "losses": 0
+      }
+     },
+     "1024": {
+      "graph - dense": {
+       "diff": 0.4483,
+       "lo": 0.2414,
+       "hi": 0.6552,
+       "wins": 14,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.1379,
+       "lo": 0.0345,
+       "hi": 0.2759,
+       "wins": 4,
+       "losses": 0
+      }
+     },
+     "2048": {
+      "graph - dense": {
+       "diff": 0.0345,
+       "lo": -0.069,
+       "hi": 0.1379,
+       "wins": 2,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.0345,
+       "lo": 0.0,
+       "hi": 0.1034,
+       "wins": 1,
+       "losses": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "step": "2 temporal fixes",
+   "commit": "119a533",
+   "change": "A->A->B closes every A; latest() does not promote a successor not valid yet",
+   "test": {
+    "n_scored": 141,
+    "recall_all": {
+     "512": {
+      "dense": 0.2837,
+      "hybrid": 0.4681,
+      "graph": 0.5816,
+      "graph:no-facts-block": 0.6028,
+      "graph:no-expansion": 0.5461
+     },
+     "1024": {
+      "dense": 0.4468,
+      "hybrid": 0.6383,
+      "graph": 0.7518,
+      "graph:no-facts-block": 0.7447,
+      "graph:no-expansion": 0.6809
+     },
+     "2048": {
+      "dense": 0.617,
+      "hybrid": 0.7801,
+      "graph": 0.8298,
+      "graph:no-facts-block": 0.8369,
+      "graph:no-expansion": 0.7801
+     }
+    },
+    "paired": {
+     "512": {
+      "graph - dense": {
+       "diff": 0.2979,
+       "lo": 0.2199,
+       "hi": 0.3759,
+       "wins": 43,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.1135,
+       "lo": 0.0426,
+       "hi": 0.1844,
+       "wins": 23,
+       "losses": 7
+      }
+     },
+     "1024": {
+      "graph - dense": {
+       "diff": 0.305,
+       "lo": 0.2199,
+       "hi": 0.3901,
+       "wins": 46,
+       "losses": 3
+      },
+      "graph - hybrid": {
+       "diff": 0.1135,
+       "lo": 0.0567,
+       "hi": 0.1773,
+       "wins": 18,
+       "losses": 2
+      }
+     },
+     "2048": {
+      "graph - dense": {
+       "diff": 0.2128,
+       "lo": 0.1418,
+       "hi": 0.2837,
+       "wins": 31,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.0496,
+       "lo": 0.0213,
+       "hi": 0.0851,
+       "wins": 7,
+       "losses": 0
+      }
+     }
+    }
+   },
+   "dev": {
+    "n_scored": 29,
+    "recall_all": {
+     "512": {
+      "dense": 0.4138,
+      "hybrid": 0.5862,
+      "graph": 0.8276
+     },
+     "1024": {
+      "dense": 0.4828,
+      "hybrid": 0.7931,
+      "graph": 0.931
+     },
+     "2048": {
+      "dense": 0.8966,
+      "hybrid": 0.8966,
+      "graph": 0.931
+     }
+    },
+    "paired": {
+     "512": {
+      "graph - dense": {
+       "diff": 0.4138,
+       "lo": 0.2069,
+       "hi": 0.6207,
+       "wins": 13,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.2414,
+       "lo": 0.1034,
+       "hi": 0.4138,
+       "wins": 7,
+       "losses": 0
+      }
+     },
+     "1024": {
+      "graph - dense": {
+       "diff": 0.4483,
+       "lo": 0.2414,
+       "hi": 0.6552,
+       "wins": 14,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.1379,
+       "lo": 0.0345,
+       "hi": 0.2759,
+       "wins": 4,
+       "losses": 0
+      }
+     },
+     "2048": {
+      "graph - dense": {
+       "diff": 0.0345,
+       "lo": -0.069,
+       "hi": 0.1379,
+       "wins": 2,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.0345,
+       "lo": 0.0,
+       "hi": 0.1034,
+       "wins": 1,
+       "losses": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "step": "3 filter before truncation",
+   "commit": "331a701",
+   "change": "date and known-time filters applied before the CANDIDATES and expand_cap cuts",
+   "test": {
+    "n_scored": 141,
+    "recall_all": {
+     "512": {
+      "dense": 0.2837,
+      "hybrid": 0.4681,
+      "graph": 0.5816,
+      "graph:no-facts-block": 0.6028,
+      "graph:no-expansion": 0.5461
+     },
+     "1024": {
+      "dense": 0.4468,
+      "hybrid": 0.6383,
+      "graph": 0.7518,
+      "graph:no-facts-block": 0.7447,
+      "graph:no-expansion": 0.6809
+     },
+     "2048": {
+      "dense": 0.617,
+      "hybrid": 0.7801,
+      "graph": 0.8298,
+      "graph:no-facts-block": 0.8369,
+      "graph:no-expansion": 0.7801
+     }
+    },
+    "paired": {
+     "512": {
+      "graph - dense": {
+       "diff": 0.2979,
+       "lo": 0.2199,
+       "hi": 0.3759,
+       "wins": 43,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.1135,
+       "lo": 0.0426,
+       "hi": 0.1844,
+       "wins": 23,
+       "losses": 7
+      }
+     },
+     "1024": {
+      "graph - dense": {
+       "diff": 0.305,
+       "lo": 0.2199,
+       "hi": 0.3901,
+       "wins": 46,
+       "losses": 3
+      },
+      "graph - hybrid": {
+       "diff": 0.1135,
+       "lo": 0.0567,
+       "hi": 0.1773,
+       "wins": 18,
+       "losses": 2
+      }
+     },
+     "2048": {
+      "graph - dense": {
+       "diff": 0.2128,
+       "lo": 0.1418,
+       "hi": 0.2837,
+       "wins": 31,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.0496,
+       "lo": 0.0213,
+       "hi": 0.0851,
+       "wins": 7,
+       "losses": 0
+      }
+     }
+    }
+   },
+   "dev": {
+    "n_scored": 29,
+    "recall_all": {
+     "512": {
+      "dense": 0.4138,
+      "hybrid": 0.5862,
+      "graph": 0.8276
+     },
+     "1024": {
+      "dense": 0.4828,
+      "hybrid": 0.7931,
+      "graph": 0.931
+     },
+     "2048": {
+      "dense": 0.8966,
+      "hybrid": 0.8966,
+      "graph": 0.931
+     }
+    },
+    "paired": {
+     "512": {
+      "graph - dense": {
+       "diff": 0.4138,
+       "lo": 0.2069,
+       "hi": 0.6207,
+       "wins": 13,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.2414,
+       "lo": 0.1034,
+       "hi": 0.4138,
+       "wins": 7,
+       "losses": 0
+      }
+     },
+     "1024": {
+      "graph - dense": {
+       "diff": 0.4483,
+       "lo": 0.2414,
+       "hi": 0.6552,
+       "wins": 14,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.1379,
+       "lo": 0.0345,
+       "hi": 0.2759,
+       "wins": 4,
+       "losses": 0
+      }
+     },
+     "2048": {
+      "graph - dense": {
+       "diff": 0.0345,
+       "lo": -0.069,
+       "hi": 0.1379,
+       "wins": 2,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.0345,
+       "lo": 0.0,
+       "hi": 0.1034,
+       "wins": 1,
+       "losses": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "step": "4 all chunks of a source turn",
+   "commit": "3b8c3d5",
+   "change": "a fact's source turn contributes every chunk, not only the first",
+   "test": {
+    "n_scored": 141,
+    "recall_all": {
+     "512": {
+      "dense": 0.2837,
+      "hybrid": 0.4681,
+      "graph": 0.5816,
+      "graph:no-facts-block": 0.6028,
+      "graph:no-expansion": 0.5461
+     },
+     "1024": {
+      "dense": 0.4468,
+      "hybrid": 0.6383,
+      "graph": 0.7518,
+      "graph:no-facts-block": 0.7447,
+      "graph:no-expansion": 0.6809
+     },
+     "2048": {
+      "dense": 0.617,
+      "hybrid": 0.7801,
+      "graph": 0.8298,
+      "graph:no-facts-block": 0.8369,
+      "graph:no-expansion": 0.7801
+     }
+    },
+    "paired": {
+     "512": {
+      "graph - dense": {
+       "diff": 0.2979,
+       "lo": 0.2199,
+       "hi": 0.3759,
+       "wins": 43,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.1135,
+       "lo": 0.0426,
+       "hi": 0.1844,
+       "wins": 23,
+       "losses": 7
+      }
+     },
+     "1024": {
+      "graph - dense": {
+       "diff": 0.305,
+       "lo": 0.2199,
+       "hi": 0.3901,
+       "wins": 46,
+       "losses": 3
+      },
+      "graph - hybrid": {
+       "diff": 0.1135,
+       "lo": 0.0567,
+       "hi": 0.1773,
+       "wins": 18,
+       "losses": 2
+      }
+     },
+     "2048": {
+      "graph - dense": {
+       "diff": 0.2128,
+       "lo": 0.1418,
+       "hi": 0.2837,
+       "wins": 31,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.0496,
+       "lo": 0.0213,
+       "hi": 0.0851,
+       "wins": 7,
+       "losses": 0
+      }
+     }
+    }
+   },
+   "dev": {
+    "n_scored": 29,
+    "recall_all": {
+     "512": {
+      "dense": 0.4138,
+      "hybrid": 0.5862,
+      "graph": 0.8276
+     },
+     "1024": {
+      "dense": 0.4828,
+      "hybrid": 0.7931,
+      "graph": 0.931
+     },
+     "2048": {
+      "dense": 0.8966,
+      "hybrid": 0.8966,
+      "graph": 0.931
+     }
+    },
+    "paired": {
+     "512": {
+      "graph - dense": {
+       "diff": 0.4138,
+       "lo": 0.2069,
+       "hi": 0.6207,
+       "wins": 13,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.2414,
+       "lo": 0.1034,
+       "hi": 0.4138,
+       "wins": 7,
+       "losses": 0
+      }
+     },
+     "1024": {
+      "graph - dense": {
+       "diff": 0.4483,
+       "lo": 0.2414,
+       "hi": 0.6552,
+       "wins": 14,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.1379,
+       "lo": 0.0345,
+       "hi": 0.2759,
+       "wins": 4,
+       "losses": 0
+      }
+     },
+     "2048": {
+      "graph - dense": {
+       "diff": 0.0345,
+       "lo": -0.069,
+       "hi": 0.1379,
+       "wins": 2,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.0345,
+       "lo": 0.0,
+       "hi": 0.1034,
+       "wins": 1,
+       "losses": 0
+      }
+     }
+    }
+   }
+  }
+ ]
+}

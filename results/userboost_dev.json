@@ -1,0 +1,53 @@
+{
+ "meta": {
+  "commit": "0105a5e",
+  "slices": [
+   "dev:30"
+  ]
+ },
+ "n_questions": 29,
+ "budgets": [
+  512,
+  1024,
+  2048
+ ],
+ "user_boost": 2.0,
+ "best": {
+  "user_boost": 2.0,
+  "objective": 0.9195402298850575
+ },
+ "all": [
+  {
+   "user_boost": 1.0,
+   "objective": 0.7586206896551724
+  },
+  {
+   "user_boost": 1.25,
+   "objective": 0.8735632183908045
+  },
+  {
+   "user_boost": 1.5,
+   "objective": 0.8850574712643678
+  },
+  {
+   "user_boost": 2.0,
+   "objective": 0.9195402298850575
+  },
+  {
+   "user_boost": 3.0,
+   "objective": 0.896551724137931
+  },
+  {
+   "user_boost": 5.0,
+   "objective": 0.8850574712643678
+  },
+  {
+   "user_boost": 10.0,
+   "objective": 0.8850574712643678
+  },
+  {
+   "user_boost": 100.0,
+   "objective": 0.8850574712643678
+  }
+ ]
+}
