@@ -169,26 +169,24 @@ class Store:
         f.id = fid
         self.db.execute("insert into facts_fts(rowid, text) values (?, ?)", (fid, f.text))
         if f.exclusive:
-            self._link_supersession(fid, s, f.relation, o, vf, rec)
+            self._link_supersession(s, f.relation)
         self.db.commit()
         return fid
 
-    def _link_supersession(self, fid, s, rel, o, vf, rec) -> None:
-        others = self.db.execute(
-            "select id, object, valid_from, recorded_at from facts where subject = ? and relation = ? and exclusive = 1 and id != ?",
-            (s, rel, fid),
+    def _link_supersession(self, s: int, rel: str) -> None:
+        """Each fact on an exclusive (subject, relation) is superseded by the first later fact in valid
+        time with a different object. Restating a value does not supersede, so after A, A, B both A
+        facts end when B starts. Edges are only added, never removed: an edge records what the agent
+        believed from its `recorded_at` on, and `valid_to` takes the earliest known end."""
+        chain = self.db.execute(
+            "select id, object, valid_from, recorded_at from facts where subject = ? and relation = ? and exclusive = 1 "
+            "order by valid_from, recorded_at, id",
+            (s, rel),
         ).fetchall()
-        # immediate predecessor: latest valid_from <= vf (ties: recorded earlier); immediate successor: earliest valid_from > vf
-        before = [x for x in others if (x[2], x[3]) <= (vf, rec)]
-        after = [x for x in others if (x[2], x[3]) > (vf, rec)]
-        if before:
-            prev = max(before, key=lambda x: (x[2], x[3], x[0]))
-            if prev[1] != o:
-                self.db.execute("insert or ignore into supersedes values (?, ?, ?, ?)", (fid, prev[0], vf, max(rec, prev[3])))
-        if after:
-            nxt = min(after, key=lambda x: (x[2], x[3], x[0]))
-            if nxt[1] != o:
-                self.db.execute("insert or ignore into supersedes values (?, ?, ?, ?)", (nxt[0], fid, nxt[2], max(rec, nxt[3])))
+        for i, (xid, xobj, _, xrec) in enumerate(chain):
+            nxt = next((y for y in chain[i + 1 :] if y[1] != xobj), None)
+            if nxt:
+                self.db.execute("insert or ignore into supersedes values (?, ?, ?, ?)", (nxt[0], xid, nxt[2], max(xrec, nxt[3])))
 
     def index_facts(self, embed) -> None:
         """Embed every fact not yet in the vector table (embed: list[str] -> array)."""
@@ -267,13 +265,22 @@ class Store:
         known_at = norm_time(known_at) or "9999-12-31T23:59"
         return [r[0] for r in self.db.execute("select new_id from supersedes where old_id = ? and recorded_at <= ? order by at", (fid, known_at))]
 
-    def latest(self, fid: int, known_at: str | None = None) -> int:
-        """Follow supersedes edges (known by `known_at`) to the newest fact in the chain."""
+    def latest(self, fid: int, known_at: str | None = None, valid_at: str | None = None) -> int:
+        """Follow supersedes edges known by `known_at` to the newest fact in the chain that has started
+        by `valid_at` (default: `known_at`). A successor the agent knows about but whose validity starts
+        later (a planned move) is not promoted."""
+        known = norm_time(known_at) or "9999-12-31T23:59"
+        valid = norm_time(valid_at) or known
         seen = {fid}
         cur = fid
         while True:
-            nxt = self.superseded_by(cur, known_at)
-            nxt = [n for n in nxt if n not in seen]
+            nxt = [
+                r[0]
+                for r in self.db.execute(
+                    "select new_id from supersedes where old_id = ? and recorded_at <= ? and at <= ? order by at", (cur, known, valid)
+                )
+                if r[0] not in seen
+            ]
             if not nxt:
                 return cur
             cur = nxt[-1]

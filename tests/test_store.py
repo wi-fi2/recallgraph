@@ -125,3 +125,35 @@ def test_bm25_and_vectors(embedder):
     assert st.chunk(st.bm25_chunks("what does my beagle eat", 5)[0][0]).turn_id == "S01.1"
     assert st.chunk(st.dense_chunks(embedder.embed(["beagle Mango carrots"])[0], 1)[0][0]).turn_id == "S01.1"
     assert st.bm25_chunks("the a of", 5) == []  # stopwords only: no query
+
+
+def test_restated_value_is_closed_by_the_next_change():
+    # A -> A -> B on an exclusive relation: both A facts end when B starts, not only the second.
+    st = Store()
+    a1 = st.add_fact(fact("lives_in", "bengaluru", "2024-01-14"))
+    a2 = st.add_fact(fact("lives_in", "bengaluru", "2024-06-01"))
+    b = st.add_fact(fact("lives_in", "pune", "2025-01-03"))
+    assert st.valid_to(a1) == st.valid_to(a2) == "2025-01-03T00:00"
+    assert st.facts_as_of("2025-03-01") == [b]
+    assert st.latest(a1) == b
+
+
+def test_restatement_learned_out_of_order_is_closed_too():
+    # The restatement arrives after the change was already known.
+    st = Store()
+    a1 = st.add_fact(fact("lives_in", "bengaluru", "2024-01-14"))
+    b = st.add_fact(fact("lives_in", "pune", "2025-01-03"))
+    a2 = st.add_fact(fact("lives_in", "bengaluru", "2024-06-01", recorded_at="2025-02-01"))
+    assert st.valid_to(a2) == "2025-01-03T00:00" and st.valid_to(a1) == "2025-01-03T00:00"
+    assert st.facts_as_of("2025-03-01") == [b]
+
+
+def test_latest_does_not_promote_a_successor_that_is_not_valid_yet():
+    # On 2025-01-10 the user says they will move to Pune on 2025-03-01.
+    st = Store()
+    b = st.add_fact(fact("lives_in", "bengaluru", "2024-01-14"))
+    p = st.add_fact(fact("lives_in", "pune", "2025-03-01", recorded_at="2025-01-10"))
+    assert st.latest(b, known_at="2025-02-01") == b  # known, but not true yet
+    assert st.latest(b, known_at="2025-03-02") == p
+    assert st.latest(b, known_at="2025-02-01", valid_at="2025-03-02") == p
+    assert st.facts_as_of("2025-02-01", known_at="2025-02-01") == [b]
