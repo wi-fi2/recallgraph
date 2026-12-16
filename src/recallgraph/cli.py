@@ -16,7 +16,7 @@ CACHE = DATA / "cache"
 # Pinned model ids used for the reported results (see docs/method.md).
 EXTRACT_MODEL = "gemini-3.5-flash-lite"
 ANSWER_MODEL = "gemini-3.1-flash-lite"
-JUDGE_MODEL = "gemini-3.1-flash-lite-preview"
+JUDGE_MODEL = "gemini-3.5-flash-lite"
 
 
 def _env(args) -> None:

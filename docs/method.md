@@ -92,5 +92,5 @@ the judge's reliability on real outputs, not an estimate of it.
 |---|---|---|
 | Fact extraction | `gemini-3.5-flash-lite` | Google AI Studio, free tier, `reasoning_effort: minimal`, temperature 0 |
 | Answering | `gemini-3.1-flash-lite` | same |
-| Judge | `gemini-3.1-flash-lite-preview` | same |
+| Judge | `gemini-3.5-flash-lite` | same |
 | Embeddings | `all-MiniLM-L6-v2` | local, onnxruntime |
