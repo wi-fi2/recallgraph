@@ -86,3 +86,18 @@ def test_memory_cutoff_is_by_calendar_day(embedder):
     st = build_memory(sessions, embedder)
     r = Retriever(st, embedder.embed).retrieve("dense", "What pet did I adopt?", 500, "2024-01-01T09:00")
     assert r.turn_ids == ["S01.1"]
+
+
+def test_fact_pulls_in_every_chunk_of_its_source_turn(embedder):
+    # A long user turn is split into chunks; the fact may sit in any of them.
+    long_turn = "I keep a running log. " + "Today was an easy jog around the lake with friends. " * 40 + "My new 10K best is 49:30."
+    sessions, _ = build_sessions([[{"role": "user", "content": long_turn}]], ["2025-01-10"])
+    facts = {"S01": [{"turn": "S01.1", "subject": "user", "relation": "personal_best_10k", "object": "49:30", "exclusive": True}]}
+    import json
+
+    llm = FakeLLM(lambda m: json.dumps({"facts": facts["S01"]}))
+    st = build_memory(sessions, embedder, Extractor(llm))
+    parts = st.chunks_of_turn("S01.1")
+    assert len(parts) > 1
+    r = Retriever(st, embedder.embed)
+    assert r.source_chunks(st.fact_ids()) == parts

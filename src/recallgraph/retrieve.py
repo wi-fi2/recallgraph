@@ -146,12 +146,17 @@ class Retriever:
             for g in (newest, f):
                 if g not in ordered:
                     ordered.append(g)
-        fact_chunks: list[int] = []
-        for f in ordered:
-            ids = st.chunks_of_turn(st.fact(f).source_turn)
-            if ids and ids[0] not in fact_chunks:
-                fact_chunks.append(ids[0])
-        return rrf([hyb, fact_chunks], [1.0, p.fact_weight]), ordered
+        return rrf([hyb, self.source_chunks(ordered)], [1.0, p.fact_weight]), ordered
+
+    def source_chunks(self, fact_ids: list[int]) -> list[int]:
+        """The facts' source turns as a chunk ranking: every chunk of each turn, since the fact may sit
+        in any part of a long turn."""
+        out: list[int] = []
+        for f in fact_ids:
+            for rowid in self.store.chunks_of_turn(self.store.fact(f).source_turn):
+                if rowid not in out:
+                    out.append(rowid)
+        return out
 
     def fact_line(self, fid: int, as_of: str | None) -> str:
         f = self.store.fact(fid)
