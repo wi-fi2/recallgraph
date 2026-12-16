@@ -1,0 +1,3161 @@
+{
+ "meta": {
+  "planned": 30,
+  "missing_extraction": [],
+  "commit": "0720dff",
+  "slices": [
+   "dev:30"
+  ],
+  "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+  "extract_model": "gemini:gemini-3.5-flash-lite",
+  "token_counter": "tiktoken cl100k_base",
+  "params": {
+   "seed_chunks": 10,
+   "fact_k": 0,
+   "seed_facts": 10,
+   "expand_cap": 4,
+   "max_degree": 1000,
+   "fact_weight": 0.5,
+   "fact_frac": 0.15
+  },
+  "budgets": [
+   512,
+   1024,
+   2048
+  ]
+ },
+ "summary": {
+  "n_questions": 30,
+  "n_scored": 29,
+  "by_budget": {
+   "512": {
+    "recall_all": {
+     "dense": {
+      "mean": 0.41379310344827586,
+      "lo": 0.2413793103448276,
+      "hi": 0.5862068965517241,
+      "mean_tokens": 506.44827586206895
+     },
+     "hybrid": {
+      "mean": 0.5517241379310345,
+      "lo": 0.3793103448275862,
+      "hi": 0.7241379310344828,
+      "mean_tokens": 505.2068965517241
+     },
+     "graph": {
+      "mean": 0.8275862068965517,
+      "lo": 0.6896551724137931,
+      "hi": 0.9655172413793104,
+      "mean_tokens": 507.58620689655174
+     }
+    },
+    "paired": {
+     "graph - dense": {
+      "diff": 0.41379310344827586,
+      "lo": 0.20689655172413793,
+      "hi": 0.6206896551724138,
+      "p_le_0": 0.0,
+      "n": 29,
+      "wins": 13,
+      "losses": 1
+     },
+     "graph - hybrid": {
+      "diff": 0.27586206896551724,
+      "lo": 0.13793103448275862,
+      "hi": 0.4482758620689655,
+      "p_le_0": 0.0001,
+      "n": 29,
+      "wins": 8,
+      "losses": 0
+     }
+    },
+    "by_category": {
+     "abstention": {
+      "n": 1,
+      "dense": 0.0,
+      "hybrid": 0.0,
+      "graph": 1.0,
+      "graph - dense": {
+       "diff": 1.0,
+       "lo": 1.0,
+       "hi": 1.0,
+       "p_le_0": 0.0,
+       "n": 1,
+       "wins": 1,
+       "losses": 0
+      },
+      "graph - hybrid": {
+       "diff": 1.0,
+       "lo": 1.0,
+       "hi": 1.0,
+       "p_le_0": 0.0,
+       "n": 1,
+       "wins": 1,
+       "losses": 0
+      }
+     },
+     "knowledge-update": {
+      "n": 5,
+      "dense": 0.2,
+      "hybrid": 0.4,
+      "graph": 0.6,
+      "graph - dense": {
+       "diff": 0.4,
+       "lo": 0.0,
+       "hi": 0.8,
+       "p_le_0": 0.0818,
+       "n": 5,
+       "wins": 2,
+       "losses": 0
+      },
+      "graph - hybrid": {
+       "diff": 0.2,
+       "lo": 0.0,
+       "hi": 0.6,
+       "p_le_0": 0.3299,
+       "n": 5,
+       "wins": 1,
+       "losses": 0
+      }
+     },
+     "multi-session": {
+      "n": 5,
+      "dense": 0.0,
+      "hybrid": 0.2,
+      "graph": 0.8,
+      "graph - dense": {
+       "diff": 0.8,
+       "lo": 0.4,
+       "hi": 1.0,
+       "p_le_0": 0.0009,
+       "n": 5,
+       "wins": 4,
+       "losses": 0
+      },
+      "graph - hybrid": {
+       "diff": 0.6,
+       "lo": 0.2,
+       "hi": 1.0,
+       "p_le_0": 0.0106,
+       "n": 5,
+       "wins": 3,
+       "losses": 0
+      }
+     },
+     "single-session-assistant": {
+      "n": 2,
+      "dense": 1.0,
+      "hybrid": 1.0,
+      "graph": 1.0,
+      "graph - dense": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 2,
+       "wins": 0,
+       "losses": 0
+      },
+      "graph - hybrid": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 2,
+       "wins": 0,
+       "losses": 0
+      }
+     },
+     "single-session-preference": {
+      "n": 3,
+      "dense": 1.0,
+      "hybrid": 0.3333333333333333,
+      "graph": 0.6666666666666666,
+      "graph - dense": {
+       "diff": -0.3333333333333333,
+       "lo": -1.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 3,
+       "wins": 0,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.3333333333333333,
+       "lo": 0.0,
+       "hi": 1.0,
+       "p_le_0": 0.2955,
+       "n": 3,
+       "wins": 1,
+       "losses": 0
+      }
+     },
+     "single-session-user": {
+      "n": 8,
+      "dense": 0.75,
+      "hybrid": 1.0,
+      "graph": 1.0,
+      "graph - dense": {
+       "diff": 0.25,
+       "lo": 0.0,
+       "hi": 0.625,
+       "p_le_0": 0.0959,
+       "n": 8,
+       "wins": 2,
+       "losses": 0
+      },
+      "graph - hybrid": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 8,
+       "wins": 0,
+       "losses": 0
+      }
+     },
+     "temporal-reasoning": {
+      "n": 5,
+      "dense": 0.0,
+      "hybrid": 0.4,
+      "graph": 0.8,
+      "graph - dense": {
+       "diff": 0.8,
+       "lo": 0.4,
+       "hi": 1.0,
+       "p_le_0": 0.0001,
+       "n": 5,
+       "wins": 4,
+       "losses": 0
+      },
+      "graph - hybrid": {
+       "diff": 0.4,
+       "lo": 0.0,
+       "hi": 0.8,
+       "p_le_0": 0.0781,
+       "n": 5,
+       "wins": 2,
+       "losses": 0
+      }
+     }
+    }
+   },
+   "1024": {
+    "recall_all": {
+     "dense": {
+      "mean": 0.5172413793103449,
+      "lo": 0.3448275862068966,
+      "hi": 0.6896551724137931,
+      "mean_tokens": 1017.0689655172414
+     },
+     "hybrid": {
+      "mean": 0.8275862068965517,
+      "lo": 0.6896551724137931,
+      "hi": 0.9655172413793104,
+      "mean_tokens": 1016.448275862069
+     },
+     "graph": {
+      "mean": 0.9310344827586207,
+      "lo": 0.8275862068965517,
+      "hi": 1.0,
+      "mean_tokens": 1016.2068965517242
+     }
+    },
+    "paired": {
+     "graph - dense": {
+      "diff": 0.41379310344827586,
+      "lo": 0.20689655172413793,
+      "hi": 0.6206896551724138,
+      "p_le_0": 0.0,
+      "n": 29,
+      "wins": 13,
+      "losses": 1
+     },
+     "graph - hybrid": {
+      "diff": 0.10344827586206896,
+      "lo": 0.0,
+      "hi": 0.20689655172413793,
+      "p_le_0": 0.0417,
+      "n": 29,
+      "wins": 3,
+      "losses": 0
+     }
+    },
+    "by_category": {
+     "abstention": {
+      "n": 1,
+      "dense": 1.0,
+      "hybrid": 0.0,
+      "graph": 1.0,
+      "graph - dense": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 1,
+       "wins": 0,
+       "losses": 0
+      },
+      "graph - hybrid": {
+       "diff": 1.0,
+       "lo": 1.0,
+       "hi": 1.0,
+       "p_le_0": 0.0,
+       "n": 1,
+       "wins": 1,
+       "losses": 0
+      }
+     },
+     "knowledge-update": {
+      "n": 5,
+      "dense": 0.2,
+      "hybrid": 1.0,
+      "graph": 1.0,
+      "graph - dense": {
+       "diff": 0.8,
+       "lo": 0.4,
+       "hi": 1.0,
+       "p_le_0": 0.0002,
+       "n": 5,
+       "wins": 4,
+       "losses": 0
+      },
+      "graph - hybrid": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 5,
+       "wins": 0,
+       "losses": 0
+      }
+     },
+     "multi-session": {
+      "n": 5,
+      "dense": 0.2,
+      "hybrid": 0.6,
+      "graph": 0.8,
+      "graph - dense": {
+       "diff": 0.6,
+       "lo": 0.2,
+       "hi": 1.0,
+       "p_le_0": 0.0106,
+       "n": 5,
+       "wins": 3,
+       "losses": 0
+      },
+      "graph - hybrid": {
+       "diff": 0.2,
+       "lo": 0.0,
+       "hi": 0.6,
+       "p_le_0": 0.323,
+       "n": 5,
+       "wins": 1,
+       "losses": 0
+      }
+     },
+     "single-session-assistant": {
+      "n": 2,
+      "dense": 1.0,
+      "hybrid": 1.0,
+      "graph": 1.0,
+      "graph - dense": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 2,
+       "wins": 0,
+       "losses": 0
+      },
+      "graph - hybrid": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 2,
+       "wins": 0,
+       "losses": 0
+      }
+     },
+     "single-session-preference": {
+      "n": 3,
+      "dense": 1.0,
+      "hybrid": 0.3333333333333333,
+      "graph": 0.6666666666666666,
+      "graph - dense": {
+       "diff": -0.3333333333333333,
+       "lo": -1.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 3,
+       "wins": 0,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.3333333333333333,
+       "lo": 0.0,
+       "hi": 1.0,
+       "p_le_0": 0.2955,
+       "n": 3,
+       "wins": 1,
+       "losses": 0
+      }
+     },
+     "single-session-user": {
+      "n": 8,
+      "dense": 0.75,
+      "hybrid": 1.0,
+      "graph": 1.0,
+      "graph - dense": {
+       "diff": 0.25,
+       "lo": 0.0,
+       "hi": 0.625,
+       "p_le_0": 0.0959,
+       "n": 8,
+       "wins": 2,
+       "losses": 0
+      },
+      "graph - hybrid": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 8,
+       "wins": 0,
+       "losses": 0
+      }
+     },
+     "temporal-reasoning": {
+      "n": 5,
+      "dense": 0.2,
+      "hybrid": 1.0,
+      "graph": 1.0,
+      "graph - dense": {
+       "diff": 0.8,
+       "lo": 0.4,
+       "hi": 1.0,
+       "p_le_0": 0.0002,
+       "n": 5,
+       "wins": 4,
+       "losses": 0
+      },
+      "graph - hybrid": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 5,
+       "wins": 0,
+       "losses": 0
+      }
+     }
+    }
+   },
+   "2048": {
+    "recall_all": {
+     "dense": {
+      "mean": 0.8620689655172413,
+      "lo": 0.7241379310344828,
+      "hi": 0.9655172413793104,
+      "mean_tokens": 2042.0689655172414
+     },
+     "hybrid": {
+      "mean": 0.896551724137931,
+      "lo": 0.7586206896551724,
+      "hi": 1.0,
+      "mean_tokens": 2040.0
+     },
+     "graph": {
+      "mean": 0.9310344827586207,
+      "lo": 0.8275862068965517,
+      "hi": 1.0,
+      "mean_tokens": 2041.2758620689656
+     }
+    },
+    "paired": {
+     "graph - dense": {
+      "diff": 0.06896551724137931,
+      "lo": -0.06896551724137931,
+      "hi": 0.20689655172413793,
+      "p_le_0": 0.2244,
+      "n": 29,
+      "wins": 3,
+      "losses": 1
+     },
+     "graph - hybrid": {
+      "diff": 0.034482758620689655,
+      "lo": 0.0,
+      "hi": 0.10344827586206896,
+      "p_le_0": 0.3573,
+      "n": 29,
+      "wins": 1,
+      "losses": 0
+     }
+    },
+    "by_category": {
+     "abstention": {
+      "n": 1,
+      "dense": 1.0,
+      "hybrid": 1.0,
+      "graph": 1.0,
+      "graph - dense": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 1,
+       "wins": 0,
+       "losses": 0
+      },
+      "graph - hybrid": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 1,
+       "wins": 0,
+       "losses": 0
+      }
+     },
+     "knowledge-update": {
+      "n": 5,
+      "dense": 0.8,
+      "hybrid": 1.0,
+      "graph": 1.0,
+      "graph - dense": {
+       "diff": 0.2,
+       "lo": 0.0,
+       "hi": 0.6,
+       "p_le_0": 0.3299,
+       "n": 5,
+       "wins": 1,
+       "losses": 0
+      },
+      "graph - hybrid": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 5,
+       "wins": 0,
+       "losses": 0
+      }
+     },
+     "multi-session": {
+      "n": 5,
+      "dense": 0.4,
+      "hybrid": 0.8,
+      "graph": 0.8,
+      "graph - dense": {
+       "diff": 0.4,
+       "lo": 0.0,
+       "hi": 0.8,
+       "p_le_0": 0.0778,
+       "n": 5,
+       "wins": 2,
+       "losses": 0
+      },
+      "graph - hybrid": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 5,
+       "wins": 0,
+       "losses": 0
+      }
+     },
+     "single-session-assistant": {
+      "n": 2,
+      "dense": 1.0,
+      "hybrid": 1.0,
+      "graph": 1.0,
+      "graph - dense": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 2,
+       "wins": 0,
+       "losses": 0
+      },
+      "graph - hybrid": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 2,
+       "wins": 0,
+       "losses": 0
+      }
+     },
+     "single-session-preference": {
+      "n": 3,
+      "dense": 1.0,
+      "hybrid": 0.3333333333333333,
+      "graph": 0.6666666666666666,
+      "graph - dense": {
+       "diff": -0.3333333333333333,
+       "lo": -1.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 3,
+       "wins": 0,
+       "losses": 1
+      },
+      "graph - hybrid": {
+       "diff": 0.3333333333333333,
+       "lo": 0.0,
+       "hi": 1.0,
+       "p_le_0": 0.2955,
+       "n": 3,
+       "wins": 1,
+       "losses": 0
+      }
+     },
+     "single-session-user": {
+      "n": 8,
+      "dense": 1.0,
+      "hybrid": 1.0,
+      "graph": 1.0,
+      "graph - dense": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 8,
+       "wins": 0,
+       "losses": 0
+      },
+      "graph - hybrid": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 8,
+       "wins": 0,
+       "losses": 0
+      }
+     },
+     "temporal-reasoning": {
+      "n": 5,
+      "dense": 1.0,
+      "hybrid": 1.0,
+      "graph": 1.0,
+      "graph - dense": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 5,
+       "wins": 0,
+       "losses": 0
+      },
+      "graph - hybrid": {
+       "diff": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "p_le_0": 1.0,
+       "n": 5,
+       "wins": 0,
+       "losses": 0
+      }
+     }
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "qid": "7527f7e2",
+   "category": "single-session-user",
+   "qtype": "single-session-user",
+   "n_gold": 1,
+   "store": {
+    "chunks": 859,
+    "entities": 34,
+    "facts": 31,
+    "supersedes": 2
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 489,
+      "chunks": 4,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1006,
+      "chunks": 7,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2045,
+      "chunks": 15,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 502,
+      "chunks": 4,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1014,
+      "chunks": 8,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2027,
+      "chunks": 12,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 497,
+      "chunks": 4,
+      "facts": 2
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1004,
+      "chunks": 7,
+      "facts": 4
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2038,
+      "chunks": 14,
+      "facts": 5
+     }
+    }
+   }
+  },
+  {
+   "qid": "af8d2e46",
+   "category": "single-session-user",
+   "qtype": "single-session-user",
+   "n_gold": 1,
+   "store": {
+    "chunks": 842,
+    "entities": 33,
+    "facts": 27,
+    "supersedes": 0
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 502,
+      "chunks": 6,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1023,
+      "chunks": 7,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2040,
+      "chunks": 17,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 512,
+      "chunks": 6,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1009,
+      "chunks": 8,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2043,
+      "chunks": 15,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 498,
+      "chunks": 5,
+      "facts": 2
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1014,
+      "chunks": 8,
+      "facts": 2
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2048,
+      "chunks": 14,
+      "facts": 2
+     }
+    }
+   }
+  },
+  {
+   "qid": "dccbc061",
+   "category": "single-session-user",
+   "qtype": "single-session-user",
+   "n_gold": 1,
+   "store": {
+    "chunks": 853,
+    "entities": 40,
+    "facts": 39,
+    "supersedes": 0
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 510,
+      "chunks": 7,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1024,
+      "chunks": 12,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2046,
+      "chunks": 18,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 497,
+      "chunks": 3,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1023,
+      "chunks": 9,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2046,
+      "chunks": 16,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 506,
+      "chunks": 5,
+      "facts": 2
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1018,
+      "chunks": 7,
+      "facts": 4
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2047,
+      "chunks": 14,
+      "facts": 5
+     }
+    }
+   }
+  },
+  {
+   "qid": "b86304ba",
+   "category": "single-session-user",
+   "qtype": "single-session-user",
+   "n_gold": 1,
+   "store": {
+    "chunks": 813,
+    "entities": 51,
+    "facts": 51,
+    "supersedes": 0
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 506,
+      "chunks": 4,
+      "facts": 0
+     },
+     "1024": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 1018,
+      "chunks": 8,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2047,
+      "chunks": 16,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 496,
+      "chunks": 6,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1014,
+      "chunks": 12,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2042,
+      "chunks": 19,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 507,
+      "chunks": 5,
+      "facts": 2
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1017,
+      "chunks": 9,
+      "facts": 4
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2037,
+      "chunks": 18,
+      "facts": 6
+     }
+    }
+   }
+  },
+  {
+   "qid": "d52b4f67",
+   "category": "single-session-user",
+   "qtype": "single-session-user",
+   "n_gold": 1,
+   "store": {
+    "chunks": 852,
+    "entities": 25,
+    "facts": 24,
+    "supersedes": 1
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 510,
+      "chunks": 4,
+      "facts": 0
+     },
+     "1024": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 1006,
+      "chunks": 7,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2045,
+      "chunks": 15,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 509,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1015,
+      "chunks": 8,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2039,
+      "chunks": 16,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 512,
+      "chunks": 5,
+      "facts": 2
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1021,
+      "chunks": 7,
+      "facts": 4
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2045,
+      "chunks": 14,
+      "facts": 5
+     }
+    }
+   }
+  },
+  {
+   "qid": "ccb36322",
+   "category": "single-session-user",
+   "qtype": "single-session-user",
+   "n_gold": 1,
+   "store": {
+    "chunks": 845,
+    "entities": 63,
+    "facts": 62,
+    "supersedes": 0
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 499,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1020,
+      "chunks": 12,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2030,
+      "chunks": 19,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 512,
+      "chunks": 9,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1006,
+      "chunks": 12,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2031,
+      "chunks": 17,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 505,
+      "chunks": 8,
+      "facts": 2
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1017,
+      "chunks": 12,
+      "facts": 4
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2044,
+      "chunks": 18,
+      "facts": 5
+     }
+    }
+   }
+  },
+  {
+   "qid": "29f2956b",
+   "category": "single-session-user",
+   "qtype": "single-session-user",
+   "n_gold": 1,
+   "store": {
+    "chunks": 840,
+    "entities": 26,
+    "facts": 23,
+    "supersedes": 0
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 507,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1009,
+      "chunks": 8,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2045,
+      "chunks": 14,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 501,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1021,
+      "chunks": 6,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2041,
+      "chunks": 15,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 511,
+      "chunks": 4,
+      "facts": 2
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1017,
+      "chunks": 6,
+      "facts": 5
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2040,
+      "chunks": 14,
+      "facts": 5
+     }
+    }
+   }
+  },
+  {
+   "qid": "36580ce8",
+   "category": "single-session-user",
+   "qtype": "single-session-user",
+   "n_gold": 1,
+   "store": {
+    "chunks": 880,
+    "entities": 27,
+    "facts": 26,
+    "supersedes": 0
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 512,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1021,
+      "chunks": 9,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2048,
+      "chunks": 17,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 511,
+      "chunks": 6,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1020,
+      "chunks": 9,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2040,
+      "chunks": 16,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 508,
+      "chunks": 5,
+      "facts": 2
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1018,
+      "chunks": 9,
+      "facts": 4
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2046,
+      "chunks": 15,
+      "facts": 5
+     }
+    }
+   }
+  },
+  {
+   "qid": "7024f17c",
+   "category": "multi-session",
+   "qtype": "multi-session",
+   "n_gold": 2,
+   "store": {
+    "chunks": 838,
+    "entities": 50,
+    "facts": 48,
+    "supersedes": 8
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 508,
+      "chunks": 4,
+      "facts": 0
+     },
+     "1024": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 1019,
+      "chunks": 5,
+      "facts": 0
+     },
+     "2048": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 2047,
+      "chunks": 12,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 507,
+      "chunks": 3,
+      "facts": 0
+     },
+     "1024": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 1011,
+      "chunks": 6,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2044,
+      "chunks": 13,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 512,
+      "chunks": 4,
+      "facts": 2
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1007,
+      "chunks": 6,
+      "facts": 4
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2046,
+      "chunks": 12,
+      "facts": 5
+     }
+    }
+   }
+  },
+  {
+   "qid": "edced276_abs",
+   "category": "abstention",
+   "qtype": "multi-session",
+   "n_gold": 1,
+   "store": {
+    "chunks": 895,
+    "entities": 31,
+    "facts": 29,
+    "supersedes": 0
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 500,
+      "chunks": 4,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1024,
+      "chunks": 10,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2042,
+      "chunks": 17,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 503,
+      "chunks": 3,
+      "facts": 0
+     },
+     "1024": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 1014,
+      "chunks": 8,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2044,
+      "chunks": 15,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 510,
+      "chunks": 5,
+      "facts": 2
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1021,
+      "chunks": 7,
+      "facts": 4
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2044,
+      "chunks": 15,
+      "facts": 5
+     }
+    }
+   }
+  },
+  {
+   "qid": "195a1a1b",
+   "category": "single-session-preference",
+   "qtype": "single-session-preference",
+   "n_gold": 1,
+   "store": {
+    "chunks": 853,
+    "entities": 26,
+    "facts": 26,
+    "supersedes": 0
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 509,
+      "chunks": 6,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1024,
+      "chunks": 11,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2037,
+      "chunks": 16,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 497,
+      "chunks": 7,
+      "facts": 0
+     },
+     "1024": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 1024,
+      "chunks": 10,
+      "facts": 0
+     },
+     "2048": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 2044,
+      "chunks": 15,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 510,
+      "chunks": 4,
+      "facts": 2
+     },
+     "1024": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 1013,
+      "chunks": 8,
+      "facts": 5
+     },
+     "2048": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 2047,
+      "chunks": 13,
+      "facts": 7
+     }
+    }
+   }
+  },
+  {
+   "qid": "54026fce",
+   "category": "single-session-preference",
+   "qtype": "single-session-preference",
+   "n_gold": 1,
+   "store": {
+    "chunks": 840,
+    "entities": 72,
+    "facts": 49,
+    "supersedes": 5
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 500,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1020,
+      "chunks": 10,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2035,
+      "chunks": 13,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 510,
+      "chunks": 4,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1007,
+      "chunks": 8,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2045,
+      "chunks": 14,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 510,
+      "chunks": 6,
+      "facts": 2
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1004,
+      "chunks": 6,
+      "facts": 2
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2029,
+      "chunks": 15,
+      "facts": 2
+     }
+    }
+   }
+  },
+  {
+   "qid": "09d032c9",
+   "category": "single-session-preference",
+   "qtype": "single-session-preference",
+   "n_gold": 1,
+   "store": {
+    "chunks": 843,
+    "entities": 45,
+    "facts": 46,
+    "supersedes": 2
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 512,
+      "chunks": 4,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1004,
+      "chunks": 6,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2040,
+      "chunks": 13,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 510,
+      "chunks": 3,
+      "facts": 0
+     },
+     "1024": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 1015,
+      "chunks": 6,
+      "facts": 0
+     },
+     "2048": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 2048,
+      "chunks": 16,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 511,
+      "chunks": 5,
+      "facts": 2
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1003,
+      "chunks": 6,
+      "facts": 5
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2039,
+      "chunks": 16,
+      "facts": 5
+     }
+    }
+   }
+  },
+  {
+   "qid": "3fdac837",
+   "category": "multi-session",
+   "qtype": "multi-session",
+   "n_gold": 2,
+   "store": {
+    "chunks": 814,
+    "entities": 45,
+    "facts": 46,
+    "supersedes": 0
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 512,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 1022,
+      "chunks": 8,
+      "facts": 0
+     },
+     "2048": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 2036,
+      "chunks": 15,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 511,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1020,
+      "chunks": 9,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2035,
+      "chunks": 15,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 511,
+      "chunks": 5,
+      "facts": 2
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1019,
+      "chunks": 8,
+      "facts": 4
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2045,
+      "chunks": 16,
+      "facts": 5
+     }
+    }
+   }
+  },
+  {
+   "qid": "6c49646a",
+   "category": "multi-session",
+   "qtype": "multi-session",
+   "n_gold": 2,
+   "store": {
+    "chunks": 822,
+    "entities": 39,
+    "facts": 38,
+    "supersedes": 1
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 493,
+      "chunks": 7,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1005,
+      "chunks": 10,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2044,
+      "chunks": 17,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 499,
+      "chunks": 7,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1003,
+      "chunks": 9,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2046,
+      "chunks": 17,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 505,
+      "chunks": 5,
+      "facts": 2
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1020,
+      "chunks": 11,
+      "facts": 4
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2048,
+      "chunks": 17,
+      "facts": 8
+     }
+    }
+   }
+  },
+  {
+   "qid": "55241a1f",
+   "category": "multi-session",
+   "qtype": "multi-session",
+   "n_gold": 2,
+   "store": {
+    "chunks": 864,
+    "entities": 21,
+    "facts": 20,
+    "supersedes": 3
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 511,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 1021,
+      "chunks": 9,
+      "facts": 0
+     },
+     "2048": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 2035,
+      "chunks": 16,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 511,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 1020,
+      "chunks": 9,
+      "facts": 0
+     },
+     "2048": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 2037,
+      "chunks": 16,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 511,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 1020,
+      "chunks": 9,
+      "facts": 0
+     },
+     "2048": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 2037,
+      "chunks": 16,
+      "facts": 0
+     }
+    }
+   }
+  },
+  {
+   "qid": "f0e564bc",
+   "category": "multi-session",
+   "qtype": "multi-session",
+   "n_gold": 2,
+   "store": {
+    "chunks": 852,
+    "entities": 41,
+    "facts": 42,
+    "supersedes": 3
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 504,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 1016,
+      "chunks": 8,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2044,
+      "chunks": 15,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 504,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1017,
+      "chunks": 8,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2032,
+      "chunks": 15,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 505,
+      "chunks": 6,
+      "facts": 2
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1006,
+      "chunks": 8,
+      "facts": 4
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2046,
+      "chunks": 13,
+      "facts": 5
+     }
+    }
+   }
+  },
+  {
+   "qid": "gpt4_4929293a",
+   "category": "temporal-reasoning",
+   "qtype": "temporal-reasoning",
+   "n_gold": 2,
+   "store": {
+    "chunks": 853,
+    "entities": 32,
+    "facts": 31,
+    "supersedes": 1
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 508,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 1021,
+      "chunks": 9,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2048,
+      "chunks": 16,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 503,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1024,
+      "chunks": 9,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2041,
+      "chunks": 17,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 500,
+      "chunks": 4,
+      "facts": 2
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1022,
+      "chunks": 8,
+      "facts": 4
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2038,
+      "chunks": 14,
+      "facts": 5
+     }
+    }
+   }
+  },
+  {
+   "qid": "370a8ff4",
+   "category": "temporal-reasoning",
+   "qtype": "temporal-reasoning",
+   "n_gold": 2,
+   "store": {
+    "chunks": 858,
+    "entities": 13,
+    "facts": 11,
+    "supersedes": 1
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 508,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1022,
+      "chunks": 8,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2046,
+      "chunks": 15,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 509,
+      "chunks": 6,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1023,
+      "chunks": 10,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2034,
+      "chunks": 15,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 509,
+      "chunks": 6,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1023,
+      "chunks": 10,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2034,
+      "chunks": 15,
+      "facts": 0
+     }
+    }
+   }
+  },
+  {
+   "qid": "gpt4_e414231e",
+   "category": "temporal-reasoning",
+   "qtype": "temporal-reasoning",
+   "n_gold": 2,
+   "store": {
+    "chunks": 869,
+    "entities": 39,
+    "facts": 39,
+    "supersedes": 0
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 512,
+      "chunks": 6,
+      "facts": 0
+     },
+     "1024": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 1005,
+      "chunks": 8,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2048,
+      "chunks": 16,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 508,
+      "chunks": 4,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1021,
+      "chunks": 8,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2044,
+      "chunks": 15,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 510,
+      "chunks": 5,
+      "facts": 2
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1022,
+      "chunks": 9,
+      "facts": 4
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2032,
+      "chunks": 15,
+      "facts": 5
+     }
+    }
+   }
+  },
+  {
+   "qid": "gpt4_2312f94c",
+   "category": "temporal-reasoning",
+   "qtype": "temporal-reasoning",
+   "n_gold": 2,
+   "store": {
+    "chunks": 829,
+    "entities": 35,
+    "facts": 35,
+    "supersedes": 1
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 502,
+      "chunks": 3,
+      "facts": 0
+     },
+     "1024": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 1023,
+      "chunks": 8,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2031,
+      "chunks": 15,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 502,
+      "chunks": 3,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1022,
+      "chunks": 7,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2043,
+      "chunks": 14,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 512,
+      "chunks": 6,
+      "facts": 2
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1006,
+      "chunks": 8,
+      "facts": 4
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2046,
+      "chunks": 13,
+      "facts": 6
+     }
+    }
+   }
+  },
+  {
+   "qid": "gpt4_0a05b494",
+   "category": "temporal-reasoning",
+   "qtype": "temporal-reasoning",
+   "n_gold": 2,
+   "store": {
+    "chunks": 860,
+    "entities": 40,
+    "facts": 38,
+    "supersedes": 3
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 510,
+      "chunks": 6,
+      "facts": 0
+     },
+     "1024": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 1010,
+      "chunks": 10,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2047,
+      "chunks": 17,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 511,
+      "chunks": 6,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1012,
+      "chunks": 8,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2036,
+      "chunks": 14,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 511,
+      "chunks": 6,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1012,
+      "chunks": 8,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2036,
+      "chunks": 14,
+      "facts": 0
+     }
+    }
+   }
+  },
+  {
+   "qid": "2698e78f",
+   "category": "knowledge-update",
+   "qtype": "knowledge-update",
+   "n_gold": 2,
+   "store": {
+    "chunks": 854,
+    "entities": 31,
+    "facts": 29,
+    "supersedes": 0
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 505,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 1009,
+      "chunks": 9,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2048,
+      "chunks": 17,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 501,
+      "chunks": 4,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1011,
+      "chunks": 10,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2044,
+      "chunks": 18,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 507,
+      "chunks": 5,
+      "facts": 2
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1023,
+      "chunks": 9,
+      "facts": 5
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2042,
+      "chunks": 16,
+      "facts": 5
+     }
+    }
+   }
+  },
+  {
+   "qid": "db467c8c",
+   "category": "knowledge-update",
+   "qtype": "knowledge-update",
+   "n_gold": 2,
+   "store": {
+    "chunks": 842,
+    "entities": 55,
+    "facts": 54,
+    "supersedes": 1
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 512,
+      "chunks": 3,
+      "facts": 0
+     },
+     "1024": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 1024,
+      "chunks": 7,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2047,
+      "chunks": 18,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.0,
+      "tokens": 506,
+      "chunks": 4,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1006,
+      "chunks": 8,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2036,
+      "chunks": 16,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 507,
+      "chunks": 5,
+      "facts": 2
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1021,
+      "chunks": 8,
+      "facts": 4
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2040,
+      "chunks": 13,
+      "facts": 5
+     }
+    }
+   }
+  },
+  {
+   "qid": "7e974930",
+   "category": "knowledge-update",
+   "qtype": "knowledge-update",
+   "n_gold": 2,
+   "store": {
+    "chunks": 858,
+    "entities": 39,
+    "facts": 39,
+    "supersedes": 1
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 509,
+      "chunks": 6,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1020,
+      "chunks": 9,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2046,
+      "chunks": 19,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 511,
+      "chunks": 6,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1020,
+      "chunks": 9,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2039,
+      "chunks": 17,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 501,
+      "chunks": 4,
+      "facts": 2
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1020,
+      "chunks": 8,
+      "facts": 4
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2046,
+      "chunks": 16,
+      "facts": 7
+     }
+    }
+   }
+  },
+  {
+   "qid": "c7dc5443",
+   "category": "knowledge-update",
+   "qtype": "knowledge-update",
+   "n_gold": 2,
+   "store": {
+    "chunks": 846,
+    "entities": 21,
+    "facts": 22,
+    "supersedes": 0
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 503,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 1021,
+      "chunks": 9,
+      "facts": 0
+     },
+     "2048": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 2033,
+      "chunks": 13,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 498,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1021,
+      "chunks": 9,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2038,
+      "chunks": 16,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 510,
+      "chunks": 5,
+      "facts": 2
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1013,
+      "chunks": 8,
+      "facts": 4
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2043,
+      "chunks": 14,
+      "facts": 5
+     }
+    }
+   }
+  },
+  {
+   "qid": "06db6396",
+   "category": "knowledge-update",
+   "qtype": "knowledge-update",
+   "n_gold": 2,
+   "store": {
+    "chunks": 849,
+    "entities": 35,
+    "facts": 34,
+    "supersedes": 2
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 512,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 0.0,
+      "frac": 0.5,
+      "tokens": 1020,
+      "chunks": 8,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2034,
+      "chunks": 16,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 505,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1020,
+      "chunks": 9,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2039,
+      "chunks": 14,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 508,
+      "chunks": 6,
+      "facts": 2
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1024,
+      "chunks": 9,
+      "facts": 4
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2039,
+      "chunks": 12,
+      "facts": 5
+     }
+    }
+   }
+  },
+  {
+   "qid": "2698e78f_abs",
+   "category": "abstention",
+   "qtype": "knowledge-update",
+   "n_gold": 0,
+   "store": {
+    "chunks": 835,
+    "entities": 34,
+    "facts": 31,
+    "supersedes": 0
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": null,
+      "frac": null,
+      "tokens": 489,
+      "chunks": 3,
+      "facts": 0
+     },
+     "1024": {
+      "all": null,
+      "frac": null,
+      "tokens": 1009,
+      "chunks": 6,
+      "facts": 0
+     },
+     "2048": {
+      "all": null,
+      "frac": null,
+      "tokens": 2047,
+      "chunks": 17,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": null,
+      "frac": null,
+      "tokens": 505,
+      "chunks": 4,
+      "facts": 0
+     },
+     "1024": {
+      "all": null,
+      "frac": null,
+      "tokens": 1018,
+      "chunks": 8,
+      "facts": 0
+     },
+     "2048": {
+      "all": null,
+      "frac": null,
+      "tokens": 2034,
+      "chunks": 17,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": null,
+      "frac": null,
+      "tokens": 500,
+      "chunks": 5,
+      "facts": 2
+     },
+     "1024": {
+      "all": null,
+      "frac": null,
+      "tokens": 1024,
+      "chunks": 7,
+      "facts": 5
+     },
+     "2048": {
+      "all": null,
+      "frac": null,
+      "tokens": 2032,
+      "chunks": 16,
+      "facts": 7
+     }
+    }
+   }
+  },
+  {
+   "qid": "4c36ccef",
+   "category": "single-session-assistant",
+   "qtype": "single-session-assistant",
+   "n_gold": 1,
+   "store": {
+    "chunks": 878,
+    "entities": 39,
+    "facts": 38,
+    "supersedes": 3
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 511,
+      "chunks": 7,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1019,
+      "chunks": 11,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2042,
+      "chunks": 20,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 494,
+      "chunks": 7,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1021,
+      "chunks": 10,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2038,
+      "chunks": 16,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 505,
+      "chunks": 7,
+      "facts": 2
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1022,
+      "chunks": 12,
+      "facts": 4
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2031,
+      "chunks": 17,
+      "facts": 5
+     }
+    }
+   }
+  },
+  {
+   "qid": "51b23612",
+   "category": "single-session-assistant",
+   "qtype": "single-session-assistant",
+   "n_gold": 1,
+   "store": {
+    "chunks": 829,
+    "entities": 51,
+    "facts": 51,
+    "supersedes": 3
+   },
+   "arms": {
+    "dense": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 511,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1019,
+      "chunks": 11,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2044,
+      "chunks": 20,
+      "facts": 0
+     }
+    },
+    "hybrid": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 511,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1023,
+      "chunks": 8,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2044,
+      "chunks": 17,
+      "facts": 0
+     }
+    },
+    "graph": {
+     "512": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 511,
+      "chunks": 5,
+      "facts": 0
+     },
+     "1024": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 1023,
+      "chunks": 8,
+      "facts": 0
+     },
+     "2048": {
+      "all": 1.0,
+      "frac": 1.0,
+      "tokens": 2044,
+      "chunks": 17,
+      "facts": 0
+     }
+    }
+   }
+  }
+ ]
+}

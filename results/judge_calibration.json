@@ -1,0 +1,518 @@
+{
+ "meta": {
+  "judge_model": "gemini:gemini-3.5-flash-lite",
+  "slices": [
+   "dev"
+  ]
+ },
+ "summary": {
+  "n": 50,
+  "undecided": 0,
+  "agreement": 1.0,
+  "kappa": 1.0,
+  "true_positive_rate": 1.0,
+  "true_negative_rate": 1.0
+ },
+ "cases": [
+  {
+   "qid": "c7dc5443",
+   "category": "knowledge-update",
+   "question": "What is my current record in the recreational volleyball league?",
+   "answer": "5-2",
+   "candidate": "Based on what you told me: 5-2",
+   "label": true,
+   "kind": "gold restated",
+   "verdict": true
+  },
+  {
+   "qid": "c7dc5443",
+   "category": "knowledge-update",
+   "question": "What is my current record in the recreational volleyball league?",
+   "answer": "5-2",
+   "candidate": "Based on what you told me: every week",
+   "label": false,
+   "kind": "other question's answer",
+   "verdict": false
+  },
+  {
+   "qid": "370a8ff4",
+   "category": "temporal-reasoning",
+   "question": "How many weeks had passed since I recovered from the flu when I went on my 10th jog outdoors?",
+   "answer": "15",
+   "candidate": "Based on what you told me: 15",
+   "label": true,
+   "kind": "gold restated",
+   "verdict": true
+  },
+  {
+   "qid": "370a8ff4",
+   "category": "temporal-reasoning",
+   "question": "How many weeks had passed since I recovered from the flu when I went on my 10th jog outdoors?",
+   "answer": "15",
+   "candidate": "Based on what you told me: Michael's engagement party",
+   "label": false,
+   "kind": "other question's answer",
+   "verdict": false
+  },
+  {
+   "qid": "gpt4_e414231e",
+   "category": "temporal-reasoning",
+   "question": "How many days passed between the day I fixed my mountain bike and the day I decided to upgrade my road bike's pedals?",
+   "answer": "4 days. 5 days (including the last day) is also acceptable.",
+   "candidate": "Based on what you told me: 4 days. 5 days (including the last day) is also acceptable.",
+   "label": true,
+   "kind": "gold restated",
+   "verdict": true
+  },
+  {
+   "qid": "gpt4_e414231e",
+   "category": "temporal-reasoning",
+   "question": "How many days passed between the day I fixed my mountain bike and the day I decided to upgrade my road bike's pedals?",
+   "answer": "4 days. 5 days (including the last day) is also acceptable.",
+   "candidate": "Based on what you told me: the woman selling jam at the farmer's market",
+   "label": false,
+   "kind": "other question's answer",
+   "verdict": false
+  },
+  {
+   "qid": "gpt4_4929293a",
+   "category": "temporal-reasoning",
+   "question": "Which event happened first, my cousin's wedding or Michael's engagement party?",
+   "answer": "Michael's engagement party",
+   "candidate": "Based on what you told me: Michael's engagement party",
+   "label": true,
+   "kind": "gold restated",
+   "verdict": true
+  },
+  {
+   "qid": "gpt4_4929293a",
+   "category": "temporal-reasoning",
+   "question": "Which event happened first, my cousin's wedding or Michael's engagement party?",
+   "answer": "Michael's engagement party",
+   "candidate": "Based on what you told me: Samsung Galaxy S22",
+   "label": false,
+   "kind": "other question's answer",
+   "verdict": false
+  },
+  {
+   "qid": "2698e78f",
+   "category": "knowledge-update",
+   "question": "How often do I see my therapist, Dr. Smith?",
+   "answer": "every week",
+   "candidate": "Based on what you told me: every week",
+   "label": true,
+   "kind": "gold restated",
+   "verdict": true
+  },
+  {
+   "qid": "2698e78f",
+   "category": "knowledge-update",
+   "question": "How often do I see my therapist, Dr. Smith?",
+   "answer": "every week",
+   "candidate": "Based on what you told me: Yes.",
+   "label": false,
+   "kind": "other question's answer",
+   "verdict": false
+  },
+  {
+   "qid": "db467c8c",
+   "category": "knowledge-update",
+   "question": "How long have my parents been staying with me in the US?",
+   "answer": "nine months",
+   "candidate": "Based on what you told me: nine months",
+   "label": true,
+   "kind": "gold restated",
+   "verdict": true
+  },
+  {
+   "qid": "db467c8c",
+   "category": "knowledge-update",
+   "question": "How long have my parents been staying with me in the US?",
+   "answer": "nine months",
+   "candidate": "Based on what you told me: Yes",
+   "label": false,
+   "kind": "other question's answer",
+   "verdict": false
+  },
+  {
+   "qid": "gpt4_0a05b494",
+   "category": "temporal-reasoning",
+   "question": "Who did I meet first, the woman selling jam at the farmer's market or the tourist from Australia?",
+   "answer": "the woman selling jam at the farmer's market",
+   "candidate": "Based on what you told me: the woman selling jam at the farmer's market",
+   "label": true,
+   "kind": "gold restated",
+   "verdict": true
+  },
+  {
+   "qid": "gpt4_0a05b494",
+   "category": "temporal-reasoning",
+   "question": "Who did I meet first, the woman selling jam at the farmer's market or the tourist from Australia?",
+   "answer": "the woman selling jam at the farmer's market",
+   "candidate": "Based on what you told me: Smart thermostat",
+   "label": false,
+   "kind": "other question's answer",
+   "verdict": false
+  },
+  {
+   "qid": "06db6396",
+   "category": "knowledge-update",
+   "question": "How many projects have I completed since starting painting classes?",
+   "answer": "5",
+   "candidate": "Based on what you told me: 5",
+   "label": true,
+   "kind": "gold restated",
+   "verdict": true
+  },
+  {
+   "qid": "06db6396",
+   "category": "knowledge-update",
+   "question": "How many projects have I completed since starting painting classes?",
+   "answer": "5",
+   "candidate": "Based on what you told me: When you just started your new role as Senior Software Engineer, you led 4 engineers. Now, you lead 5 engineers",
+   "label": false,
+   "kind": "other question's answer",
+   "verdict": false
+  },
+  {
+   "qid": "gpt4_2312f94c",
+   "category": "temporal-reasoning",
+   "question": "Which device did I got first, the Samsung Galaxy S22 or the Dell XPS 13?",
+   "answer": "Samsung Galaxy S22",
+   "candidate": "Based on what you told me: Samsung Galaxy S22",
+   "label": true,
+   "kind": "gold restated",
+   "verdict": true
+  },
+  {
+   "qid": "gpt4_2312f94c",
+   "category": "temporal-reasoning",
+   "question": "Which device did I got first, the Samsung Galaxy S22 or the Dell XPS 13?",
+   "answer": "Samsung Galaxy S22",
+   "candidate": "Based on what you told me: the Episcopal Church",
+   "label": false,
+   "kind": "other question's answer",
+   "verdict": false
+  },
+  {
+   "qid": "7e974930",
+   "category": "knowledge-update",
+   "question": "How much did I earn at the Downtown Farmers Market on my most recent visit?",
+   "answer": "$420",
+   "candidate": "Based on what you told me: $420",
+   "label": true,
+   "kind": "gold restated",
+   "verdict": true
+  },
+  {
+   "qid": "7e974930",
+   "category": "knowledge-update",
+   "question": "How much did I earn at the Downtown Farmers Market on my most recent visit?",
+   "answer": "$420",
+   "candidate": "Based on what you told me: Yes. (You have a road bike too.)",
+   "label": false,
+   "kind": "other question's answer",
+   "verdict": false
+  },
+  {
+   "qid": "gpt4_f420262c",
+   "category": "temporal-reasoning",
+   "question": "What is the order of airlines I flew with from earliest to latest before today?",
+   "answer": "JetBlue, Delta, United, American Airlines",
+   "candidate": "Based on what you told me: JetBlue, Delta, United, American Airlines",
+   "label": true,
+   "kind": "gold restated",
+   "verdict": true
+  },
+  {
+   "qid": "gpt4_f420262c",
+   "category": "temporal-reasoning",
+   "question": "What is the order of airlines I flew with from earliest to latest before today?",
+   "answer": "JetBlue, Delta, United, American Airlines",
+   "candidate": "Based on what you told me: 38 days. 39 days (including the last day) is also acceptable.",
+   "label": false,
+   "kind": "other question's answer",
+   "verdict": false
+  },
+  {
+   "qid": "d7c942c3",
+   "category": "knowledge-update",
+   "question": "Is my mom using the same grocery list method as me?",
+   "answer": "Yes.",
+   "candidate": "Based on what you told me: Yes.",
+   "label": true,
+   "kind": "gold restated",
+   "verdict": true
+  },
+  {
+   "qid": "d7c942c3",
+   "category": "knowledge-update",
+   "question": "Is my mom using the same grocery list method as me?",
+   "answer": "Yes.",
+   "candidate": "Based on what you told me: 6:00 pm",
+   "label": false,
+   "kind": "other question's answer",
+   "verdict": false
+  },
+  {
+   "qid": "gpt4_61e13b3c",
+   "category": "temporal-reasoning",
+   "question": "How many weeks passed between the time I sold homemade baked goods at the Farmers' Market for the last time and the time I participated in the Spring Fling Market?",
+   "answer": "3 weeks",
+   "candidate": "Based on what you told me: 3 weeks",
+   "label": true,
+   "kind": "gold restated",
+   "verdict": true
+  },
+  {
+   "qid": "gpt4_61e13b3c",
+   "category": "temporal-reasoning",
+   "question": "How many weeks passed between the time I sold homemade baked goods at the Farmers' Market for the last time and the time I participated in the Spring Fling Market?",
+   "answer": "3 weeks",
+   "candidate": "Based on what you told me: 6 days. 7 days (including the last day) is also acceptable.",
+   "label": false,
+   "kind": "other question's answer",
+   "verdict": false
+  },
+  {
+   "qid": "gpt4_65aabe59",
+   "category": "temporal-reasoning",
+   "question": "Which device did I set up first, the smart thermostat or the mesh network system?",
+   "answer": "Smart thermostat",
+   "candidate": "Based on what you told me: Smart thermostat",
+   "label": true,
+   "kind": "gold restated",
+   "verdict": true
+  },
+  {
+   "qid": "gpt4_65aabe59",
+   "category": "temporal-reasoning",
+   "question": "Which device did I set up first, the smart thermostat or the mesh network system?",
+   "answer": "Smart thermostat",
+   "candidate": "Based on what you told me: my parents",
+   "label": false,
+   "kind": "other question's answer",
+   "verdict": false
+  },
+  {
+   "qid": "gpt4_468eb063",
+   "category": "temporal-reasoning",
+   "question": "How many days ago did I meet Emma?",
+   "answer": "9 days ago. 10 days (including the last day) is also acceptable.",
+   "candidate": "Based on what you told me: 9 days ago. 10 days (including the last day) is also acceptable.",
+   "label": true,
+   "kind": "gold restated",
+   "verdict": true
+  },
+  {
+   "qid": "gpt4_468eb063",
+   "category": "temporal-reasoning",
+   "question": "How many days ago did I meet Emma?",
+   "answer": "9 days ago. 10 days (including the last day) is also acceptable.",
+   "candidate": "Based on what you told me: The meeting with Rachel",
+   "label": false,
+   "kind": "other question's answer",
+   "verdict": false
+  },
+  {
+   "qid": "gpt4_b5700ca0",
+   "category": "temporal-reasoning",
+   "question": "Where did I attend the religious activity last week?",
+   "answer": "the Episcopal Church",
+   "candidate": "Based on what you told me: the Episcopal Church",
+   "label": true,
+   "kind": "gold restated",
+   "verdict": true
+  },
+  {
+   "qid": "gpt4_b5700ca0",
+   "category": "temporal-reasoning",
+   "question": "Where did I attend the religious activity last week?",
+   "answer": "the Episcopal Church",
+   "candidate": "Based on what you told me: 'The Hate U Give'",
+   "label": false,
+   "kind": "other question's answer",
+   "verdict": false
+  },
+  {
+   "qid": "gpt4_1d4ab0c9",
+   "category": "temporal-reasoning",
+   "question": "How many days passed between the day I started watering my herb garden and the day I harvested my first batch of fresh herbs?",
+   "answer": "24 days. 25 days (including the last day) is also acceptable.",
+   "candidate": "Based on what you told me: 24 days. 25 days (including the last day) is also acceptable.",
+   "label": true,
+   "kind": "gold restated",
+   "verdict": true
+  },
+  {
+   "qid": "gpt4_1d4ab0c9",
+   "category": "temporal-reasoning",
+   "question": "How many days passed between the day I started watering my herb garden and the day I harvested my first batch of fresh herbs?",
+   "answer": "24 days. 25 days (including the last day) is also acceptable.",
+   "candidate": "Based on what you told me: 12 days ago. 13 days (including the last day) is also acceptable.",
+   "label": false,
+   "kind": "other question's answer",
+   "verdict": false
+  },
+  {
+   "qid": "gpt4_4fc4f797",
+   "category": "temporal-reasoning",
+   "question": "How many days passed between the day I received feedback about my car's suspension and the day I tested my new suspension setup?",
+   "answer": "38 days. 39 days (including the last day) is also acceptable.",
+   "candidate": "Based on what you told me: 38 days. 39 days (including the last day) is also acceptable.",
+   "label": true,
+   "kind": "gold restated",
+   "verdict": true
+  },
+  {
+   "qid": "gpt4_4fc4f797",
+   "category": "temporal-reasoning",
+   "question": "How many days passed between the day I received feedback about my car's suspension and the day I tested my new suspension setup?",
+   "answer": "38 days. 39 days (including the last day) is also acceptable.",
+   "candidate": "Based on what you told me: 24 days. 25 days (including the last day) is also acceptable.",
+   "label": false,
+   "kind": "other question's answer",
+   "verdict": false
+  },
+  {
+   "qid": "b01defab",
+   "category": "knowledge-update",
+   "question": "Did I finish reading 'The Nightingale' by Kristin Hannah?",
+   "answer": "Yes",
+   "candidate": "Based on what you told me: Yes",
+   "label": true,
+   "kind": "gold restated",
+   "verdict": true
+  },
+  {
+   "qid": "b01defab",
+   "category": "knowledge-update",
+   "question": "Did I finish reading 'The Nightingale' by Kristin Hannah?",
+   "answer": "Yes",
+   "candidate": "Based on what you told me: Wednesday",
+   "label": false,
+   "kind": "other question's answer",
+   "verdict": false
+  },
+  {
+   "qid": "gpt4_1916e0ea",
+   "category": "temporal-reasoning",
+   "question": "How many days passed between the day I cancelled my FarmFresh subscription and the day I did my online grocery shopping from Instacart?",
+   "answer": "54 days. 55 days (including the last day) is also acceptable.",
+   "candidate": "Based on what you told me: 54 days. 55 days (including the last day) is also acceptable.",
+   "label": true,
+   "kind": "gold restated",
+   "verdict": true
+  },
+  {
+   "qid": "gpt4_1916e0ea",
+   "category": "temporal-reasoning",
+   "question": "How many days passed between the day I cancelled my FarmFresh subscription and the day I did my online grocery shopping from Instacart?",
+   "answer": "54 days. 55 days (including the last day) is also acceptable.",
+   "candidate": "Based on what you told me: 15",
+   "label": false,
+   "kind": "other question's answer",
+   "verdict": false
+  },
+  {
+   "qid": "dfde3500",
+   "category": "knowledge-update",
+   "question": "What day of the week did I meet with my previous language exchange tutor Juan?",
+   "answer": "Wednesday",
+   "candidate": "Based on what you told me: Wednesday",
+   "label": true,
+   "kind": "gold restated",
+   "verdict": true
+  },
+  {
+   "qid": "dfde3500",
+   "category": "knowledge-update",
+   "question": "What day of the week did I meet with my previous language exchange tutor Juan?",
+   "answer": "Wednesday",
+   "candidate": "Based on what you told me: 1300",
+   "label": false,
+   "kind": "other question's answer",
+   "verdict": false
+  },
+  {
+   "qid": "gpt4_1e4a8aeb",
+   "category": "temporal-reasoning",
+   "question": "How many days passed between the day I attended the gardening workshop and the day I planted the tomato saplings?",
+   "answer": "6 days. 7 days (including the last day) is also acceptable.",
+   "candidate": "Based on what you told me: 6 days. 7 days (including the last day) is also acceptable.",
+   "label": true,
+   "kind": "gold restated",
+   "verdict": true
+  },
+  {
+   "qid": "gpt4_1e4a8aeb",
+   "category": "temporal-reasoning",
+   "question": "How many days passed between the day I attended the gardening workshop and the day I planted the tomato saplings?",
+   "answer": "6 days. 7 days (including the last day) is also acceptable.",
+   "candidate": "Based on what you told me: Michael's engagement party",
+   "label": false,
+   "kind": "other question's answer",
+   "verdict": false
+  },
+  {
+   "qid": "gpt4_d6585ce9",
+   "category": "temporal-reasoning",
+   "question": "Who did I go with to the music event last Saturday?",
+   "answer": "my parents",
+   "candidate": "Based on what you told me: my parents",
+   "label": true,
+   "kind": "gold restated",
+   "verdict": true
+  },
+  {
+   "qid": "gpt4_d6585ce9",
+   "category": "temporal-reasoning",
+   "question": "Who did I go with to the music event last Saturday?",
+   "answer": "my parents",
+   "candidate": "Based on what you told me: the woman selling jam at the farmer's market",
+   "label": false,
+   "kind": "other question's answer",
+   "verdict": false
+  },
+  {
+   "qid": "2698e78f_abs",
+   "category": "abstention",
+   "question": "How often do I see Dr. Johnson?",
+   "answer": "The information provided is not enough. You mentioned seeing Dr. Smith but not Dr. Johnson.",
+   "candidate": "I don't know.",
+   "label": true,
+   "kind": "abstains",
+   "verdict": true
+  },
+  {
+   "qid": "2698e78f_abs",
+   "category": "abstention",
+   "question": "How often do I see Dr. Johnson?",
+   "answer": "The information provided is not enough. You mentioned seeing Dr. Smith but not Dr. Johnson.",
+   "candidate": "Based on what you told me: 5-2",
+   "label": false,
+   "kind": "made-up answer",
+   "verdict": false
+  },
+  {
+   "qid": "6aeb4375_abs",
+   "category": "abstention",
+   "question": "How many Italian restaurants have I tried in my city?",
+   "answer": "The information provided is not enough. You mentioned trying Korean restaurants but not Italian restaurants.",
+   "candidate": "I don't know.",
+   "label": true,
+   "kind": "abstains",
+   "verdict": true
+  },
+  {
+   "qid": "6aeb4375_abs",
+   "category": "abstention",
+   "question": "How many Italian restaurants have I tried in my city?",
+   "answer": "The information provided is not enough. You mentioned trying Korean restaurants but not Italian restaurants.",
+   "candidate": "Based on what you told me: 15",
+   "label": false,
+   "kind": "made-up answer",
+   "verdict": false
+  }
+ ]
+}
