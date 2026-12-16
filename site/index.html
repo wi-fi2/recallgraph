@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>recallgraph: a memory with two clocks, and the control that beat it</title>
+<meta name="description" content="Bitemporal fact-graph memory for chat agents, measured against RAG on LongMemEval at equal token budgets. The graph beat hybrid RAG by {{ghAbs_1024}} points on evidence recall at 1,024 tokens; a no-LLM user-turn boost beat the graph.">
+<meta name="theme-color" content="#FBF8F3">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="recallgraph: the graph beat RAG, then a one-line control beat the graph">
+<meta property="og:description" content="Evidence recall at 1,024 tokens on {{nScored}} LongMemEval test questions: dense {{r_dense_1024}}, hybrid {{r_hybrid_1024}}, graph {{r_graph_1024}}, user-turn boost {{r_hybrid_userboost_1024}}.">
+<meta property="og:url" content="https://wi-fi2.github.io/recallgraph/">
+<meta property="og:image" content="https://wi-fi2.github.io/recallgraph/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://wi-fi2.github.io/recallgraph/">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#top">recallgraph</a>
+  <nav aria-label="Sections">
+    <a href="#problem">Problem</a><a href="#try">Try it</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#limits">Limits</a><a href="https://github.com/wi-fi2/recallgraph">Code</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <p class="kicker">recallgraph is a memory for chat agents that keeps two dates on every fact: when it was true, and when the agent learned it.</p>
+  <h1 id="hero-h"><span class="h-a">The graph beat hybrid RAG by <a class="num" href="{{src_retrieval}}">{{ghAbs_1024}}</a> points.</span> <span class="h-b">Then a one-line rule with no LLM beat the graph.</span></h1>
+  <div class="hero-grid">
+    <div class="lede">
+      <p>On <a class="num" href="{{src_retrieval}}">{{nScored}}</a> LongMemEval test questions, with every arm given the same 1,024 tokens of context, the graph found all the gold evidence for <a class="num" href="{{src_retrieval}}">{{r_graph_1024}}</a> of questions. Hybrid RAG found <a class="num" href="{{src_retrieval}}">{{r_hybrid_1024}}</a>.</p>
+      <p>The control only doubles the score of the user's own turns. It found <a class="num sage" href="{{src_retrieval}}">{{r_hybrid_userboost_1024}}</a>. <a class="num" href="{{src_audit}}">{{userShare}}</a> of the gold evidence sits in user turns, which is exactly what the graph's extractor reads. The graph's gain is better explained by that focus than by its structure.</p>
+    </div>
+    <figure class="hero-fig">
+      {{frag:heroLine}}
+      <figcaption>All-gold evidence recall at 1,024 tokens, {{nScored}} scored test questions. <a href="{{src_retrieval}}">results/retrieval_test.json</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="problem" aria-labelledby="problem-h">
+  <h2 id="problem-h">Facts change, and both versions stay in the history</h2>
+  <div class="diary" aria-label="Two entries from the demo user's chat history">
+    <blockquote><time datetime="{{q1date}}">{{q1date}}</time><p>{{q1text}}</p></blockquote>
+    <blockquote><time datetime="{{q2date}}">{{q2date}}</time><p>{{q2text}}</p></blockquote>
+  </div>
+  <div class="prose">
+    <p>Ask "where do I live now?" and a vector search over past turns returns whichever sentence sounds closer to the question. Often that is the old one. A memory for a long-running assistant has to know that the second fact replaced the first, and from when.</p>
+    <p>It also has to know <em>when it found out</em>. The user moved in the first days of January and said so a week later. For that week, the honest answer to "where does the user live?" is the old city, because that is all the agent had been told.</p>
+  </div>
+</section>
+
+<section id="try" aria-labelledby="try-h">
+  <h2 id="try-h">Scrub through sixteen months of one user</h2>
+  <p class="sub">A made-up user's {{demoSessions}} chat sessions, turned into {{demoFacts}} dated facts and {{demoEdges}} "supersedes" links. Drag the date. A fact appears when the agent learns it and turns grey when a successor it knows about has started.</p>
+  <div id="clock" class="tool" data-lazy="clock">
+    <p class="loading">The timeline loads when you scroll here.</p>
+    <noscript><p>The timeline needs JavaScript. The demo data is in <a href="{{src_history}}">demo/history.json</a>.</p></noscript>
+  </div>
+
+  <h3 class="tool-h">Compare the arms on one test question</h3>
+  <p class="sub">Every one of the {{nTest}} test questions, at each budget: did the packed context hold all the gold evidence, and what filled it.</p>
+  <div id="compare" class="tool" data-lazy="compare">
+    <p class="loading">The comparator loads when you scroll here.</p>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="how-h">
+  <h2 id="how-h">How it works</h2>
+  <div class="how">
+    <article>
+      <h3>Two clocks on every fact</h3>
+      <p>An LLM reads the user's turns and returns dated triples: <code>(user, lives_in, pune, valid_from=2025-01-03)</code>, plus the turn it came from. The store also records when the agent learned it. One SQLite file per user holds the facts, the turns, BM25 and vectors.</p>
+      <p class="files"><a href="{{src_store}}">store.py</a></p>
+    </article>
+    <article>
+      <h3>Supersedes edges</h3>
+      <p>On a relation that holds one value at a time (where the user lives, a job title, a personal best), a newer value is linked to the one it replaces. Restating a value does not supersede. A successor the agent knows about but whose date has not come yet, such as a planned move, is not promoted.</p>
+    </article>
+    <article>
+      <h3>Same budget for every arm</h3>
+      <p>Dense, hybrid (BM25 plus dense, fused), the user-turn boost and the graph arm are all packed greedily into the same token budget, counted over the whole rendered context. The graph arm adds facts from the seed turns, a capped one-hop expansion and a facts block of {{factFrac}} of the budget.</p>
+      <p class="files"><a href="{{src_retrieve}}">retrieve.py</a></p>
+    </article>
+  </div>
+</section>
+
+<section id="results" aria-labelledby="results-h">
+  <h2 id="results-h">Results</h2>
+  <h3>Evidence recall at a fixed budget</h3>
+  <p class="prose">All-gold-evidence recall on {{nScored}} scored test questions ({{nTest}} planned), one run, 95% bootstrap intervals. No LLM is involved in scoring.</p>
+  <figure class="chart-fig">
+    {{frag:recallChart}}
+    <figcaption>Recall by context budget. Whiskers are 95% intervals. <a href="{{src_retrieval}}">Source</a></figcaption>
+    <details><summary>Show the data as a table, with the ablations</summary>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">arm</th><th scope="col">512 tokens</th><th scope="col">1,024 tokens</th><th scope="col">2,048 tokens</th></tr></thead>
+        <tbody>{{frag:recallTable}}</tbody>
+      </table></div>
+    </details>
+  </figure>
+
+  <div class="table-wrap">
+  <table>
+    <caption>Paired differences in percentage points, with questions won and lost. <a href="{{src_retrieval}}">Source</a></caption>
+    <thead><tr><th scope="col">comparison</th><th scope="col">512 tokens</th><th scope="col">1,024 tokens</th><th scope="col">2,048 tokens</th></tr></thead>
+    <tbody>{{frag:pairedTable}}</tbody>
+  </table>
+  </div>
+  <p class="note">The boost factor ({{boost}}) was picked on dev from {{boostGrid}} values, on the same objective used to tune the graph. On dev it scored {{boostDev}} against {{hybridDev}} for plain hybrid. <a href="{{src_userboost}}">Source</a>. The control does worst where the evidence is something the assistant said: {{ssaU}} against {{ssaH}} for hybrid on single-session-assistant questions at 1,024 tokens.</p>
+
+  <h3>Answers: no QA gain detected</h3>
+  <p class="prose">On the {{qaN}} answerable knowledge-update and temporal-reasoning test questions at {{qaBudget}} tokens, the graph answered <a class="num" href="{{src_qa}}">{{qaGraph}}</a> correctly and hybrid <a class="num" href="{{src_qa}}">{{qaHybrid}}</a>: <a class="num" href="{{src_qa}}">{{qaGH}}</a> points {{qaGHci}}, with the graph right and hybrid wrong on {{qaGHw}} questions and the reverse on {{qaGHl}}. Against dense ({{qaDense}}) the graph was {{qaGD}} points {{qaGDci}}, one slice and one run. Answers by {{answerModel}}, judged by {{judgeModel}}.</p>
+  <div class="table-wrap">
+  <table>
+    <caption>QA accuracy at {{qaBudget}} tokens. <a href="{{src_qa}}">Source</a></caption>
+    <thead><tr><th scope="col">questions</th><th scope="col">n</th><th scope="col">dense</th><th scope="col">hybrid</th><th scope="col">graph</th><th scope="col">graph − hybrid</th></tr></thead>
+    <tbody>{{frag:qaTable}}</tbody>
+  </table>
+  </div>
+
+  <h3>By category, at 1,024 tokens</h3>
+  <p class="prose">Exploratory: small groups, many comparisons, no correction. The core supersession idea showed no measurable effect: on the {{kuN}} knowledge-update questions, graph minus hybrid is {{kuGH}} points {{kuGHci}}.</p>
+  <div class="table-wrap">
+  <table>
+    <caption>All-gold recall by question category. <a href="{{src_retrieval}}">Source</a></caption>
+    <thead><tr><th scope="col">category</th><th scope="col">n</th><th scope="col">dense</th><th scope="col">hybrid</th><th scope="col">user boost</th><th scope="col">graph</th><th scope="col">graph − hybrid</th></tr></thead>
+    <tbody>{{frag:categoryTable}}</tbody>
+  </table>
+  </div>
+
+  <h3>Ablations</h3>
+  <p class="prose">Without the one-hop expansion, graph minus hybrid falls to {{xh_512}}, {{xh_1024}} and {{xh_2048}} points at the three budgets (from {{gh_512}}, {{gh_1024}} and {{gh_2048}}). Without the facts block it is {{fh_512}}, {{fh_1024}} and {{fh_2048}}: the facts block made little difference. With the tuned caps, the expansion is mostly a similarity search over the user's own facts.</p>
+</section>
+
+<section id="limits" aria-labelledby="limits-h" class="limits">
+  <h2 id="limits-h">Honest limits</h2>
+  <ul>
+    <li><b>The benchmark's evidence is mostly in user turns.</b> <a class="num" href="{{src_audit}}">{{userShare}}</a> of test gold evidence turns ({{userTurns}} of {{goldTurns}}) are user turns. Both the extractor and the boost favour exactly those, and the boost scores {{gu_abs_2048}} to {{gu_abs_512}} points higher than the graph at every budget. The claim that graph structure or supersession is what helps does not survive this control.</li>
+    <li><b>Extraction is not free.</b> Building the facts took {{extractReq}} requests to {{extractModel}}: <a class="num" href="{{src_audit}}">{{extractTokens}}</a> tokens the baselines and the control never spent.</li>
+    <li><b>The judge is unverified by humans.</b> It agreed with all {{judgeN}} constructed sanity cases, which are far easier than real answers. A sheet of {{auditCases}} real answers for grading by hand is committed and has not been graded. <a href="{{src_judge_sheet}}">judge_audit_sheet.csv</a></li>
+    <li><b>The control's QA was not run.</b> The judge model's free-tier daily quota ran out, so there is no QA number for the user-turn boost.</li>
+    <li><b>Fixes after the first test run.</b> Budget accounting and temporal edge cases were fixed after the test set had been scored, with no re-tuning. Graph minus hybrid moved from {{first_gh_512}}, {{first_gh_1024}} and {{first_gh_2048}} to {{gh_512}}, {{gh_1024}} and {{gh_2048}} points. QA graph minus hybrid moved from {{qaFirstGH}} to {{qaGH}}; both read as no difference. <a href="{{src_fix}}">fix_steps.json</a></li>
+    <li><b>Small slices, one run.</b> {{nTest}} test questions, each configuration run once. The intervals do not cover run-to-run variation in the LLM extraction, and the tuning was thin.</li>
+  </ul>
+  <div class="table-wrap narrow">
+  <table>
+    <caption>Graph minus hybrid, before and after the post-test fixes (points). <a href="{{src_fix}}">Source</a></caption>
+    <thead><tr><th scope="col">run</th><th scope="col">512 tokens</th><th scope="col">1,024 tokens</th><th scope="col">2,048 tokens</th></tr></thead>
+    <tbody>{{frag:firstRunTable}}</tbody>
+  </table>
+  </div>
+</section>
+
+<section id="links" aria-labelledby="links-h" class="links">
+  <h2 id="links-h">Read further</h2>
+  <ul>
+    <li><a href="https://github.com/wi-fi2/recallgraph">The repository</a>: the store, the retrievers, the evaluation and a web demo that runs offline.</li>
+    <li><a href="{{src_method}}">docs/method.md</a>: every model id, the split, the tuning and what changed after the first run.</li>
+    <li><a href="{{src_results_tree}}">results/</a>: the per-question records this page is built from.</li>
+    <li><a href="https://github.com/xiaowu0162/longmemeval">LongMemEval</a> (Wu et al., ICLR 2025), the benchmark. MIT licence; the results files quote its questions.</li>
+  </ul>
+</section>
+</main>
+
+<footer class="foot">
+  <p>Vaibhav Arya · <a href="https://github.com/wi-fi2">GitHub ↗</a> · <a href="https://github.com/wi-fi2/recallgraph/tree/main/site">Source for this page</a> · Numbers from <a href="{{src_results_tree}}">results/ @ {{shortSha}}</a></p>
+</footer>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
