@@ -93,20 +93,25 @@ def eval_retrieval(
     params: GraphParams | None = None,
     arms=ARMS,
     extra_graph: dict[str, GraphParams] | None = None,
+    user_boost: float | None = None,
     log=print,
 ) -> list[dict]:
-    """Per-question recall rows. `extra_graph` adds named graph-arm variants (ablations)."""
+    """Per-question recall rows. `extra_graph` adds named graph-arm variants (ablations); `user_boost`
+    adds the hybrid+userboost control."""
     gold = load_gold(gold_path)
     rows = []
-    variants = {a: params for a in arms}
-    variants.update(extra_graph or {})
+    variants: dict[str, tuple[str, GraphParams | None]] = {}
+    for a in arms:
+        variants[a] = (a, params)
+        if a == "hybrid" and user_boost is not None:
+            variants["hybrid+userboost"] = ("hybrid+userboost", params)
+    variants.update({name: ("graph", p) for name, p in (extra_graph or {}).items()})
     for k, q in enumerate(iter_questions(questions_path, set(qids)), start=1):
         g = gold[q.qid]["turns"]
         store = build_memory(q.sessions, embedder, extractor)
         row = {"qid": q.qid, "category": q.category, "qtype": q.qtype, "n_gold": len(g), "store": store.stats(), "arms": {}}
-        for name, p in variants.items():
-            arm = name if name in ARMS else "graph"
-            r = Retriever(store, embedder.embed, p or GraphParams())
+        for name, (arm, p) in variants.items():
+            r = Retriever(store, embedder.embed, p or GraphParams(), user_boost=user_boost or 1.0)
             row["arms"][name] = {}
             for b in budgets:
                 out = r.retrieve(arm, q.question, b, q.question_date)
@@ -123,9 +128,10 @@ def eval_retrieval(
     return rows
 
 
-def summarize_retrieval(rows: list[dict], budgets=BUDGETS, baseline_arms=("dense", "hybrid"), target="graph") -> dict:
+def summarize_retrieval(rows: list[dict], budgets=BUDGETS, baseline_arms=("dense", "hybrid", "hybrid+userboost"), target="graph") -> dict:
     scored = [r for r in rows if r["n_gold"] > 0]
     arms = list(scored[0]["arms"]) if scored else []
+    baseline_arms = [a for a in baseline_arms if a in arms]
     out = {"n_questions": len(rows), "n_scored": len(scored), "by_budget": {}}
     for b in map(str, budgets):
         sb = {"recall_all": {}, "paired": {}, "by_category": {}}
@@ -239,6 +245,30 @@ TUNING_GRID = {
     "max_degree": [20, 1000],
     "fact_weight": [0.25, 0.5, 1.0],
 }
+
+
+USER_BOOST_GRID = [1.0, 1.25, 1.5, 2.0, 3.0, 5.0, 10.0, 100.0]
+
+
+def tune_user_boost(questions_path, gold_path, qids: list[str], embedder: Embedder, budgets=BUDGETS, grid=None, log=print) -> dict:
+    """Pick the hybrid+userboost factor on dev questions (same objective as `tune`; ties go to the
+    smaller boost). Needs no extraction: the control uses no facts."""
+    grid = grid or USER_BOOST_GRID
+    gold = load_gold(gold_path)
+    qs = [q for q in iter_questions(questions_path, set(qids)) if gold[q.qid]["turns"]]
+    stores = [(q, build_memory(q.sessions, embedder), gold[q.qid]["turns"]) for q in qs]
+    results = []
+    for boost in grid:
+        scores = []
+        for q, store, g in stores:
+            r = Retriever(store, embedder.embed, user_boost=boost)
+            hits = [all_gold_recall(r.retrieve("hybrid+userboost", q.question, b, q.question_date).turn_ids, g) for b in budgets]
+            scores.append(sum(hits) / len(budgets))
+        results.append({"user_boost": boost, "objective": sum(scores) / len(scores)})
+        if log:
+            log(f"user_boost {boost} -> {results[-1]['objective']:.4f}")
+    best = max(results, key=lambda r: r["objective"])  # max keeps the first (smallest) of ties
+    return {"n_questions": len(stores), "budgets": list(budgets), "user_boost": best["user_boost"], "best": best, "all": results}
 
 
 def tune(questions_path, gold_path, qids: list[str], embedder: Embedder, extractor: Extractor, budgets=BUDGETS, grid=None, log=print) -> dict:

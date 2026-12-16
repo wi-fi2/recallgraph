@@ -101,3 +101,13 @@ def test_fact_pulls_in_every_chunk_of_its_source_turn(embedder):
     assert len(parts) > 1
     r = Retriever(st, embedder.embed)
     assert r.source_chunks(st.fact_ids()) == parts
+
+
+def test_userboost_lifts_user_turns_and_boost_one_is_hybrid(memory, embedder):
+    q, today = "Mango crate harness", "2025-06-01T00:00"
+    hyb = Retriever(memory, embedder.embed).hybrid(q)
+    assert Retriever(memory, embedder.embed, user_boost=1.0).hybrid_userboost(q) == hyb
+    boosted = Retriever(memory, embedder.embed, user_boost=100.0).hybrid_userboost(q)
+    roles = [memory.chunk(i).role for i in boosted]
+    assert roles == sorted(roles, key=lambda r: r != "user")  # every user chunk ranks above every assistant chunk
+    assert Retriever(memory, embedder.embed, user_boost=100.0).retrieve("hybrid+userboost", q, 200, today).turn_ids

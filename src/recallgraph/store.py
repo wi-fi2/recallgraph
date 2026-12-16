@@ -131,6 +131,12 @@ class Store:
     def chunks_of_turn(self, turn_id: str) -> list[int]:
         return [r[0] for r in self.db.execute("select rowid from chunks where turn_id = ? order by part", (turn_id,))]
 
+    def user_chunks(self, rowids: list[int]) -> set[int]:
+        if not rowids:
+            return set()
+        q = ",".join("?" * len(rowids))
+        return {r[0] for r in self.db.execute(f"select rowid from chunks where role = 'user' and rowid in ({q})", rowids)}
+
     def all_chunks(self) -> list[Chunk]:
         return [Chunk(*r) for r in self.db.execute("select chunk_id, turn_id, session, role, date, text, part, parts from chunks order by rowid")]
 
@@ -246,9 +252,7 @@ class Store:
     def facts_of_turn(self, turn_id: str) -> list[int]:
         return [r[0] for r in self.db.execute("select id from facts where source_turn = ? order by id", (turn_id,))]
 
-    def neighbours(
-        self, fid: int, cap: int, qvec: np.ndarray | None = None, max_degree: int | None = None, known_at: str | None = None
-    ) -> list[int]:
+    def neighbours(self, fid: int, cap: int, qvec: np.ndarray | None = None, max_degree: int | None = None, known_at: str | None = None) -> list[int]:
         """Facts sharing an entity with fact `fid` (1 hop), at most `cap` per entity.
 
         Only facts recorded by `known_at` count, for the cap and for the degree alike. Entities with

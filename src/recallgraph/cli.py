@@ -131,8 +131,13 @@ def cmd_eval(args):
                 "graph:no-facts-block": GraphParams(**{**p.as_dict(), "fact_frac": 0.0}),
                 "graph:no-expansion": GraphParams(**{**p.as_dict(), "expand_cap": 0}),
             }
-        rows = eval_retrieval(QUESTIONS, GOLD, qids, embedder, extractor, BUDGETS, p, extra_graph=extra)
-        out = {"meta": {**meta, "params": p.as_dict(), "budgets": list(BUDGETS)}, "summary": summarize_retrieval(rows), "rows": rows}
+        boost = json.loads(Path(args.user_boost).read_text())["user_boost"] if args.user_boost else None
+        rows = eval_retrieval(QUESTIONS, GOLD, qids, embedder, extractor, BUDGETS, p, extra_graph=extra, user_boost=boost)
+        out = {
+            "meta": {**meta, "params": p.as_dict(), "user_boost": boost, "budgets": list(BUDGETS)},
+            "summary": summarize_retrieval(rows),
+            "rows": rows,
+        }
         write_json(args.out, out)
         _print_retrieval(out["summary"])
     elif args.what == "qa":
@@ -199,6 +204,17 @@ def cmd_tune(args):
     out["meta"] = {"commit": git_commit(), "slices": args.slices, "extract_model": f"gemini:{args.extract_model}", "missing_extraction": missing}
     write_json(args.out, {"meta": out.pop("meta"), "params": out["best"]["params"], **out})
     print(json.dumps({"best": out["best"], "hybrid_objective": out["hybrid_objective"]}, indent=1))
+
+
+def cmd_tune_boost(args):
+    from .embed import make_embedder
+    from .evaluate import git_commit, tune_user_boost, write_json
+
+    if any(not s.startswith("dev") for s in args.slices):
+        sys.exit("tuning runs on dev slices only")
+    out = tune_user_boost(QUESTIONS, GOLD, _slices(args.slices), make_embedder(args.embedder))
+    write_json(args.out, {"meta": {"commit": git_commit(), "slices": args.slices}, **out})
+    print(json.dumps({"user_boost": out["user_boost"], "all": out["all"]}, indent=1))
 
 
 def cmd_crosscheck(args):
@@ -303,6 +319,7 @@ def main(argv=None):
     p.add_argument("--out", required=True)
     p.add_argument("--params", help="JSON file with graph-arm params (from tuning on dev)")
     p.add_argument("--ablations", action="store_true")
+    p.add_argument("--user-boost", help="JSON file with the hybrid+userboost factor (from tune-boost on dev); adds that control arm")
     p.add_argument("--types", help="comma-separated question types (qa)")
     p.add_argument("--budget", type=int, default=2048)
     p.add_argument("--answer-model", default=ANSWER_MODEL)
@@ -315,6 +332,12 @@ def main(argv=None):
     p.add_argument("--out", required=True)
     common(p)
     p.set_defaults(fn=cmd_tune)
+
+    p = sub.add_parser("tune-boost", help="pick the hybrid+userboost factor on dev slices")
+    p.add_argument("slices", nargs="+")
+    p.add_argument("--out", required=True)
+    common(p)
+    p.set_defaults(fn=cmd_tune_boost)
 
     p = sub.add_parser("crosscheck", help="compare the dense arm with a stock LlamaIndex retriever (needs the llamaindex extra)")
     p.add_argument("slices", nargs="+")

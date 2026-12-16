@@ -2,6 +2,8 @@
 
 - dense: cosine similarity of chunk embeddings to the question.
 - hybrid: reciprocal-rank fusion (RRF) of FTS5 BM25 and dense.
+- hybrid+userboost: hybrid with the fused score of user-turn chunks multiplied by `user_boost`. A
+  control with no LLM: the extractor reads only user turns, and most gold evidence is in user turns.
 - graph: hybrid seeds, plus facts found by BM25 + dense over fact text and facts extracted from the
   seed turns; a capped 1-hop expansion over shared entities; and the latest-valid-fact rule (a
   superseded fact pulls in its newest successor ahead of it). The facts' source turns are fused
@@ -23,7 +25,8 @@ import numpy as np
 from .ingest import count_tokens
 from .store import Store, norm_time
 
-ARMS = ("dense", "hybrid", "graph")
+ARMS = ("dense", "hybrid", "graph")  # the demo's arms
+CONTROL_ARMS = ("hybrid+userboost",)  # evaluation-only controls
 RRF_K = 60
 CANDIDATES = 200
 FACTS_HEADER = "Facts:"
@@ -56,12 +59,17 @@ class Retrieved:
     current: dict[int, bool] = field(default_factory=dict)  # fact id -> valid at query time
 
 
-def rrf(lists: list[list[int]], weights: list[float] | None = None, k: int = RRF_K) -> list[int]:
+def rrf_scores(lists: list[list[int]], weights: list[float] | None = None, k: int = RRF_K) -> dict[int, float]:
     weights = weights or [1.0] * len(lists)
     score: dict[int, float] = {}
     for lst, w in zip(lists, weights):
         for rank, item in enumerate(lst):
             score[item] = score.get(item, 0.0) + w / (k + rank + 1)
+    return score
+
+
+def rrf(lists: list[list[int]], weights: list[float] | None = None, k: int = RRF_K) -> list[int]:
+    score = rrf_scores(lists, weights, k)
     return sorted(score, key=lambda i: (-score[i], i))
 
 
@@ -102,10 +110,11 @@ def _date_order(store: Store, rowids: list[int]) -> list:
 
 
 class Retriever:
-    def __init__(self, store: Store, embed, params: GraphParams | None = None):
+    def __init__(self, store: Store, embed, params: GraphParams | None = None, user_boost: float = 1.0):
         self.store = store
         self.embed = embed  # list[str] -> np.ndarray
         self.params = params or GraphParams()
+        self.user_boost = user_boost  # for the hybrid+userboost control
 
     def _qvec(self, query: str) -> np.ndarray:
         return self.embed([query])[0]
@@ -117,6 +126,13 @@ class Retriever:
     def hybrid(self, query: str, qvec=None, as_of: str | None = None) -> list[int]:
         bm = [i for i, _ in self.store.bm25_chunks(query, CANDIDATES, as_of)]
         return rrf([bm, self.dense(query, qvec, as_of)])
+
+    def hybrid_userboost(self, query: str, qvec=None, as_of: str | None = None) -> list[int]:
+        bm = [i for i, _ in self.store.bm25_chunks(query, CANDIDATES, as_of)]
+        score = rrf_scores([bm, self.dense(query, qvec, as_of)])
+        users = self.store.user_chunks(list(score))
+        boosted = {i: s * (self.user_boost if i in users else 1.0) for i, s in score.items()}
+        return sorted(boosted, key=lambda i: (-boosted[i], i))
 
     def graph_rank(self, query: str, as_of: str | None, qvec=None) -> tuple[list[int], list[int]]:
         """(chunk ranking, fact ranking) for the graph arm.
@@ -165,7 +181,7 @@ class Retriever:
         return f"- {f.text} | valid {f.valid_from[:10]} to {end[:10] if end else 'now'} | learned {f.recorded_at[:10]} | {f.source_turn}{status}"
 
     def retrieve(self, arm: str, query: str, budget: int, as_of: str | None = None) -> Retrieved:
-        if arm not in ARMS:
+        if arm not in ARMS + CONTROL_ARMS:
             raise ValueError(f"unknown arm {arm!r}")
         qvec = self._qvec(query)
         as_of = day_end(as_of)
@@ -176,6 +192,8 @@ class Retriever:
             ranking = self.dense(query, qvec, as_of)
         elif arm == "hybrid":
             ranking = self.hybrid(query, qvec, as_of)
+        elif arm == "hybrid+userboost":
+            ranking = self.hybrid_userboost(query, qvec, as_of)
         else:
             ranking, facts = self.graph_rank(query, as_of, qvec)
         out = Retrieved(arm, budget)
