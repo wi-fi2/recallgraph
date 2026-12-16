@@ -6,10 +6,12 @@
   seed turns; a capped 1-hop expansion over shared entities; and the latest-valid-fact rule (a
   superseded fact pulls in its newest successor ahead of it). The facts' source turns are fused
   with the hybrid ranking, and a short facts block (dates, validity, supersession) takes a fixed
-  share of the budget. The facts block counts against the budget like any chunk.
+  share of the budget.
 
-All arms render the same way: the packed chunks in date order. Packing is greedy in rank order;
-a chunk that does not fit is skipped and smaller ones after it may still fit.
+All arms render the same way: the packed chunks in date order under one heading, after the facts
+block if there is one. The budget counts the whole rendered context (headings, separators and the
+facts block included), so `count_tokens(context) <= budget` always holds. Packing is greedy in rank
+order; a chunk that does not fit is skipped and smaller ones after it may still fit.
 """
 
 from __future__ import annotations
@@ -24,6 +26,8 @@ from .store import Store, norm_time
 ARMS = ("dense", "hybrid", "graph")
 RRF_K = 60
 CANDIDATES = 200
+FACTS_HEADER = "Facts:"
+CHUNKS_HEADER = "Conversation excerpts (oldest first):"
 
 
 @dataclass
@@ -46,7 +50,7 @@ class Retrieved:
     budget: int
     chunk_ids: list[int] = field(default_factory=list)  # packed chunk rowids, rank order
     fact_ids: list[int] = field(default_factory=list)  # packed facts (graph arm)
-    tokens: int = 0
+    tokens: int = 0  # tokens of the whole rendered context
     context: str = ""
     turn_ids: list[str] = field(default_factory=list)  # turns with at least one packed chunk
     current: dict[int, bool] = field(default_factory=dict)  # fact id -> valid at query time
@@ -69,10 +73,13 @@ def day_end(t: str | None) -> str | None:
 
 
 def pack_chunks(store: Store, ranking: list[int], budget: int, used: int = 0) -> tuple[list[int], int]:
-    """Greedy packing in rank order: skip a chunk that does not fit, keep trying smaller ones."""
+    """Greedy packing in rank order: skip a chunk that does not fit, keep trying smaller ones.
+
+    Each chunk costs its rendered tokens plus one for the newline that joins it to the context.
+    """
     packed = []
     for rowid in ranking:
-        n = store.chunk_tokens(rowid)
+        n = store.chunk_tokens(rowid) + 1
         if used + n > budget:
             continue
         used += n
@@ -80,6 +87,18 @@ def pack_chunks(store: Store, ranking: list[int], budget: int, used: int = 0) ->
         if budget - used < 8:
             break
     return packed, used
+
+
+def render_context(fact_lines: list[str], chunks: list) -> str:
+    parts = []
+    if fact_lines:
+        parts.append(FACTS_HEADER + "\n" + "\n".join(fact_lines))
+    parts.append(CHUNKS_HEADER + "\n" + "\n".join(c.render() for c in chunks))
+    return "\n\n".join(parts)
+
+
+def _date_order(store: Store, rowids: list[int]) -> list:
+    return sorted((store.chunk(r) for r in rowids), key=lambda c: (c.date, c.session, int(c.turn_id.split(".")[1]), c.part))
 
 
 class Retriever:
@@ -153,27 +172,35 @@ class Retriever:
         if as_of:  # turns from after the question's day are not memory yet
             ranking = [r for r in ranking if self.store.chunk(r).date <= as_of]
         out = Retrieved(arm, budget)
-        used = 0
-        fact_lines = []
+        used = count_tokens(CHUNKS_HEADER + "\n")
+        fact_lines: list[str] = []
         if facts and self.params.fact_frac > 0:
             fact_budget = int(budget * self.params.fact_frac)
+            fact_used = count_tokens(FACTS_HEADER + "\n") + 1  # the heading and the blank line after the block
             for f in facts:
                 line = self.fact_line(f, as_of)
-                n = count_tokens(line)
-                if used + n > fact_budget:
+                n = count_tokens(line) + 1
+                if fact_used + n > fact_budget:
                     continue
-                used += n
+                fact_used += n
                 fact_lines.append(line)
                 out.fact_ids.append(f)
                 end = self.store.valid_to(f, as_of)
                 out.current[f] = end is None or (as_of is not None and end > as_of)
+            if fact_lines:
+                used += fact_used
         out.chunk_ids, used = pack_chunks(self.store, ranking, budget, used)
-        chunks = sorted((self.store.chunk(r) for r in out.chunk_ids), key=lambda c: (c.date, c.session, int(c.turn_id.split(".")[1]), c.part))
+        context = render_context(fact_lines, _date_order(self.store, out.chunk_ids))
+        # The per-item counts are additive up to BPE merges at the joins; the exact count decides.
+        while count_tokens(context) > budget and (out.chunk_ids or fact_lines):
+            if out.chunk_ids:
+                out.chunk_ids.pop()  # the lowest-ranked packed chunk
+            else:
+                fact_lines.pop()
+                out.current.pop(out.fact_ids.pop(), None)
+            context = render_context(fact_lines, _date_order(self.store, out.chunk_ids))
+        chunks = _date_order(self.store, out.chunk_ids)
         out.turn_ids = list(dict.fromkeys(c.turn_id for c in chunks))
-        out.tokens = used
-        parts = []
-        if fact_lines:
-            parts.append("Facts:\n" + "\n".join(fact_lines))
-        parts.append("Conversation excerpts (oldest first):\n" + "\n".join(c.render() for c in chunks))
-        out.context = "\n\n".join(parts)
+        out.context = context
+        out.tokens = count_tokens(context)
         return out

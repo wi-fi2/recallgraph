@@ -23,9 +23,10 @@ def test_rrf_orders_by_fused_rank():
 @pytest.mark.parametrize("budget", [30, 60, 200, 5000])
 def test_every_arm_stays_within_budget(memory, embedder, arm, budget):
     r = Retriever(memory, embedder.embed).retrieve(arm, "Where do I live and what is my 10K best?", budget, "2025-06-01T00:00")
-    assert r.tokens <= budget
-    rendered = [line for line in r.context.splitlines() if line.startswith(("[", "- "))]
-    assert sum(count_tokens(line) for line in rendered) == r.tokens  # the count is of what the model sees
+    # the budget covers everything the model sees: headings, separators, facts block and excerpts
+    assert r.tokens == count_tokens(r.context) <= budget
+    if budget >= 200:
+        assert r.turn_ids  # the headings leave room for turns
 
 
 def test_packing_skips_what_does_not_fit_and_renders_in_date_order(embedder):
@@ -65,8 +66,8 @@ def test_graph_arm_respects_what_was_known_at_query_time(memory, embedder):
 def test_facts_block_takes_at_most_its_share(memory, embedder):
     p = GraphParams(fact_frac=0.15)
     r = Retriever(memory, embedder.embed, p).retrieve("graph", "Where do I live?", 300, "2025-06-01T00:00")
-    fact_tokens = sum(count_tokens(line) for line in r.context.splitlines() if line.startswith("- "))
-    assert fact_tokens <= int(300 * 0.15)
+    block = r.context.split("\n\n")[0]
+    assert block.startswith("Facts:") and count_tokens(block) <= int(300 * 0.15)
     r0 = Retriever(memory, embedder.embed, GraphParams(fact_frac=0.0)).retrieve("graph", "Where do I live?", 300, "2025-06-01T00:00")
     assert r0.fact_ids == [] and "Facts:" not in r0.context
 
