@@ -6,7 +6,7 @@
 set -euo pipefail
 ENV=()
 [[ -n "${ENV_FILE:-}" ]] && ENV=(--env-file "$ENV_FILE")
-EMBEDDER="${EMBEDDER:-onnx}"   # or "ollama" (same model, faster on Apple GPUs)
+EMBEDDER="${EMBEDDER:-onnx}"   # the reported results use onnx; "ollama" has its own cache and is unchecked
 SLICES=(dev:30 test:150)
 
 mkdir -p data/raw results

@@ -2,9 +2,11 @@
 
 The model is all-MiniLM-L6-v2 (384 dims, mean pooling, L2-normalised). Two backends compute it:
 
-- "onnx": onnxruntime on CPU, weights downloaded once to the model cache. Used by the demo and CI.
-- "ollama": the same model served by a local Ollama (`all-minilm`), faster on Apple GPUs. Used for
-  bulk indexing. An eval uses one backend for documents and queries alike; the backend is recorded.
+- "onnx": onnxruntime on CPU, weights downloaded once to the model cache. Every reported result
+  used this backend.
+- "ollama": the same model served by a local Ollama (`all-minilm`), faster on Apple GPUs. Its
+  vectors have not been checked against the onnx ones, so it caches under its own keys and the two
+  never mix. An eval uses one backend for documents and queries alike.
 
 "hash" is a deterministic bag-of-words embedder with no model, for tests.
 """
@@ -145,7 +147,7 @@ class OnnxEmbedder(Embedder):
 
 
 class OllamaEmbedder(Embedder):
-    name = "all-MiniLM-L6-v2"  # same model and cache keys as OnnxEmbedder: see docs/method.md for the agreement check
+    name = "ollama:all-minilm"  # own cache keys: not checked to match the onnx vectors
 
     def __init__(self, cache_path=None, base_url: str | None = None, model: str = "all-minilm"):
         super().__init__(cache_path)

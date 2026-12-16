@@ -162,8 +162,8 @@ class LLM:
                 raise LLMError(f"{key_env} is not set (needed for {self.label}); use replay mode to run without keys")
             headers["Authorization"] = f"Bearer {api_key}"
         if self._client is None:
-            # RECALLGRAPH_IPV4=1 binds to IPv4: on networks where IPv6 connects stall, every new connection
-            # otherwise waits minutes before falling back.
+            # RECALLGRAPH_IPV4=1 binds to IPv4, for networks where IPv6 connects stall: every new connection
+            # otherwise waits for the IPv6 attempt to time out before falling back.
             transport = httpx.HTTPTransport(local_address="0.0.0.0") if os.environ.get("RECALLGRAPH_IPV4") == "1" else None
             self._client = httpx.Client(timeout=httpx.Timeout(240, connect=20), transport=transport)
         last_err = ""
