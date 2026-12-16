@@ -83,3 +83,46 @@ def calibration_line(path: str | Path) -> str:
         f"agreed on {round(s['agreement'] * s['n'])} of {s['n']}. These cases are far easier than real answers; "
         "`results/judge_audit_sheet.csv` holds real answers for grading by hand."
     )
+
+
+def facts_block_line(path: str | Path, arm: str = "graph") -> str:
+    r = json.loads(Path(path).read_text())
+    rows, budgets = r["rows"], [str(b) for b in r["meta"]["budgets"]]
+    nonempty = {b: sum(x["arms"][arm][b]["facts"] > 0 for x in rows) for b in budgets}
+    mean = {b: sum(x["arms"][arm][b]["facts"] for x in rows) / len(rows) for b in budgets}
+    return (
+        f"Facts block ({arm}, all {len(rows)} questions): non-empty for "
+        + ", ".join(f"{nonempty[b]} at {b}" for b in budgets)
+        + " tokens; mean fact lines "
+        + ", ".join(f"{mean[b]:.1f}" for b in budgets)
+        + "."
+    )
+
+
+def expansion_line(path: str | Path, base: str = "hybrid") -> str:
+    """How much of graph's paired gain over `base` is lost without the one-hop expansion."""
+    s = json.loads(Path(path).read_text())["summary"]["by_budget"]
+    parts = []
+    for b, sb in s.items():
+        full, noexp = sb["paired"][f"graph - {base}"], sb["paired"][f"graph:no-expansion - {base}"]
+        net, net0 = full["wins"] - full["losses"], noexp["wins"] - noexp["losses"]
+        share = f"{100 * (net - net0) / net:.0f}%" if net else "n/a"
+        parts.append(
+            f"{b} tokens: {100 * full['diff']:+.1f} -> {100 * noexp['diff']:+.1f} pp, net wins {net} -> {net0} ({net - net0} of {net} lost, {share})"
+        )
+    return f"Removing the expansion (graph minus {base}): " + "; ".join(parts) + "."
+
+
+def qa_join_line(retrieval_path: str | Path, qa_path: str | Path) -> str:
+    """Join QA verdicts with all-gold recall at the QA budget (the QA contexts are the same retrievals)."""
+    qa = json.loads(Path(qa_path).read_text())
+    rt = {x["qid"]: x for x in json.loads(Path(retrieval_path).read_text())["rows"]}
+    b = str(qa["meta"]["budget"])
+    rows = [x for x in qa["rows"] if x["category"] in ("knowledge-update", "temporal-reasoning") and x["qid"] in rt]
+    parts = []
+    for a in qa["rows"][0]["arms"]:
+        have = [x for x in rows if rt[x["qid"]]["arms"][a][b]["all"] == 1.0]
+        wrong = sum(not x["arms"][a]["correct"] for x in have)
+        lucky = sum(bool(x["arms"][a]["correct"]) for x in rows if x not in have)
+        parts.append(f"{a}: all gold in context for {len(have)} of {len(rows)}, of which {wrong} judged wrong; {lucky} judged right without it")
+    return f"QA joined with recall at {b} tokens: " + "; ".join(parts) + "."

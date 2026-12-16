@@ -336,8 +336,11 @@ def cmd_report(args):
     if (res / "retrieval_test.json").exists():
         rt = res / "retrieval_test.json"
         parts += ["### Retrieval (test)", report.retrieval_tables(rt), "", report.category_table(rt, args.budget)]
+        parts += ["", report.facts_block_line(rt), "", report.expansion_line(rt)]
     if (res / "qa_test.json").exists():
         parts += ["", "### QA (test)", report.qa_table(res / "qa_test.json")]
+        if (res / "retrieval_test.json").exists():
+            parts += ["", report.qa_join_line(res / "retrieval_test.json", res / "qa_test.json")]
     if (res / "judge_calibration.json").exists():
         parts += ["", report.calibration_line(res / "judge_calibration.json")]
     print("\n".join(parts))
