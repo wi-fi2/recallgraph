@@ -14,7 +14,7 @@ ENV PYTHONUNBUFFERED=1 \
     TIKTOKEN_CACHE_DIR=/app/.cache/tiktoken \
     RECALLGRAPH_CACHE=/tmp/recallgraph-cache \
     RECALLGRAPH_MODELS=/app/data/models/minilm
-COPY pyproject.toml README.md LICENSE ./
+COPY pyproject.toml README.md LICENSE NOTICE ./
 COPY src ./src
 RUN pip install --no-cache-dir -e .
 # Warm the tokenizer and the embedding model (used in live mode for new questions) at build time.
