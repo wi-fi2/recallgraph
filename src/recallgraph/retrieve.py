@@ -110,19 +110,24 @@ class Retriever:
     def _qvec(self, query: str) -> np.ndarray:
         return self.embed([query])[0]
 
-    def dense(self, query: str, qvec=None) -> list[int]:
-        return [i for i, _ in self.store.dense_chunks(self._qvec(query) if qvec is None else qvec, CANDIDATES)]
+    def dense(self, query: str, qvec=None, as_of: str | None = None) -> list[int]:
+        qvec = self._qvec(query) if qvec is None else qvec
+        return [i for i, _ in self.store.dense_chunks(qvec, CANDIDATES, as_of)]
 
-    def hybrid(self, query: str, qvec=None) -> list[int]:
-        bm = [i for i, _ in self.store.bm25_chunks(query, CANDIDATES)]
-        return rrf([bm, self.dense(query, qvec)])
+    def hybrid(self, query: str, qvec=None, as_of: str | None = None) -> list[int]:
+        bm = [i for i, _ in self.store.bm25_chunks(query, CANDIDATES, as_of)]
+        return rrf([bm, self.dense(query, qvec, as_of)])
 
     def graph_rank(self, query: str, as_of: str | None, qvec=None) -> tuple[list[int], list[int]]:
-        """(chunk ranking, fact ranking) for the graph arm."""
+        """(chunk ranking, fact ranking) for the graph arm.
+
+        Every candidate list is cut to what was known at `as_of` before it is truncated, so turns and
+        facts from after the question never take a seed or expansion slot.
+        """
         p, st = self.params, self.store
         qvec = self._qvec(query) if qvec is None else qvec
-        hyb = self.hybrid(query, qvec)
-        direct = rrf([[i for i, _ in st.bm25_facts(query, p.fact_k)], [i for i, _ in st.dense_facts(qvec, p.fact_k)]])
+        hyb = self.hybrid(query, qvec, as_of)
+        direct = rrf([[i for i, _ in st.bm25_facts(query, p.fact_k, as_of)], [i for i, _ in st.dense_facts(qvec, p.fact_k, as_of)]])
         from_seeds: list[int] = []
         for rowid in hyb[: p.seed_chunks]:
             for f in st.facts_of_turn(st.chunk(rowid).turn_id):
@@ -131,13 +136,10 @@ class Retriever:
         seeds = rrf([direct, from_seeds])
         facts: list[int] = []
         for f in seeds[: p.seed_facts]:
-            for g in [f, *st.neighbours(f, p.expand_cap, qvec, p.max_degree)]:
+            for g in [f, *st.neighbours(f, p.expand_cap, qvec, p.max_degree, as_of)]:
                 if g not in facts:
                     facts.append(g)
         facts += [f for f in seeds[p.seed_facts :] if f not in facts]
-        known = norm_time(as_of)
-        if known:  # the agent cannot use what it learned after the question was asked
-            facts = [f for f in facts if st.fact(f).recorded_at <= known]
         ordered: list[int] = []
         for f in facts:  # latest-valid-fact rule: the newest successor goes first
             newest = st.latest(f, as_of)
@@ -163,14 +165,14 @@ class Retriever:
         qvec = self._qvec(query)
         as_of = day_end(as_of)
         facts: list[int] = []
+        # Turns and facts from after the question's day are not memory yet; every candidate list is
+        # filtered by date before it is cut.
         if arm == "dense":
-            ranking = self.dense(query, qvec)
+            ranking = self.dense(query, qvec, as_of)
         elif arm == "hybrid":
-            ranking = self.hybrid(query, qvec)
+            ranking = self.hybrid(query, qvec, as_of)
         else:
             ranking, facts = self.graph_rank(query, as_of, qvec)
-        if as_of:  # turns from after the question's day are not memory yet
-            ranking = [r for r in ranking if self.store.chunk(r).date <= as_of]
         out = Retrieved(arm, budget)
         used = count_tokens(CHUNKS_HEADER + "\n")
         fact_lines: list[str] = []

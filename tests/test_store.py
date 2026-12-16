@@ -157,3 +157,28 @@ def test_latest_does_not_promote_a_successor_that_is_not_valid_yet():
     assert st.latest(b, known_at="2025-03-02") == p
     assert st.latest(b, known_at="2025-02-01", valid_at="2025-03-02") == p
     assert st.facts_as_of("2025-02-01", known_at="2025-02-01") == [b]
+
+
+def test_date_filter_applies_before_the_top_k_cut(embedder):
+    from recallgraph.ingest import build_sessions, chunk_sessions
+
+    sessions, _ = build_sessions(
+        [[{"role": "user", "content": "my beagle Mango eats carrots"}], [{"role": "user", "content": "beagle Mango carrots beagle"}]],
+        ["2024-01-01", "2024-02-01"],
+    )
+    st = Store()
+    chunks = chunk_sessions(sessions)
+    st.add_chunks(chunks, embedder.embed([c.text for c in chunks]))
+    q = embedder.embed(["beagle Mango carrots beagle"])[0]
+    assert st.chunk(st.dense_chunks(q, 1)[0][0]).turn_id == "S02.1"  # the later turn is the closer one
+    # asked in January, the only candidate is the January turn, even with k = 1
+    assert [st.chunk(i).turn_id for i, _ in st.dense_chunks(q, 1, "2024-01-31T23:59")] == ["S01.1"]
+    assert [st.chunk(i).turn_id for i, _ in st.bm25_chunks("beagle carrots", 1, "2024-01-31T23:59")] == ["S01.1"]
+
+
+def test_expansion_cap_counts_only_facts_known_at_query_time():
+    st = Store()
+    a = st.add_fact(fact("has_pet", "mango", "2024-06-09", exclusive=False))
+    old = st.add_fact(fact("breed", "beagle", "2024-06-09", subject="mango"))
+    st.add_fact(fact("age", "2 years", "2025-06-09", subject="mango"))  # learned after the question
+    assert st.neighbours(a, cap=1, known_at="2024-12-31T23:59") == [old]  # the later fact does not take the slot

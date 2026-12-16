@@ -134,15 +134,26 @@ class Store:
     def all_chunks(self) -> list[Chunk]:
         return [Chunk(*r) for r in self.db.execute("select chunk_id, turn_id, session, role, date, text, part, parts from chunks order by rowid")]
 
-    def dense_chunks(self, qvec: np.ndarray, k: int) -> list[tuple[int, float]]:
-        rows = self.db.execute("select rowid, distance from chunks_vec where embedding match ? and k = ? order by distance", (_vec(qvec), k))
-        return [(r[0], 1.0 - r[1]) for r in rows]
+    def dense_chunks(self, qvec: np.ndarray, k: int, max_date: str | None = None) -> list[tuple[int, float]]:
+        """Top-k chunks by cosine similarity, among chunks dated by `max_date` (filtered before the cut)."""
+        later = self.db.execute("select count(*) from chunks where date > ?", (max_date,)).fetchone()[0] if max_date else 0
+        rows = self.db.execute(
+            "select rowid, distance from chunks_vec where embedding match ? and k = ? order by distance", (_vec(qvec), k + later)
+        ).fetchall()
+        if later:
+            ok = {r[0] for r in self.db.execute("select rowid from chunks where date <= ?", (max_date,))}
+            rows = [r for r in rows if r[0] in ok]
+        return [(r[0], 1.0 - r[1]) for r in rows[:k]]
 
-    def bm25_chunks(self, query: str, k: int) -> list[tuple[int, float]]:
+    def bm25_chunks(self, query: str, k: int, max_date: str | None = None) -> list[tuple[int, float]]:
         q = fts_query(query)
         if not q:
             return []
-        rows = self.db.execute("select rowid, bm25(chunks_fts) from chunks_fts where chunks_fts match ? order by bm25(chunks_fts) limit ?", (q, k))
+        rows = self.db.execute(
+            "select rowid, bm25(chunks_fts) from chunks_fts where chunks_fts match ? "
+            "and rowid in (select rowid from chunks where date <= ?) order by bm25(chunks_fts) limit ?",
+            (q, max_date or "9999-12-31T23:59", k),
+        )
         return [(r[0], -r[1]) for r in rows]
 
     # ---- entities and facts -----------------------------------------------------------------------
@@ -208,35 +219,51 @@ class Store:
     def fact_ids(self) -> list[int]:
         return [r[0] for r in self.db.execute("select id from facts order by id")]
 
-    def dense_facts(self, qvec: np.ndarray, k: int) -> list[tuple[int, float]]:
-        if not self.db.execute("select 1 from facts_vec limit 1").fetchone():
+    def dense_facts(self, qvec: np.ndarray, k: int, known_at: str | None = None) -> list[tuple[int, float]]:
+        """Top-k facts by cosine similarity, among facts recorded by `known_at` (filtered before the cut)."""
+        if k <= 0 or not self.db.execute("select 1 from facts_vec limit 1").fetchone():
             return []
-        rows = self.db.execute("select id, distance from facts_vec where embedding match ? and k = ? order by distance", (_vec(qvec), k))
-        return [(r[0], 1.0 - r[1]) for r in rows]
+        later = self.db.execute("select count(*) from facts where recorded_at > ?", (known_at,)).fetchone()[0] if known_at else 0
+        rows = self.db.execute(
+            "select id, distance from facts_vec where embedding match ? and k = ? order by distance", (_vec(qvec), k + later)
+        ).fetchall()
+        if later:
+            ok = {r[0] for r in self.db.execute("select id from facts where recorded_at <= ?", (known_at,))}
+            rows = [r for r in rows if r[0] in ok]
+        return [(r[0], 1.0 - r[1]) for r in rows[:k]]
 
-    def bm25_facts(self, query: str, k: int) -> list[tuple[int, float]]:
+    def bm25_facts(self, query: str, k: int, known_at: str | None = None) -> list[tuple[int, float]]:
         q = fts_query(query)
-        if not q:
+        if k <= 0 or not q:
             return []
-        rows = self.db.execute("select rowid, bm25(facts_fts) from facts_fts where facts_fts match ? order by bm25(facts_fts) limit ?", (q, k))
+        rows = self.db.execute(
+            "select rowid, bm25(facts_fts) from facts_fts where facts_fts match ? "
+            "and rowid in (select id from facts where recorded_at <= ?) order by bm25(facts_fts) limit ?",
+            (q, known_at or "9999-12-31T23:59", k),
+        )
         return [(r[0], -r[1]) for r in rows]
 
     def facts_of_turn(self, turn_id: str) -> list[int]:
         return [r[0] for r in self.db.execute("select id from facts where source_turn = ? order by id", (turn_id,))]
 
-    def neighbours(self, fid: int, cap: int, qvec: np.ndarray | None = None, max_degree: int | None = None) -> list[int]:
+    def neighbours(
+        self, fid: int, cap: int, qvec: np.ndarray | None = None, max_degree: int | None = None, known_at: str | None = None
+    ) -> list[int]:
         """Facts sharing an entity with fact `fid` (1 hop), at most `cap` per entity.
 
-        Entities with more than `max_degree` facts (hubs such as the user) are not expanded through.
-        With qvec, neighbours are ranked by similarity to the query; otherwise newest first.
+        Only facts recorded by `known_at` count, for the cap and for the degree alike. Entities with
+        more than `max_degree` facts (hubs such as the user) are not expanded through. With qvec,
+        neighbours are ranked by similarity to the query; otherwise newest first.
         """
+        known = known_at or "9999-12-31T23:59"
         s, o = self.db.execute("select subject, object from facts where id = ?", (fid,)).fetchone()
         out: list[int] = []
         for e in dict.fromkeys((s, o)):
             ids = [
                 r[0]
                 for r in self.db.execute(
-                    "select id from facts where (subject = ? or object = ?) and id != ? order by valid_from desc, id desc", (e, e, fid)
+                    "select id from facts where (subject = ? or object = ?) and id != ? and recorded_at <= ? order by valid_from desc, id desc",
+                    (e, e, fid, known),
                 )
             ]
             if max_degree is not None and len(ids) + 1 > max_degree:  # degree counts fid itself
